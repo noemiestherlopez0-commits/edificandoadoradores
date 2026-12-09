@@ -63,6 +63,10 @@
 .m-tbtn { height: 40px; min-width: 44px; padding: 0 10px; border-radius: 12px; background: #F2F1EE; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 .m-tbtn.on { background: var(--accent-soft); color: var(--accent-ink); }
 .m-sep { width: 1px; height: 30px; background: var(--line); }
+/* Volver a la lista: abajo a la izquierda, donde llega el pulgar */
+.m-volver { width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; }
+.m-volver svg { width: 22px; height: 22px; }
+.m-volver:active { transform: scale(.94); }
 .m-fade { position: fixed; left: 0; right: 0; bottom: 0; height: calc(110px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 50%); z-index: 25; pointer-events: none; }
 
 @media (max-width: 899px) {
@@ -84,6 +88,8 @@
 }
 @media (max-width: 360px) {
   .m-tool { left: 6px; right: 6px; padding: 0 6px; }
+  .m-volver { width: 42px; height: 42px; }
+  .m-tbtn { min-width: 38px; padding: 0 6px; }
   .m-tool .stepper .btn { width: 36px; height: 36px; }
   .m-tool .stepper .val { min-width: 46px; }
 }

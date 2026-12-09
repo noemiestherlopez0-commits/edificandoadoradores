@@ -109,4 +109,16 @@
       pantallaEncendida();
     })
     .catch((e) => { console.error(e); mostrarError('No se pudo cargar la canción', 'Revisá tu conexión a internet.'); });
+
+  // Volver a la lista: si venimos de la lista, "atrás" la deja como estaba (búsqueda, filtros y lugar en la lista)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-volver]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    let deLaLista = false;
+    try {
+      const r = new URL(document.referrer);
+      deLaLista = r.origin === location.origin && /\/(index\.html)?$/.test(r.pathname);
+    } catch (_) { /* sin referrer */ }
+    if (deLaLista && history.length > 1) { e.preventDefault(); history.back(); }
+  });
 })();

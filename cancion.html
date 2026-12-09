@@ -17,11 +17,11 @@
     <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"></form>
   </header>
 
-  <div class="m-top solo-movil"><a class="bk" href="./" aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar tonos, BPM y ritmo" data-icon="pencil"></button></div>
+  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar tonos, BPM y ritmo" data-icon="pencil"></button></div>
 
   <div class="song-layout">
     <aside class="tools solo-escritorio">
-      <a class="backbtn" href="./"><span data-icon="back"></span>Volver a la lista</a>
+      <a class="backbtn" href="./" data-volver><span data-icon="back"></span>Volver a la lista</a>
       <div class="card">
         <div class="trow"><span class="ic" data-icon="tono"></span><span class="lbl">Tono</span>
           <div class="stepper"><button class="btn" data-accion="bajar" aria-label="Bajar medio tono">−</button><span class="val" data-tono-actual></span><button class="btn" data-accion="subir" aria-label="Subir medio tono">+</button></div></div>
@@ -93,6 +93,8 @@
 
   <div class="m-fade solo-movil"></div>
   <div class="m-tool solo-movil">
+    <a class="m-volver" href="./" data-volver aria-label="Volver a la lista de canciones"><span data-icon="lista"></span></a>
+    <span class="m-sep"></span>
     <div class="stepper"><button class="btn" data-accion="bajar" aria-label="Bajar medio tono">−</button><span class="val" data-tono-actual></span><button class="btn" data-accion="subir" aria-label="Subir medio tono">+</button></div>
     <span class="m-sep"></span>
     <button class="m-tbtn" data-accion="cifrado" id="mCifrado" aria-label="Cambiar cifrado">C</button>
