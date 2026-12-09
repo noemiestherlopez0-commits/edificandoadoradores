@@ -48,6 +48,7 @@
       ultimoFoco = document.activeElement;
       $('eSub').textContent = window.CANCION.titulo;
       mostrarPaso(leerClave() ? 'editar' : 'clave');
+      pedirConfirmacion(false);
     }
     ed.classList.toggle('abierto', si);
     $('eScrim').classList.toggle('abierto', si);
@@ -170,7 +171,37 @@
     }
     else if (b.dataset.r !== undefined && b.closest('#eRitmo')) ponerRitmo(b.dataset.r);
     else if (b.id === 'salirEdicion') { guardarClave(''); mostrarPaso('clave'); }
+    else if (b.id === 'borrarCancion') pedirConfirmacion(true);
+    else if (b.id === 'cancelarBorrar') pedirConfirmacion(false);
+    else if (b.id === 'siBorrar') borrar();
   });
+
+  // ---------- Borrar (va a la papelera, se puede deshacer) ----------
+  function pedirConfirmacion(si) {
+    $('borrarTitulo').textContent = window.CANCION ? window.CANCION.titulo : '';
+    $('borrarCancion').hidden = si;
+    $('confirmarBorrar').hidden = !si;
+    $('msgBorrar').textContent = '';
+    if (si) $('cancelarBorrar').focus({ preventScroll: true });
+  }
+  async function borrar() {
+    const c = window.CANCION, msg = $('msgBorrar');
+    $('siBorrar').disabled = true; msg.textContent = 'Borrando…'; msg.className = 'e-msg';
+    try {
+      const r = await rpc('borrar_cancion', { p_clave: leerClave(), p_slug: c.slug });
+      if (!r.ok) {
+        if (/clave/i.test(r.error) && !/intentos/i.test(r.error)) {
+          guardarClave(''); pedirConfirmacion(false); mostrarPaso('clave');
+          $('msgClave').textContent = 'La clave cambió: escribila de nuevo.'; $('msgClave').className = 'e-msg error';
+        } else { msg.textContent = r.error; msg.className = 'e-msg error'; }
+        return;
+      }
+      try { sessionStorage.setItem('recien-borrada', JSON.stringify({ slug: c.slug, titulo: c.titulo })); } catch { /* sin aviso */ }
+      location.replace('./');   // a la lista (y "atrás" no vuelve a la canción borrada)
+    } catch (err) {
+      msg.textContent = err.message; msg.className = 'e-msg error';
+    } finally { $('siBorrar').disabled = false; }
+  }
   $('eScrim').addEventListener('click', () => abrir(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('editor').classList.contains('abierto')) abrir(false); });
 

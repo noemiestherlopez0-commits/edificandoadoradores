@@ -50,6 +50,15 @@
 .e-msg:empty { display: none; }
 .e-msg.ok { background: #EBFBEE; color: #22672F; border: 1px solid #C3EDCB; }
 .e-msg.error { background: #FFF4F2; color: #B42318; border: 1px solid #FBD5CF; }
+.e-peligro { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 6px; display: grid; gap: 10px; }
+.e-borrar { height: 46px; border-radius: 14px; border: 1.5px solid #F3C4BC; color: #B42318; background: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.e-borrar:active { background: #FFF4F2; }
+.e-confirmar { background: #FFF4F2; border: 1px solid #FBD5CF; border-radius: 14px; padding: 14px; display: grid; gap: 12px; }
+.e-confirmar p { margin: 0; font-size: 14px; line-height: 1.45; color: #7A271A; }
+.e-confirmar p b { color: #B42318; }
+.e-cancelar { height: 46px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 700; }
+.e-borrar-si { height: 46px; border-radius: 12px; background: #D92D20; color: #fff; font-weight: 700; }
+.e-borrar-si:disabled { opacity: .6; }
 .e-salir { font-size: 13px; color: var(--muted); text-decoration: underline; justify-self: center; padding: 4px; }
 
 @media (max-width: 899px) {

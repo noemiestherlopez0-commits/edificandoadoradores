@@ -40,7 +40,7 @@ async function cargarCanciones() {
 async function cargarCancion(slug) {
   try {
     const d = await pedirSupabase(`select=*&slug=eq.${encodeURIComponent(slug)}`);
-    if (d.length) return { cancion: d[0], origen: 'supabase' };
+    return { cancion: d[0] || null, origen: 'supabase' };   // si no está, no existe o está en la papelera
   } catch (e) {
     console.warn('Usando la copia de respaldo:', e.message);
   }

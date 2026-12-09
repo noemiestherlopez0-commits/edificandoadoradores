@@ -87,6 +87,17 @@
       </div>
       <button class="e-boton" type="submit" id="guardar">Guardar</button>
       <p class="e-msg" id="msgEditar" role="status" aria-live="polite"></p>
+      <div class="e-peligro">
+        <button type="button" class="e-borrar" id="borrarCancion"><span data-icon="trash"></span>Borrar canción</button>
+        <div class="e-confirmar" id="confirmarBorrar" hidden>
+          <p><b>¿Borrar “<span id="borrarTitulo"></span>”?</b> Deja de verse en el cancionero para todo el equipo. Queda en la papelera y se puede recuperar.</p>
+          <div class="e-dos">
+            <button type="button" class="e-cancelar" id="cancelarBorrar">Cancelar</button>
+            <button type="button" class="e-borrar-si" id="siBorrar">Sí, borrar</button>
+          </div>
+        </div>
+        <p class="e-msg" id="msgBorrar" role="status" aria-live="polite"></p>
+      </div>
       <button type="button" class="e-salir" id="salirEdicion">Olvidar la clave en este dispositivo</button>
     </form>
   </aside>

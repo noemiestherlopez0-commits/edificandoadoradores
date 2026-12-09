@@ -175,3 +175,11 @@ select.cubre { position: absolute; inset: 0; width: 100%; height: 100%; opacity:
   .chipsrow [data-quitar="q"] { display: none; }   /* la búsqueda ya se ve en el buscador */
 
 }
+
+/* Aviso abajo: "Se borró … · Deshacer" */
+.deshacer { position: fixed; left: 28px; bottom: 28px; z-index: 40; max-width: 460px; display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 18px; background: #1F1B16; color: #fff; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.25); font-size: 14.5px; animation: deshacerEntra .25s ease; }
+.deshacer b { font-weight: 700; }
+.deshacer-btn { flex: none; height: 40px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 700; }
+@keyframes deshacerEntra { from { transform: translateY(12px); opacity: 0; } }
+@media (max-width: 899px) { .deshacer { left: 12px; right: 86px; bottom: calc(16px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .deshacer { animation: none; } }

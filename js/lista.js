@@ -179,11 +179,43 @@
   $('bpmMin').addEventListener('input', (e) => { estado.min = Math.min(Number(e.target.value), estado.max - 5); pintar(); });
   $('bpmMax').addEventListener('input', (e) => { estado.max = Math.max(Number(e.target.value), estado.min + 5); pintar(); });
 
+  // ---------- Aviso "Se borró … · Deshacer" (después de borrar desde el editor) ----------
+  let borrada = null;
+  try { borrada = JSON.parse(sessionStorage.getItem('recien-borrada') || 'null'); sessionStorage.removeItem('recien-borrada'); } catch { /* nada */ }
+  function avisoBorrada(b) {
+    const t = document.createElement('div');
+    t.className = 'deshacer'; t.setAttribute('role', 'status');
+    t.innerHTML = '<span class="deshacer-tx">Se borró <b></b></span><button type="button" class="deshacer-btn">Deshacer</button>';
+    t.querySelector('b').textContent = '“' + b.titulo + '”';
+    document.body.append(t);
+    let reloj = setTimeout(() => t.remove(), 10000);
+    t.querySelector('button').addEventListener('click', async (e) => {
+      e.stopPropagation(); clearTimeout(reloj);
+      const btn = e.currentTarget, tx = t.querySelector('.deshacer-tx');
+      btn.disabled = true; tx.textContent = 'Recuperando…';
+      try {
+        let clave = ''; try { clave = localStorage.getItem('clave-edicion') || ''; } catch { /* modo privado */ }
+        const { supabaseUrl, supabaseKey } = window.CONFIG;
+        const r = await fetch(`${supabaseUrl}/rest/v1/rpc/restaurar_cancion`, {
+          method: 'POST', headers: { apikey: supabaseKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_clave: clave, p_slug: b.slug }),
+        }).then((x) => x.json());
+        if (!r.ok) throw new Error(r.error || 'No se pudo recuperar.');
+        tx.textContent = 'Listo, la canción volvió.'; btn.remove();
+        setTimeout(() => location.reload(), 900);
+      } catch (err) {
+        tx.textContent = err.message || 'No se pudo recuperar.'; btn.disabled = false;
+        reloj = setTimeout(() => t.remove(), 10000);
+      }
+    });
+  }
+  if (borrada) avisoBorrada(borrada);
+
   // ---------- Arranque ----------
   ponerIconos();
   cargarCanciones()
     .then(({ lista, origen }) => {
-      canciones = lista;
+      canciones = borrada ? lista.filter((c) => c.slug !== borrada.slug) : lista;
       window.CANCIONES = lista;   // el sector de pedidos lo usa para avisar si una canción ya está
       if (origen === 'respaldo' && window.CONFIG.supabaseUrl) $('origen').textContent = 'Mostrando la copia de respaldo (la base de datos no respondió).';
       pintar();

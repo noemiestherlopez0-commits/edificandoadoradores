@@ -91,6 +91,12 @@ y si es rápida o lenta. El cambio lo ve todo el equipo al instante.
 - Cada cambio queda en `canciones_historial`, así se puede volver atrás.
 - Para pasar esos cambios a los archivos y al respaldo:
   `node scripts/traer-de-supabase.mjs --guardar` y luego `node scripts/respaldo.mjs` (y commit + push).
+- **Borrar una canción**: al final del editor está "Borrar canción" (pide confirmar). No se elimina:
+  va a la **papelera** (columna `borrada` con la fecha) y deja de verse en la web. Justo después
+  aparece "Deshacer". Para recuperarla más tarde (editor SQL de Supabase):
+  `update public.canciones set borrada = null where slug = 'nombre-de-la-cancion';`
+  Ver qué hay en la papelera: `select slug, titulo, borrada from public.canciones where borrada is not null;`
+  `traer-de-supabase.mjs --guardar` mueve sus archivos a `canciones/papelera/` (no los borra).
 - Cambiar la clave (desde el editor SQL de Supabase):
   `update privado.clave_edicion set hash = extensions.crypt('NUEVA-CLAVE', extensions.gen_salt('bf', 10)), actualizada = now() where id = 1;`
 

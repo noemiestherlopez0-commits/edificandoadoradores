@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // traer-de-supabase.mjs — Trae a los archivos canciones/*.cho lo que el equipo editó desde la web
-// (tonos, BPM, rápida/lenta). Solo LEE de Supabase: no cambia nada allá.
+// (tonos, BPM, rápida/lenta) y aparta las que se borraron. Solo LEE de Supabase: no cambia nada allá.
 //
 // Uso:
 //   node scripts/traer-de-supabase.mjs            -> muestra qué canciones cambiaron (no escribe nada)
@@ -32,5 +32,18 @@ for (const { slug, contenido } of canciones) {
   console.log(`${antes === null ? 'NUEVA   ' : 'CAMBIADA'} ${slug}`);
   if (guardar) fs.writeFileSync(archivo, texto);
 }
-console.log(`\n${cambiadas} cambiadas, ${nuevas} nuevas, de ${canciones.length} en Supabase.` +
-  (guardar ? (cambiadas + nuevas ? ' Archivos actualizados: ahora corré node scripts/respaldo.mjs' : '') : ' (no se escribió nada; agregá --guardar)'));
+// Canciones que están en los archivos pero ya no en la web: las borraron desde el editor (están en la papelera).
+// No se eliminan: se mueven a canciones/papelera/ (el respaldo no las incluye). Para recuperar una, se la vuelve a mover.
+const enLaWeb = new Set(canciones.map((c) => c.slug));
+const papelera = path.join(RAIZ, 'canciones', 'papelera');
+let borradas = 0;
+for (const f of fs.readdirSync(path.join(RAIZ, 'canciones')).filter((f) => f.endsWith('.cho'))) {
+  const slug = f.replace(/\.cho$/, '');
+  if (enLaWeb.has(slug)) continue;
+  borradas++;
+  console.log(`BORRADA  ${slug}  (está en la papelera de la web)`);
+  if (guardar) { fs.mkdirSync(papelera, { recursive: true }); fs.renameSync(path.join(RAIZ, 'canciones', f), path.join(papelera, f)); }
+}
+
+console.log(`\n${cambiadas} cambiadas, ${nuevas} nuevas, ${borradas} borradas, de ${canciones.length} en Supabase.` +
+  (guardar ? (cambiadas + nuevas + borradas ? ' Archivos actualizados (las borradas quedaron en canciones/papelera/): ahora corré node scripts/respaldo.mjs' : '') : ' (no se escribió nada; agregá --guardar)'));
