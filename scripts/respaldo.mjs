@@ -27,15 +27,16 @@ if (args.includes('--sql')) {
   if (!lista.length) throw new Error('No encontré esas canciones.');
   const q = (v) => (v === null || v === undefined ? 'null' : `'${String(v).replace(/'/g, "''")}'`);
   const filas = lista.map((c) =>
-    `  (${q(c.slug)}, ${q(c.titulo)}, ${q(c.artista)}, ${q(c.tono)}, ${c.bpm ?? 'null'}, ${q(c.ritmo)}, ${q(c.contenido)}, ${q(c.fuente)}, coalesce(${q(c.creada)}::timestamptz, now()))`);
-  console.log(`insert into public.canciones (slug, titulo, artista, tono, bpm, ritmo, contenido, fuente, creada)
+    `  (${q(c.slug)}, ${q(c.titulo)}, ${q(c.artista)}, ${q(c.tono)}, ${c.bpm ?? 'null'}, ${q(c.ritmo)}, ${q(c.tono_mujer)}, ${q(c.tono_hombre)}, ${q(c.contenido)}, ${q(c.fuente)}, coalesce(${q(c.creada)}::timestamptz, now()))`);
+  console.log(`insert into public.canciones (slug, titulo, artista, tono, bpm, ritmo, tono_mujer, tono_hombre, contenido, fuente, creada)
 values
 ${filas.join(',\n')}
 on conflict (slug) do update set
   titulo = excluded.titulo, artista = excluded.artista, tono = excluded.tono, bpm = excluded.bpm,
-  ritmo = excluded.ritmo, contenido = excluded.contenido, fuente = excluded.fuente
-where (canciones.titulo, canciones.artista, canciones.tono, canciones.bpm, canciones.ritmo, canciones.contenido, canciones.fuente)
-  is distinct from (excluded.titulo, excluded.artista, excluded.tono, excluded.bpm, excluded.ritmo, excluded.contenido, excluded.fuente);`);
+  ritmo = excluded.ritmo, tono_mujer = excluded.tono_mujer, tono_hombre = excluded.tono_hombre,
+  contenido = excluded.contenido, fuente = excluded.fuente
+where (canciones.titulo, canciones.artista, canciones.tono, canciones.bpm, canciones.ritmo, canciones.tono_mujer, canciones.tono_hombre, canciones.contenido, canciones.fuente)
+  is distinct from (excluded.titulo, excluded.artista, excluded.tono, excluded.bpm, excluded.ritmo, excluded.tono_mujer, excluded.tono_hombre, excluded.contenido, excluded.fuente);`);
 } else {
   const destino = path.join(RAIZ, 'respaldo', 'canciones.json');
   fs.writeFileSync(destino, JSON.stringify(canciones, null, 1) + '\n');

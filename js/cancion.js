@@ -1,4 +1,4 @@
-// cancion.js — Muestra una canción: subir/bajar tono, cifrado C/Do y tamaño de letra.
+// cancion.js — Muestra una canción: subir/bajar tono, tonos guardados (mujer/hombre), cifrado C/Do y tamaño de letra.
 // Lo que elige cada músico se recuerda en SU celular (no cambia la canción para los demás).
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -12,6 +12,28 @@
     escala: Number(guardado('escala', 1)) || 1,
   };
   let cancion = null;
+
+  // Botones de tonos guardados: Original + los que tenga la canción (mujer / hombre)
+  function voces() {
+    const lista = [{ id: 'original', nombre: 'Original', semis: 0 }];
+    if (cancion.tono_mujer) lista.push({ id: 'mujer', nombre: 'Mujer', semis: semisHacia(cancion.tono, cancion.tono_mujer) });
+    if (cancion.tono_hombre) lista.push({ id: 'hombre', nombre: 'Hombre', semis: semisHacia(cancion.tono, cancion.tono_hombre) });
+    return lista.filter((v) => v.semis !== null);
+  }
+  function pintarVoces() {
+    const vs = voces();
+    const hay = vs.length > 1;
+    $('vocesFila').hidden = !hay;
+    $('vocesMovil').hidden = !hay;
+    $('filaOriginal').hidden = hay;          // el botón "Original" ya cumple esa función
+    if (!hay) return;
+    const html = vs.map((v) => {
+      const k = chordFormatter(v.semis, useFlats(cancion.tono, v.semis), prefs.latino)(cancion.tono);
+      const on = v.semis === prefs.semis;
+      return `<button class="voz ${on ? 'on' : ''}" data-voz="${v.id}" data-semis="${v.semis}" aria-pressed="${on}"><span>${v.nombre}</span><b>${esc(k)}</b></button>`;
+    }).join('');
+    document.querySelectorAll('[data-voces]').forEach((e) => { e.innerHTML = html; e.style.setProperty('--n', vs.length); });
+  }
 
   function pintar() {
     const r = renderSong(cancion.contenido, { semis: prefs.semis, latin: prefs.latino });
@@ -35,6 +57,7 @@
       : `<span class="metro">${ICON.metro}<span class="falta">Falta BPM</span></span>`;
     $('linea').innerHTML = `Tono: <span class="k">${esc(tono)}</span>${delta}<span class="kdiv"></span>${bpm}${ritmoBadge(cancion.ritmo, true)}`;
 
+    pintarVoces();
     $('letra').style.setProperty('--escala', prefs.escala);
     $('letra').innerHTML = r.html;
   }
@@ -54,6 +77,7 @@
     else if (a === 'achicar') prefs.escala = Math.max(0.8, +(prefs.escala - 0.1).toFixed(2));
     else if (a === 'agrandar') prefs.escala = Math.min(1.6, +(prefs.escala + 0.1).toFixed(2));
     else if (b.dataset.cifrado) prefs.latino = b.dataset.cifrado === 'latino';
+    else if (b.dataset.voz) prefs.semis = Number(b.dataset.semis) || 0;
     else return;
     guardar('tono:' + slug, prefs.semis);
     guardar('cifrado', prefs.latino ? 'latino' : 'ingles');

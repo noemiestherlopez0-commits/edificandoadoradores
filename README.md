@@ -37,6 +37,8 @@ No usa frameworks ni pasos de compilación: son archivos HTML, CSS y JavaScript.
 {key: D#m}
 {tempo: 72}
 {ritmo: lenta}
+{tono_mujer: Gm}
+{tono_hombre: C#m}
 {source: https://acordes.lacuerda.net/...}
 {added: 2026-12-09}
 
@@ -50,11 +52,15 @@ A Él no lo mat[C#]aron, se entregó primero
 - El acorde va entre corchetes justo antes de la sílaba donde se toca. Para moverlo, se mueve el corchete.
 - `{ritmo: rápida}` o `{ritmo: lenta}` lo elige el equipo a mano (no depende del BPM).
 - `{tempo: ...}` es el BPM (opcional).
+- `{tono_mujer: ...}` y `{tono_hombre: ...}` son los dos tonos principales del equipo (opcionales).
+  En la canción aparecen como botones **Original · Mujer · Hombre**. Tienen que ser del mismo modo que
+  el original (si la canción es menor, `Gm`; si es mayor, `G`). Los acordes de la letra se escriben
+  siempre en el tono original (`{key}`); la web los transpone.
 
 ## Agregar una canción
 
 1. Ver cómo queda (no guarda nada):
-   `node scripts/importar.mjs "<link de lacuerda.net>" --ritmo lenta --bpm 72`
+   `node scripts/importar.mjs "<link de lacuerda.net>" --ritmo lenta --bpm 72 --mujer Gm --hombre C#m`
 2. Si está bien, guardarla: agregar `--guardar` → crea `canciones/<nombre>.cho`
 3. Actualizar la copia de respaldo: `node scripts/respaldo.mjs`
 4. Cargarla en Supabase: `node scripts/respaldo.mjs --sql <nombre>` genera el SQL a ejecutar.

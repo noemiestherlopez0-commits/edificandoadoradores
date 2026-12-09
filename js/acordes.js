@@ -36,6 +36,15 @@ function semisLabel(semis) {
   return `${sign}${tonos || ''}${medio} tono${tonos > 1 || (tonos === 1 && medio) ? 's' : ''}`;
 }
 
+// Cuántos semitonos hay que mover la canción para llegar de un tono a otro (D#m -> Gm = +4).
+// Elige el camino más corto (entre −5 y +6). Devuelve null si el tono no sirve o cambia de modo.
+function semisHacia(desde, hasta) {
+  const a = keyInfo(desde), b = keyInfo(hasta);
+  if (!a || !b || a.minor !== b.minor || !/^[A-G][#b]?m?$/.test(hasta)) return null;
+  const d = (b.root - a.root + 12) % 12;
+  return d > 6 ? d - 12 : d;
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function renderSong(src, opts = {}) {

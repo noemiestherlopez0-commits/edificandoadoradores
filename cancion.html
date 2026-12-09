@@ -24,7 +24,8 @@
       <div class="card">
         <div class="trow"><span class="ic" data-icon="tono"></span><span class="lbl">Tono</span>
           <div class="stepper"><button class="btn" data-accion="bajar" aria-label="Bajar medio tono">−</button><span class="val" data-tono-actual></span><button class="btn" data-accion="subir" aria-label="Subir medio tono">+</button></div></div>
-        <div class="trow sub"><span>Original: <b data-tono-original></b></span><button class="link" data-accion="original">Volver al original</button></div>
+        <div class="trow voces-fila" id="vocesFila" hidden><span class="voces-tit">Tonos guardados</span><div class="voces" data-voces></div></div>
+        <div class="trow sub" id="filaOriginal"><span>Original: <b data-tono-original></b></span><button class="link" data-accion="original">Volver al original</button></div>
       </div>
       <div class="card">
         <div class="trow"><span class="ic" data-icon="cifrado"></span><span class="lbl">Cifrado</span>
@@ -39,6 +40,7 @@
       <h1 id="titulo"></h1>
       <div class="artist" id="artista"></div>
       <div class="keyline" id="linea"></div>
+      <div class="voces-movil solo-movil" id="vocesMovil" hidden><div class="voces" data-voces></div></div>
       <div class="song" id="letra"><div class="estado">Cargando canción…</div></div>
     </main>
   </div>

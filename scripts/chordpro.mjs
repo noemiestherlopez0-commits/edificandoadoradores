@@ -1,6 +1,7 @@
 // chordpro.mjs — Funciones compartidas por los scripts del cancionero.
 // Formato de cada canción (ChordPro):
 //   {title: ...} {artist: ...} {key: D#m} {tempo: 72} {ritmo: lenta} {source: link}
+//   {tono_mujer: Gm} {tono_hombre: D#m}   (opcionales: los dos tonos principales del equipo)
 //   y la letra con los acordes entre corchetes: [D#m]Santo es el que vive
 
 import fs from 'node:fs';
@@ -31,6 +32,20 @@ export function normalizarRitmo(valor) {
   throw new Error(`Ritmo desconocido: "${valor}". Usá "rapida" o "lenta".`);
 }
 
+// Valida un tono guardado (mujer/hombre): tiene que ser un tono simple (G, F#m, Bb...)
+// y del mismo modo que el original (si la canción es menor, el tono guardado también).
+export function normalizarTonoGuardado(valor, original, nombre = 'tono') {
+  if (!valor) return null;
+  const v = valor.trim();
+  const m = v.match(/^([A-G])([#b]?)(m?)$/);
+  if (!m) throw new Error(`${nombre} inválido: "${valor}". Escribilo como G, F#m o Bb.`);
+  const menorOriginal = /^[A-G][#b]?m(?!aj)/.test(original);
+  if (!!m[3] !== menorOriginal) {
+    throw new Error(`${nombre} "${v}" no coincide con el original "${original}": ${menorOriginal ? 'la canción es menor, falta la "m"' : 'la canción es mayor, sobra la "m"'}.`);
+  }
+  return v;
+}
+
 // Convierte un archivo .cho en el objeto que guardamos en Supabase y en el respaldo
 export function cancionDesdeArchivo(ruta) {
   const contenido = fs.readFileSync(ruta, 'utf8').replace(/\r/g, '').trim() + '\n';
@@ -47,6 +62,8 @@ export function cancionDesdeArchivo(ruta) {
     tono: meta.key,
     bpm,
     ritmo: normalizarRitmo(meta.ritmo),
+    tono_mujer: normalizarTonoGuardado(meta.tono_mujer, meta.key, `${ruta}: tono_mujer`),
+    tono_hombre: normalizarTonoGuardado(meta.tono_hombre, meta.key, `${ruta}: tono_hombre`),
     contenido,
     fuente: meta.source || null,
     creada: meta.added || null,

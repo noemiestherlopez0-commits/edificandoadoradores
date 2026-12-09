@@ -2,7 +2,7 @@
 // importar.mjs — Convierte una canción de lacuerda.net al formato del cancionero.
 //
 // Uso:
-//   node scripts/importar.mjs <link> [--ritmo rapida|lenta] [--bpm 72] [--tono D#m] [--guardar]
+//   node scripts/importar.mjs <link> [--ritmo rapida|lenta] [--bpm 72] [--tono D#m] [--mujer Gm] [--hombre D#m] [--guardar]
 //
 // Sin --guardar solo muestra el resultado (vista previa). Con --guardar crea canciones/<nombre>.cho
 // (Nota: en la máquina de Claude se corre con NODE_USE_ENV_PROXY=1 para salir a internet.)
@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { crearSlug, normalizarRitmo } from './chordpro.mjs';
+import { crearSlug, normalizarRitmo, normalizarTonoGuardado } from './chordpro.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -99,6 +99,10 @@ export function convertirLacuerda(html, opciones = {}) {
   if (!tono) throw new Error('No encontré acordes en la canción.');
   const cab = [`{title: ${titulo}}`, `{artist: ${artista}}`, `{key: ${tono}}`];
   if (opciones.bpm) cab.push(`{tempo: ${opciones.bpm}}`);
+  const mujer = normalizarTonoGuardado(opciones.mujer, tono, 'Tono de mujer');
+  const hombre = normalizarTonoGuardado(opciones.hombre, tono, 'Tono de hombre');
+  if (mujer) cab.push(`{tono_mujer: ${mujer}}`);
+  if (hombre) cab.push(`{tono_hombre: ${hombre}}`);
   if (opciones.ritmo) cab.push(`{ritmo: ${normalizarRitmo(opciones.ritmo) === 'rapida' ? 'rápida' : 'lenta'}}`);
   if (opciones.fuente) cab.push(`{source: ${opciones.fuente}}`);
   cab.push(`{added: ${opciones.fecha || new Date().toISOString().slice(0, 10)}}`);
@@ -110,13 +114,13 @@ async function main() {
   const url = args.find((a) => !a.startsWith('--') && /^https?:\/\//.test(a));
   const valor = (n) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : undefined; };
   if (!url || !/lacuerda\.net\//.test(url)) {
-    console.error('Uso: node scripts/importar.mjs <link de lacuerda.net> [--ritmo rapida|lenta] [--bpm 72] [--tono D#m] [--guardar]');
+    console.error('Uso: node scripts/importar.mjs <link de lacuerda.net> [--ritmo rapida|lenta] [--bpm 72] [--tono D#m] [--mujer Gm] [--hombre D#m] [--guardar]');
     process.exit(1);
   }
   const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (cancionero)' } });
   if (!r.ok) throw new Error(`lacuerda.net respondió ${r.status}`);
   const html = await r.text();
-  const res = convertirLacuerda(html, { ritmo: valor('ritmo'), bpm: valor('bpm'), tono: valor('tono'), fuente: url });
+  const res = convertirLacuerda(html, { ritmo: valor('ritmo'), bpm: valor('bpm'), tono: valor('tono'), mujer: valor('mujer'), hombre: valor('hombre'), fuente: url });
 
   console.log(res.texto);
   if (args.includes('--guardar')) {
