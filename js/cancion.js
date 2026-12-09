@@ -1,0 +1,84 @@
+// cancion.js — Muestra una canción: subir/bajar tono, cifrado C/Do y tamaño de letra.
+// Lo que elige cada músico se recuerda en SU celular (no cambia la canción para los demás).
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const slug = new URLSearchParams(location.search).get('c');
+  const guardado = (k, def) => { try { return localStorage.getItem(k) ?? def; } catch { return def; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado */ } };
+
+  const prefs = {
+    semis: Number(guardado('tono:' + slug, 0)) || 0,
+    latino: guardado('cifrado', 'ingles') === 'latino',
+    escala: Number(guardado('escala', 1)) || 1,
+  };
+  let cancion = null;
+
+  function pintar() {
+    const r = renderSong(cancion.contenido, { semis: prefs.semis, latin: prefs.latino });
+    const original = prefs.latino ? chordFormatter(0, false, true)(cancion.tono) : cancion.tono;
+    const tono = r.key || original;
+
+    document.querySelectorAll('[data-tono-actual]').forEach((e) => { e.textContent = tono; });
+    document.querySelectorAll('[data-tono-original]').forEach((e) => { e.textContent = original; });
+    document.querySelectorAll('[data-accion="bajar"]').forEach((b) => { b.disabled = prefs.semis <= -11; });
+    document.querySelectorAll('[data-accion="subir"]').forEach((b) => { b.disabled = prefs.semis >= 11; });
+    document.querySelectorAll('[data-cifrado]').forEach((b) => { b.classList.toggle('on', (b.dataset.cifrado === 'latino') === prefs.latino); });
+    $('mCifrado').textContent = prefs.latino ? 'Do' : 'C';
+    $('mCifrado').classList.toggle('on', prefs.latino);
+    $('escala').textContent = Math.round(prefs.escala * 100) + '%';
+
+    const delta = prefs.semis
+      ? `<span class="chip">${semisLabel(prefs.semis)}</span><span class="orig">original: <b>${esc(original)}</b></span>`
+      : '<span class="chip grey">original</span>';
+    const bpm = cancion.bpm
+      ? `<span class="metro">${ICON.metro}<b>${cancion.bpm}</b> BPM</span>`
+      : `<span class="metro">${ICON.metro}<span class="falta">Falta BPM</span></span>`;
+    $('linea').innerHTML = `Tono: <span class="k">${esc(tono)}</span>${delta}<span class="kdiv"></span>${bpm}${ritmoBadge(cancion.ritmo, true)}`;
+
+    $('letra').style.setProperty('--escala', prefs.escala);
+    $('letra').innerHTML = r.html;
+  }
+
+  function mostrarError(titulo, detalle) {
+    $('letra').innerHTML = `<div class="estado"><b>${titulo}</b>${detalle}<br><a class="boton" href="./">Volver a la lista</a></div>`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !cancion) return;
+    const a = b.dataset.accion;
+    if (a === 'subir') prefs.semis = Math.min(11, prefs.semis + 1);
+    else if (a === 'bajar') prefs.semis = Math.max(-11, prefs.semis - 1);
+    else if (a === 'original') prefs.semis = 0;
+    else if (a === 'cifrado') prefs.latino = !prefs.latino;
+    else if (a === 'achicar') prefs.escala = Math.max(0.8, +(prefs.escala - 0.1).toFixed(2));
+    else if (a === 'agrandar') prefs.escala = Math.min(1.6, +(prefs.escala + 0.1).toFixed(2));
+    else if (b.dataset.cifrado) prefs.latino = b.dataset.cifrado === 'latino';
+    else return;
+    guardar('tono:' + slug, prefs.semis);
+    guardar('cifrado', prefs.latino ? 'latino' : 'ingles');
+    guardar('escala', prefs.escala);
+    pintar();
+  });
+
+  // Mantener la pantalla encendida mientras se mira la canción (en los celulares que lo permiten)
+  let wakeLock = null;
+  async function pantallaEncendida() {
+    try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wakeLock = await navigator.wakeLock.request('screen'); } catch { /* no disponible */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cancion) pantallaEncendida(); });
+
+  ponerIconos();
+  if (!slug) { mostrarError('Falta elegir una canción', 'Volvé a la lista y tocá una.'); return; }
+  cargarCancion(slug)
+    .then(({ cancion: c }) => {
+      if (!c) { mostrarError('No encontré esa canción', 'Puede que el link esté mal escrito.'); return; }
+      cancion = c;
+      document.title = `${c.titulo} · Edificando Adoradores`;
+      $('titulo').textContent = c.titulo; $('miga').textContent = c.titulo; $('mTitulo').textContent = c.titulo;
+      $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
+      pintar();
+      pantallaEncendida();
+    })
+    .catch((e) => { console.error(e); mostrarError('No se pudo cargar la canción', 'Revisá tu conexión a internet.'); });
+})();

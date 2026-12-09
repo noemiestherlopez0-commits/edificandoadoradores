@@ -1,0 +1,96 @@
+// acordes.js — Dibuja la letra con los acordes encima, transpone (sube/baja tono)
+// y cambia entre cifrado inglés (C D E) y latino (Do Re Mi).
+
+const SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+const IDX = { C: 0, 'B#': 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, Fb: 4, F: 5, 'E#': 5,
+              'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11, Cb: 11 };
+const LATIN = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
+// Tonalidades que se escriben con bemoles (b) en vez de sostenidos (#)
+const FLAT_MAJOR = new Set([5, 10, 3, 8, 1]);     // F Bb Eb Ab Db
+const FLAT_MINOR = new Set([2, 7, 0, 5, 10, 3]);  // Dm Gm Cm Fm Bbm Ebm
+
+function keyInfo(key) {
+  const m = (key || '').match(/^([A-G])([#b]?)(m?)/);
+  return m ? { root: IDX[m[1] + m[2]], minor: !!m[3] } : null;
+}
+function useFlats(key, semis) {
+  const k = keyInfo(key);
+  if (!k) return false;
+  const r = (k.root + semis + 120) % 12;
+  return k.minor ? FLAT_MINOR.has(r) : FLAT_MAJOR.has(r);
+}
+function chordFormatter(semis, flats, latin) {
+  return (c) => {
+    let t = semis === 0 ? c
+      : c.replace(/([A-G])([#b]?)/g, (m, n, a) => (flats ? FLAT : SHARP)[(IDX[n + a] + semis + 120) % 12]);
+    if (latin) t = t.replace(/([A-G])/g, (n) => LATIN[n]);
+    return t;
+  };
+}
+// -1 -> "−½ tono", +2 -> "+1 tono", +3 -> "+1½ tono"
+function semisLabel(semis) {
+  if (semis === 0) return 'original';
+  const a = Math.abs(semis), sign = semis > 0 ? '+' : '−';
+  const tonos = Math.floor(a / 2), medio = a % 2 ? '½' : '';
+  return `${sign}${tonos || ''}${medio} tono${tonos > 1 || (tonos === 1 && medio) ? 's' : ''}`;
+}
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function renderSong(src, opts = {}) {
+  const semis = opts.semis || 0;
+  const lines = src.replace(/\r/g, '').split('\n');
+  const meta = {};
+  for (const l of lines) {
+    const m = l.match(/^\{(\w+):\s*(.*?)\s*\}\s*$/);
+    if (m) meta[m[1].toLowerCase()] = m[2];
+  }
+  const flats = meta.key ? useFlats(meta.key, semis) : false;
+  const fmt = chordFormatter(semis, flats, !!opts.latin);
+  const out = [];
+  let lastSection = -1;
+
+  for (const raw of lines) {
+    const l = raw.replace(/\s+$/, '');
+    const d = l.match(/^\{(\w+):\s*(.*?)\s*\}$/);
+    if (d) {
+      if (d[1].toLowerCase() === 'section') { out.push(`<div class="sec"><span>[${esc(d[2])}]</span></div>`); lastSection = out.length - 1; }
+      continue;
+    }
+    if (l === '') { if (out.length && !out[out.length - 1].startsWith('<div class="gap"')) out.push('<div class="gap"></div>'); lastSection = -1; continue; }
+
+    const parts = l.split(/\[([^\]]+)\]/);          // pares = letra, impares = acorde
+    const hasChord = parts.length > 1;
+    const lyric = parts.filter((_, i) => i % 2 === 0).join('');
+
+    if (hasChord && lyric.trim() === '') {            // línea solo de acordes (ej: Intro)
+      const chords = parts.filter((_, i) => i % 2 === 1).map((c) => `<b class="ch">${esc(fmt(c))}</b>`).join('');
+      const html = `<span class="chords-only">${chords}</span>`;
+      if (lastSection >= 0) { out[lastSection] = out[lastSection].replace(/<\/div>$/, html + '</div>'); lastSection = -1; }
+      else out.push(`<div class="line">${html}</div>`);
+      continue;
+    }
+    lastSection = -1;
+    if (!hasChord) { out.push(`<div class="line plain">${esc(l)}</div>`); continue; }
+
+    const segs = [];
+    if (parts[0]) segs.push({ chord: null, text: parts[0] });
+    for (let i = 1; i < parts.length; i += 2) segs.push({ chord: parts[i], text: parts[i + 1] || '' });
+    const atoms = [];
+    for (const s of segs) {
+      const toks = (s.text.match(/\S*\s*/g) || []).filter((t) => t !== '');
+      if (!toks.length) toks.push('');
+      toks.forEach((t, j) => atoms.push({ chord: j === 0 ? s.chord : null, text: t }));
+    }
+    let html = '', open = false;
+    atoms.forEach((a, k) => {
+      if (!open) { html += '<span class="wg">'; open = true; }
+      html += `<span class="seg"><b class="ch">${a.chord ? esc(fmt(a.chord)) : ''}</b><span class="ly">${a.text ? esc(a.text) : '&#8203;'}</span></span>`;
+      if (/\s$/.test(a.text) || k === atoms.length - 1) { html += '</span>'; open = false; }
+    });
+    out.push(`<div class="line">${html}</div>`);
+  }
+  while (out.length && out[out.length - 1].startsWith('<div class="gap"')) out.pop();
+  return { meta, html: out.join(''), key: meta.key ? fmt(meta.key) : '', originalKey: meta.key || '' };
+}

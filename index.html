@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EC6513">
+<title>Edificando Adoradores · Cancionero</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/lista.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="logo" data-icon="note"></span><span><b>Edificando Adoradores</b><small>Cancionero</small></span></a>
+    <label class="search"><span data-icon="search"></span><input id="buscar" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"></label>
+  </header>
+
+  <div class="lib">
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Panel de filtros: columna en la computadora, hoja desde abajo en el celular -->
+    <aside class="fpanel" id="panel" aria-label="Filtros">
+      <div class="handle"></div>
+      <div class="fhead"><b><span data-icon="sliders"></span><span class="solo-escritorio">Filtros</span><span class="solo-movil">Filtrar y ordenar</span></b><button class="link" id="limpiar">Limpiar</button></div>
+      <section class="fsec">
+        <div class="flabel">Ritmo</div>
+        <div class="seg3" data-grupo-ritmo></div>
+        <p class="fhelp"><span data-icon="pencil"></span>Lo elige el equipo en cada canción</p>
+      </section>
+      <section class="fsec">
+        <div class="flabel">Tono <span class="hint2">podés elegir varios</span></div>
+        <div class="keychips" id="tonos"></div>
+      </section>
+      <section class="fsec">
+        <div class="flabel">BPM <span class="v" id="bpmValor"></span></div>
+        <div class="range">
+          <div class="track"></div><div class="fill" id="bpmFill"></div>
+          <input type="range" id="bpmMin" min="60" max="140" step="1" value="60" aria-label="BPM mínimo">
+          <input type="range" id="bpmMax" min="60" max="140" step="1" value="140" aria-label="BPM máximo">
+        </div>
+        <div class="rlabels"><span>60</span><span>140</span></div>
+      </section>
+      <section class="fsec solo-movil">
+        <div class="flabel">Ordenar por</div>
+        <div id="ordenRadios"></div>
+      </section>
+      <button class="cta solo-movil" id="verResultados">Ver canciones</button>
+    </aside>
+
+    <main>
+      <div class="libhead">
+        <div><h1>Canciones</h1><div class="count" id="contador">&nbsp;</div></div>
+        <label class="sortbtn solo-escritorio"><span data-icon="sort"></span>Ordenar por: <b data-orden-texto></b><span data-icon="down"></span><select class="cubre" id="orden" aria-label="Ordenar por"></select></label>
+      </div>
+
+      <div class="m-controles solo-movil">
+        <div class="seg3" data-grupo-ritmo></div>
+        <div class="m-frow">
+          <button class="m-pill" id="pillTono">Tono: <b id="pillTonoValor">Todos</b><span data-icon="down"></span></button>
+          <label class="m-pill"><span data-icon="sort"></span><b data-orden-texto></b><span data-icon="down"></span><select class="cubre" id="ordenMovil" aria-label="Ordenar por"></select></label>
+          <button class="m-pill icon" id="abrirFiltros" aria-label="Filtrar y ordenar"><span data-icon="sliders"></span><i class="badge" id="badge" hidden></i></button>
+        </div>
+      </div>
+
+      <div class="chipsrow" id="chips"></div>
+      <div class="table" id="tabla" aria-live="polite"><div class="estado">Cargando canciones…</div></div>
+      <p class="origen" id="origen"></p>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/acordes.js"></script>
+  <script src="js/canciones.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# Edificando Adoradores · Cancionero
+
+Web para los músicos y cantantes: letras con los acordes arriba de cada frase, subir o bajar tono,
+cifrado inglés (C D E) o latino (Do Re Mi), y filtros por ritmo (rápida/lenta), tono y BPM.
+
+## Cómo está armada
+
+| Pieza | Qué hace |
+|---|---|
+| `index.html` + `js/lista.js` | Lista de canciones con buscador, filtros y orden |
+| `cancion.html` + `js/cancion.js` | Una canción: transponer, Do-Re-Mi, tamaño de letra |
+| `js/acordes.js` | Dibuja los acordes sobre la letra y hace la transposición |
+| `js/canciones.js` | Trae las canciones de Supabase (o de la copia de respaldo) y filtra/ordena |
+| `js/config.js` | Nombre del sitio y datos públicos de Supabase |
+| `canciones/*.cho` | Cada canción en formato ChordPro (texto) |
+| `respaldo/canciones.json` | Copia de todas las canciones: la web la usa si Supabase no responde |
+| `supabase/migrations/` | Estructura de la base de datos (tabla, seguridad, historial) |
+| `api/mantener-activo.js` | Visita diaria a Supabase para que no se pause (plan gratis) |
+| `scripts/` | Herramientas para importar canciones y armar el respaldo |
+| `docs/maquetas/` | Las maquetas aprobadas |
+
+No usa frameworks ni pasos de compilación: son archivos HTML, CSS y JavaScript.
+
+## Formato de una canción
+
+```
+{title: Santo es el que vive}
+{artist: Montesanto}
+{key: D#m}
+{tempo: 72}
+{ritmo: lenta}
+{source: https://acordes.lacuerda.net/...}
+{added: 2026-12-09}
+
+{section: Intro}
+[D#m] [C#] [B] [A#-G#m] [A#]
+
+[D#m]Santo es el que vive, santo es el que reina
+A Él no lo mat[C#]aron, se entregó primero
+```
+
+- El acorde va entre corchetes justo antes de la sílaba donde se toca. Para moverlo, se mueve el corchete.
+- `{ritmo: rápida}` o `{ritmo: lenta}` lo elige el equipo a mano (no depende del BPM).
+- `{tempo: ...}` es el BPM (opcional).
+
+## Agregar una canción
+
+1. Ver cómo queda (no guarda nada):
+   `node scripts/importar.mjs "<link de lacuerda.net>" --ritmo lenta --bpm 72`
+2. Si está bien, guardarla: agregar `--guardar` → crea `canciones/<nombre>.cho`
+3. Actualizar la copia de respaldo: `node scripts/respaldo.mjs`
+4. Cargarla en Supabase: `node scripts/respaldo.mjs --sql <nombre>` genera el SQL a ejecutar.
+5. Guardar en GitHub (commit + push). Vercel publica solo.
+
+## Red de seguridad
+
+- Todo el código y las canciones tienen historial en GitHub.
+- En Supabase, cada edición o borrado guarda la versión anterior en `canciones_historial`.
+- Desde la web solo se puede **leer**; nadie puede cambiar canciones desde el navegador.
+- Si Supabase falla o se pausa, la web muestra `respaldo/canciones.json`.
+- La web no aparece en Google (`noindex` + `robots.txt`).

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EC6513">
+<title>Canción · Edificando Adoradores</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cancion.css">
+</head>
+<body class="page-cancion">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="logo" data-icon="note"></span><span><b>Edificando Adoradores</b><small>Cancionero</small></span></a>
+    <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"></form>
+  </header>
+
+  <div class="m-top solo-movil"><a class="bk" href="./" aria-label="Volver a la lista" data-icon="back"></a><div><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div></div>
+
+  <div class="song-layout">
+    <aside class="tools solo-escritorio">
+      <a class="backbtn" href="./"><span data-icon="back"></span>Volver a la lista</a>
+      <div class="card">
+        <div class="trow"><span class="ic" data-icon="tono"></span><span class="lbl">Tono</span>
+          <div class="stepper"><button class="btn" data-accion="bajar" aria-label="Bajar medio tono">−</button><span class="val" data-tono-actual></span><button class="btn" data-accion="subir" aria-label="Subir medio tono">+</button></div></div>
+        <div class="trow sub"><span>Original: <b data-tono-original></b></span><button class="link" data-accion="original">Volver al original</button></div>
+      </div>
+      <div class="card">
+        <div class="trow"><span class="ic" data-icon="cifrado"></span><span class="lbl">Cifrado</span>
+          <div class="seg2"><button data-cifrado="ingles">C D E</button><button data-cifrado="latino">Do Re Mi</button></div></div>
+        <div class="trow"><span class="ic" data-icon="texto"></span><span class="lbl">Texto</span>
+          <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><span class="val plain" id="escala">100%</span><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div></div>
+      </div>
+    </aside>
+
+    <main class="sheet" id="hoja">
+      <nav class="crumbs solo-escritorio"><a href="./">Canciones</a> › <b id="miga"></b></nav>
+      <h1 id="titulo"></h1>
+      <div class="artist" id="artista"></div>
+      <div class="keyline" id="linea"></div>
+      <div class="song" id="letra"><div class="estado">Cargando canción…</div></div>
+    </main>
+  </div>
+
+  <div class="m-fade solo-movil"></div>
+  <div class="m-tool solo-movil">
+    <div class="stepper"><button class="btn" data-accion="bajar" aria-label="Bajar medio tono">−</button><span class="val" data-tono-actual></span><button class="btn" data-accion="subir" aria-label="Subir medio tono">+</button></div>
+    <span class="m-sep"></span>
+    <button class="m-tbtn" data-accion="cifrado" id="mCifrado" aria-label="Cambiar cifrado">C</button>
+    <button class="m-tbtn" data-accion="achicar" aria-label="Letra más chica">A−</button>
+    <button class="m-tbtn" data-accion="agrandar" aria-label="Letra más grande">A+</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/acordes.js"></script>
+  <script src="js/canciones.js"></script>
+  <script src="js/cancion.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+// canciones.js — Trae las canciones (de Supabase o, si falla, de la copia de respaldo)
+// y tiene las funciones para filtrar y ordenar.
+
+const BPM_MIN = 60, BPM_MAX = 140;
+const DIAS_NUEVA = 14;   // durante cuántos días una canción muestra la etiqueta "Nueva"
+
+// ---------- Carga de datos ----------
+async function pedirSupabase(consulta) {
+  const { supabaseUrl, supabaseKey } = window.CONFIG;
+  if (!supabaseUrl || !supabaseKey) throw new Error('Supabase sin configurar');
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const r = await fetch(`${supabaseUrl}/rest/v1/canciones?${consulta}`, { headers: { apikey: supabaseKey }, signal: ctrl.signal });
+    if (!r.ok) throw new Error('Supabase respondió ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+let respaldoCache = null;
+async function pedirRespaldo() {
+  if (!respaldoCache) {
+    const r = await fetch('respaldo/canciones.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('No se pudo leer la copia de respaldo');
+    respaldoCache = await r.json();
+  }
+  return respaldoCache;
+}
+
+async function cargarCanciones() {
+  try {
+    return { lista: await pedirSupabase('select=slug,titulo,artista,tono,bpm,ritmo,creada'), origen: 'supabase' };
+  } catch (e) {
+    console.warn('Usando la copia de respaldo:', e.message);
+    const d = await pedirRespaldo();
+    return { lista: d.map(({ contenido, ...c }) => c), origen: 'respaldo' };
+  }
+}
+
+async function cargarCancion(slug) {
+  try {
+    const d = await pedirSupabase(`select=*&slug=eq.${encodeURIComponent(slug)}`);
+    if (d.length) return { cancion: d[0], origen: 'supabase' };
+  } catch (e) {
+    console.warn('Usando la copia de respaldo:', e.message);
+  }
+  const d = await pedirRespaldo();
+  return { cancion: d.find((c) => c.slug === slug) || null, origen: 'respaldo' };
+}
+
+// ---------- Ayudas ----------
+const sinAcentos = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+function keyParts(k) {
+  const m = (k || '').match(/^([A-G])([#b]?)(m?)/);
+  return m ? { n: m[1], acc: m[2], minor: !!m[3] } : null;
+}
+function keyOrder(k) { const p = keyParts(k); return p ? IDX[p.n + p.acc] * 2 + (p.minor ? 1 : 0) : 999; }
+function keyLabel(k) { const p = keyParts(k); return p ? `${LATIN[p.n]}${p.acc} ${p.minor ? 'menor' : 'mayor'}` : ''; }
+
+function esNueva(c) {
+  if (!c.creada) return false;
+  return (Date.now() - new Date(c.creada).getTime()) / 86400000 <= DIAS_NUEVA;
+}
+
+// ---------- Filtrar y ordenar ----------
+function filtrar(lista, f) {
+  const q = sinAcentos(f.q || '').trim();
+  const rangoActivo = f.min > BPM_MIN || f.max < BPM_MAX;
+  return lista.filter((c) => {
+    if (f.ritmo !== 'todas' && c.ritmo !== f.ritmo) return false;
+    if (f.tonos.length && !f.tonos.includes(c.tono)) return false;
+    if (rangoActivo && (!c.bpm || c.bpm < f.min || c.bpm > f.max)) return false;
+    if (q && !sinAcentos(c.titulo + ' ' + c.artista).includes(q)) return false;
+    return true;
+  });
+}
+
+const porNombre = (a, b) => a.titulo.localeCompare(b.titulo, 'es');
+const ORDENES = {
+  tono:      { label: 'Tono',                    fn: (a, b) => keyOrder(a.tono) - keyOrder(b.tono) || porNombre(a, b) },
+  az:        { label: 'Nombre (A–Z)',            corto: 'A–Z', fn: porNombre },
+  bpmAsc:    { label: 'BPM: de lenta a rápida',  corto: 'BPM ↑', fn: (a, b) => (a.bpm || 999) - (b.bpm || 999) || porNombre(a, b) },
+  bpmDesc:   { label: 'BPM: de rápida a lenta',  corto: 'BPM ↓', fn: (a, b) => (b.bpm || -1) - (a.bpm || -1) || porNombre(a, b) },
+  recientes: { label: 'Agregadas recientemente', corto: 'Recientes', fn: (a, b) => String(b.creada || '').localeCompare(String(a.creada || '')) || porNombre(a, b) },
+};
+function ordenar(lista, orden) { return [...lista].sort(ORDENES[orden].fn); }
+
+// Grupos para los encabezados: por tono o por letra inicial
+function agrupar(lista, orden) {
+  if (orden !== 'tono' && orden !== 'az') return [{ key: null, items: lista }];
+  const grupos = [];
+  for (const c of lista) {
+    const key = orden === 'tono' ? c.tono : sinAcentos(c.titulo)[0].toUpperCase();
+    let g = grupos[grupos.length - 1];
+    if (!g || g.key !== key) { g = { key, items: [] }; grupos.push(g); }
+    g.items.push(c);
+  }
+  return grupos;
+}
+
+function conteos(lista) {
+  const c = { todas: lista.length, rapida: 0, lenta: 0, tonos: {} };
+  for (const s of lista) {
+    if (s.ritmo === 'rapida' || s.ritmo === 'lenta') c[s.ritmo]++;
+    c.tonos[s.tono] = (c.tonos[s.tono] || 0) + 1;
+  }
+  return c;
+}
+function tonosOrdenados(lista) { return [...new Set(lista.map((c) => c.tono))].sort((a, b) => keyOrder(a) - keyOrder(b)); }
+
+function ritmoBadge(r, chico) {
+  if (r === 'rapida') return `<span class="rit rapida${chico ? ' sm' : ''}">${ICON.fast}Rápida</span>`;
+  if (r === 'lenta') return `<span class="rit lenta${chico ? ' sm' : ''}">${ICON.slow}Lenta</span>`;
+  return `<span class="rit sin${chico ? ' sm' : ''}">Sin elegir</span>`;
+}

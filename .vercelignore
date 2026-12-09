@@ -1,0 +1,6 @@
+# Archivos que NO se publican en la web (son herramientas o documentación)
+docs/
+scripts/
+supabase/
+canciones/
+README.md
