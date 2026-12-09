@@ -23,6 +23,7 @@ cifrado inglés (C D E) o latino (Do Re Mi), y filtros por ritmo (rápida/lenta)
 | `canciones/*.cho` | Cada canción en formato ChordPro (texto) |
 | `respaldo/canciones.json` | Copia de todas las canciones: la web la usa si Supabase no responde |
 | `supabase/migrations/` | Estructura de la base de datos (tabla, seguridad, historial) |
+| `js/pedidos.js` + `css/pedidos.css` | Tarjeta flotante "Agregar canción": pedir canciones y ver las pedidas |
 | `api/mantener-activo.js` | Visita diaria a Supabase para que no se pause (plan gratis) |
 | `scripts/` | Herramientas para importar canciones y armar el respaldo |
 | `docs/maquetas/` | Las maquetas aprobadas |
@@ -65,6 +66,25 @@ A Él no lo mat[C#]aron, se entregó primero
 3. Actualizar la copia de respaldo: `node scripts/respaldo.mjs`
 4. Cargarla en Supabase: `node scripts/respaldo.mjs --sql <nombre>` genera el SQL a ejecutar.
 5. Guardar en GitHub (commit + push). Vercel publica solo.
+
+## Canciones pedidas
+
+En la lista hay una tarjeta flotante **Agregar canción** (abajo a la derecha). Ahí cualquiera con el link:
+
+- pide una canción (nombre, artista, link opcional, su nombre y un comentario);
+- ve la lista de **canciones pedidas**, en orden de llegada.
+
+Links directos para compartir: `…/#pedir` (abre el formulario) y `…/#pedidas` (abre la lista).
+
+Los pedidos se guardan en la tabla `pedidos` de Supabase. Desde la web solo se puede pedir y mirar:
+nadie puede editar ni borrar pedidos ni canciones. Hay un freno anti-spam (máx. 100 pendientes y 30 por hora).
+
+**Cuando se agrega una canción pedida**, se marca así y desaparece de la lista (queda guardada en el registro):
+
+```sql
+update public.pedidos set estado = 'agregada', cancion_slug = '<nombre-de-la-cancion>', resuelto = now() where id = <id>;
+-- si no se va a agregar: estado = 'descartada'
+```
 
 ## Red de seguridad
 

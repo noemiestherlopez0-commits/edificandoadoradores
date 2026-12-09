@@ -1,0 +1,101 @@
+/* pedidos.css — Tarjeta flotante "Agregar canción" y sector de canciones pedidas */
+
+/* Espacio abajo para que la tarjeta no tape la última canción */
+.lib { padding-bottom: 120px; }
+
+/* ---------- Tarjeta flotante ---------- */
+.fab { position: fixed; right: 28px; bottom: 28px; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 9px 20px 9px 9px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 32px rgba(40,25,10,.16), 0 2px 6px rgba(0,0,0,.06); text-align: left; transition: transform .18s ease, box-shadow .18s ease, opacity .2s; }
+.fab:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(40,25,10,.2), 0 2px 6px rgba(0,0,0,.06); }
+.fab:active { transform: translateY(0); }
+.fab-ic { width: 44px; height: 44px; border-radius: 13px; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+.fab-tx { display: flex; flex-direction: column; gap: 1px; }
+.fab-tx b { font-size: 15px; letter-spacing: -.01em; }
+.fab-tx small { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.fab-tx small.hay { color: var(--accent-ink); font-weight: 600; }
+body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
+
+/* ---------- Panel ---------- */
+.p-scrim { position: fixed; inset: 0; background: rgba(25,18,10,.42); z-index: 45; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.p-scrim.abierto { opacity: 1; pointer-events: auto; }
+.pedidos { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); z-index: 50; background: #fff; display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(0,0,0,.18); transform: translateX(105%); transition: transform .28s ease; visibility: hidden; }
+.pedidos.abierto { transform: none; visibility: visible; }
+.pedidos .handle { display: none; }
+.p-head { display: flex; align-items: flex-start; gap: 16px; padding: 24px 24px 0; }
+.p-head > div { flex: 1; }
+.p-head h2 { font-size: 22px; letter-spacing: -.02em; }
+.p-head p { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.p-cerrar { width: 38px; height: 38px; border-radius: 50%; background: #F2F1EE; display: grid; place-items: center; flex: none; color: var(--ink); }
+.p-cerrar:hover { background: #E9E7E2; }
+.p-cuerpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 32px; margin-top: 16px; border-top: 1px solid var(--line); }
+
+/* Formulario */
+.p-form { display: grid; gap: 12px; position: relative; }
+.campo { display: grid; gap: 6px; }
+.campo > span { font-size: 13px; font-weight: 600; }
+.campo em { color: var(--accent); font-style: normal; }
+.campo small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 4px; }
+.campo input, .campo textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); padding: 0 14px; transition: border-color .15s, box-shadow .15s; }
+.campo input { height: 44px; }
+.campo textarea { padding: 10px 14px; min-height: 66px; resize: vertical; line-height: 1.4; }
+.campo input::placeholder, .campo textarea::placeholder { color: #A9A39A; }
+.campo input:focus, .campo textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.campo.error input { border-color: #D9480F; }
+.campo .err { font-size: 12.5px; color: #C2410C; font-weight: 600; }
+.aviso { font-size: 13px; line-height: 1.4; padding: 10px 12px; border-radius: 10px; background: #FFF6E5; border: 1px solid #F9DFAE; color: #7A4B00; margin-top: -4px; }
+.aviso a { font-weight: 700; text-decoration: underline; color: inherit; }
+.aviso[hidden] { display: none; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.p-enviar { height: 48px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15.5px; margin-top: 4px; transition: filter .15s, opacity .15s; }
+.p-enviar:hover { filter: brightness(1.05); }
+.p-enviar:disabled { opacity: .6; cursor: default; filter: none; }
+.p-msg { font-size: 13.5px; line-height: 1.4; border-radius: 10px; padding: 10px 12px; }
+.p-msg:empty { display: none; }
+.p-msg.ok { background: #EBFBEE; color: #22672F; border: 1px solid #C3EDCB; }
+.p-msg.error { background: #FFF4F2; color: #B42318; border: 1px solid #FBD5CF; }
+
+/* Pestañas: Pedir una canción · Canciones pedidas */
+.p-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 16px 24px 0; padding: 3px; background: #F0EEEA; border-radius: 12px; }
+.p-tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.p-tabs button svg { width: 15px; height: 15px; }
+.p-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.p-tabs button[aria-selected="true"] svg { color: var(--accent); }
+.p-tabs i { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 1px 7px; margin-left: 2px; }
+.p-tabs i:empty { display: none; }
+.p-form[hidden], .p-lista[hidden] { display: none; }
+
+/* Lista de pedidas */
+.p-lista .p-msg { margin-bottom: 12px; }
+#listaPedidos { list-style: none; display: grid; gap: 8px; }
+.pi { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fff; }
+.pi.nuevo { border-color: #F7C9A5; background: #FFF8F2; animation: pi-entra .5s ease; }
+@keyframes pi-entra { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pi-t b { font-size: 15px; font-weight: 700; letter-spacing: -.005em; }
+.pi-t span { font-size: 13.5px; color: var(--muted); }
+.pi-t span::before { content: ' · '; }
+.pi-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.pi-m a { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; color: var(--accent-ink); font-weight: 600; background: var(--accent-soft); border-radius: 999px; padding: 2px 9px 2px 7px; }
+.pi-c { margin-top: 8px; font-size: 13px; line-height: 1.4; color: #4A4640; padding-left: 10px; border-left: 2px solid var(--line); overflow-wrap: anywhere; }
+.p-vacio { text-align: center; color: var(--muted); font-size: 14px; padding: 22px 16px; border: 1.5px dashed var(--line); border-radius: 14px; line-height: 1.45; }
+.p-vacio b { display: block; color: var(--ink); }
+.p-nota { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; }
+
+/* ---------- Celular: la tarjeta más compacta y el panel sube desde abajo ---------- */
+@media (max-width: 899px) {
+  .fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 7px 16px 7px 7px; gap: 10px; border-radius: 16px; }
+  .fab-ic { width: 40px; height: 40px; border-radius: 12px; }
+  .fab-tx b { font-size: 14.5px; }
+  .fab-tx small { font-size: 12px; }
+  .pedidos { top: auto; left: 0; width: auto; max-height: 92vh; height: 92vh; border-radius: 26px 26px 0 0; transform: translateY(105%); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-top: 8px; }
+  .pedidos .handle { display: block; }
+  .p-head { padding: 6px 18px 0; }
+  .p-tabs { margin: 14px 18px 0; }
+  .p-tabs button { font-size: 13px; gap: 5px; }
+  .p-cuerpo { margin-top: 14px; }
+  .p-head h2 { font-size: 20px; }
+  .p-cuerpo { padding: 16px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .campo input, .campo textarea { font-size: 16px; }   /* 16px evita que el iPhone haga zoom */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab, .pedidos, .p-scrim, .pi.nuevo { transition: none; animation: none; }
+}

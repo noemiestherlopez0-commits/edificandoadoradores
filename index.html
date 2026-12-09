@@ -9,6 +9,7 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/lista.css">
+<link rel="stylesheet" href="css/pedidos.css">
 </head>
 <body>
   <header class="topbar">
@@ -69,10 +70,50 @@
     </main>
   </div>
 
+  <!-- Tarjeta flotante: pedir una canción -->
+  <button class="fab" id="abrirPedidos" aria-haspopup="dialog" aria-controls="pedidos">
+    <span class="fab-ic" data-icon="plus"></span>
+    <span class="fab-tx"><b>Agregar canción</b><small id="fabSub">Pedí la que falta</small></span>
+  </button>
+
+  <!-- Sector "Agregar canción": formulario + lista de canciones pedidas -->
+  <div class="p-scrim" id="pScrim"></div>
+  <aside class="pedidos" id="pedidos" role="dialog" aria-modal="true" aria-labelledby="pTitulo" aria-hidden="true">
+    <div class="handle"></div>
+    <header class="p-head">
+      <div><h2 id="pTitulo">Agregar canción</h2><p>Escribí la canción que querés que sumemos al cancionero.</p></div>
+      <button class="p-cerrar" id="cerrarPedidos" aria-label="Cerrar" data-icon="x"></button>
+    </header>
+    <div class="p-tabs" role="tablist" aria-label="Agregar canción">
+      <button role="tab" id="tabPedir" data-tab="pedir" aria-controls="formPedido" aria-selected="true"><span data-icon="plus"></span>Pedir una canción</button>
+      <button role="tab" id="tabPedidas" data-tab="pedidas" aria-controls="seccionPedidas" aria-selected="false"><span data-icon="lista"></span>Canciones pedidas<i id="nPedidos"></i></button>
+    </div>
+    <div class="p-cuerpo">
+      <form class="p-form" id="formPedido" role="tabpanel" aria-labelledby="tabPedir" novalidate autocomplete="off">
+        <label class="campo"><span>Canción <em>*</em></span><input name="cancion" maxlength="120" placeholder="Ej: Santo es el que vive" required></label>
+        <div class="aviso" id="avisoCancion" hidden></div>
+        <label class="campo"><span>Artista o grupo</span><input name="artista" maxlength="80" placeholder="Ej: Montesanto"></label>
+        <label class="campo"><span>Link <small>opcional · lacuerda.net, YouTube…</small></span><input name="link" maxlength="300" inputmode="url" placeholder="https://"></label>
+        <label class="campo"><span>Tu nombre</span><input name="nombre" maxlength="60" placeholder="Ej: Ana"></label>
+        <label class="campo"><span>Comentario <small>opcional</small></span><textarea name="comentario" maxlength="300" rows="2" placeholder="Ej: la cantamos en Re, es para el domingo"></textarea></label>
+        <label class="trampa" aria-hidden="true">No completar<input name="web" tabindex="-1"></label>
+        <button class="p-enviar" type="submit" id="enviarPedido">Enviar pedido</button>
+        <p class="p-msg" id="msgPedido" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="p-lista" id="seccionPedidas" role="tabpanel" aria-labelledby="tabPedidas" hidden>
+        <p class="p-msg" id="msgLista" role="status" aria-live="polite"></p>
+        <ul id="listaPedidos"><li class="p-vacio">Cargando pedidos…</li></ul>
+        <p class="p-nota">En orden de llegada. Cuando la agregamos al cancionero, desaparece de esta lista.</p>
+      </section>
+    </div>
+  </aside>
+
   <script src="js/config.js"></script>
   <script src="js/iconos.js"></script>
   <script src="js/acordes.js"></script>
   <script src="js/canciones.js"></script>
   <script src="js/lista.js"></script>
+  <script src="js/pedidos.js"></script>
 </body>
 </html>

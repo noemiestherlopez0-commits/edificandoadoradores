@@ -26,7 +26,7 @@
     if (estado.max < BPM_MAX) p.set('max', estado.max);
     if (estado.orden !== 'tono') p.set('orden', estado.orden);
     const qs = p.toString();
-    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+    history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + location.hash);
   }
   const filtrosActivos = () => (estado.ritmo !== 'todas') + estado.tonos.length + (estado.min > BPM_MIN || estado.max < BPM_MAX);
 
@@ -172,6 +172,7 @@
   cargarCanciones()
     .then(({ lista, origen }) => {
       canciones = lista;
+      window.CANCIONES = lista;   // el sector de pedidos lo usa para avisar si una canción ya está
       if (origen === 'respaldo' && window.CONFIG.supabaseUrl) $('origen').textContent = 'Mostrando la copia de respaldo (la base de datos no respondió).';
       pintar();
     })
