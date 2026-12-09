@@ -45,6 +45,31 @@ function semisHacia(desde, hasta) {
   return d > 6 ? d - 12 : d;
 }
 
+// Líneas de acordes escritas sin corchetes, por ejemplo "Gm | Eb | Bb | F |" o "ESCALA: Bb".
+// También suben y bajan de tono. Las tablaturas de guitarra ("E|-----") NO se tocan: ahí la letra es la cuerda.
+const ACORDE_SUELTO = /^\(?[A-G][#b]?(?:m(?!aj)|min|maj|M|dim|aug|sus|add|º|°|\+|-)?(?:\d+|maj\d*|sus\d*|add\d+|[b#]\d+|\([^)\s]*\))*(?:\/[A-G][#b]?)?\)?$/;
+const SEPARADOR = /^(?:\|+:?|:\|+|\/|-+|–|%|:|\(|\)|\.+|\(?[xX]?\d+[xX]?\)?)$/;
+function lineaDeAcordes(l) {
+  if (/^\s*[A-Ga-g][#b]?\s*\|.*-{4,}/.test(l)) return null;               // tablatura
+  const m = l.match(/^(\s*[A-Za-zÁÉÍÓÚÑáéíóúñ][A-Za-zÁÉÍÓÚÑáéíóúñ ]*:\s*)?(.*)$/);
+  const etiqueta = m[1] || '', resto = m[2];
+  const toks = resto.replace(/\|/g, ' | ').trim().split(/\s+/).filter(Boolean);
+  if (!toks.some((t) => ACORDE_SUELTO.test(t)) || !toks.every((t) => ACORDE_SUELTO.test(t) || SEPARADOR.test(t))) return null;
+  return { etiqueta, resto };
+}
+
+// Pasa todos los acordes de un texto ChordPro a otro tono (los de [corchetes] y las líneas de acordes sueltas).
+// Los datos de arriba ({key}, {title}…) y la letra no se tocan.
+function transponerTexto(texto, semis, flats) {
+  const fmt = chordFormatter(semis, flats, false);
+  return texto.split('\n').map((l) => {
+    if (/^\s*\{/.test(l)) return l;
+    if (l.includes('[')) return l.replace(/\[([^\]]+)\]/g, (_, c) => `[${fmt(c)}]`);
+    const la = lineaDeAcordes(l);
+    return la ? la.etiqueta + la.resto.replace(/[^\s|]+/g, (t) => (ACORDE_SUELTO.test(t) ? fmt(t) : t)) : l;
+  }).join('\n');
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function renderSong(src, opts = {}) {
@@ -81,7 +106,15 @@ function renderSong(src, opts = {}) {
       continue;
     }
     lastSection = -1;
-    if (!hasChord) { out.push(`<div class="line plain">${esc(l)}</div>`); continue; }
+    if (!hasChord) {
+      const la = lineaDeAcordes(l);
+      if (la) {   // acordes sin corchetes: se respetan los espacios y las barras, y los acordes se transponen
+        const html = la.resto.replace(/[^\s|]+/g, (t) => (ACORDE_SUELTO.test(t) ? `\u0000${t}\u0001` : t));
+        const pintado = esc(html).replace(/\u0000([^\u0001]*)\u0001/g, (_, t) => `<b class="ch">${esc(fmt(t))}</b>`);
+        out.push(`<div class="line plain barras">${esc(la.etiqueta)}${pintado}</div>`);
+      } else out.push(`<div class="line plain">${esc(l)}</div>`);
+      continue;
+    }
 
     const segs = [];
     if (parts[0]) segs.push({ chord: null, text: parts[0] });

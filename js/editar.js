@@ -77,6 +77,18 @@
     $('eHombre').innerHTML = opciones(menor, c.tono_hombre || '', true);
     $('eBpm').value = c.bpm || '';
     ponerRitmo(c.ritmo || '');
+    $('eTranspSi').checked = true;
+    avisoTransponer();
+  }
+
+  // Si cambia el tono original, se ofrece pasar los acordes al tono nuevo (marcado de entrada)
+  function avisoTransponer() {
+    const de = window.CANCION.tono, a = $('eTono').value;
+    const semis = de && a !== de ? semisHacia(de, a) : null;
+    $('eTransp').hidden = semis === null;
+    $('eTranspNo').hidden = !(de && a !== de && semis === null);
+    $('eTranspDe').textContent = de; $('eTranspA').textContent = a;
+    return semis;
   }
 
   function ponerRitmo(r) {
@@ -86,6 +98,7 @@
 
   // Si cambia el tono original de mayor a menor (o al revés), los de mujer/hombre tienen que acompañar
   $('eTono').addEventListener('change', () => {
+    avisoTransponer();
     const menor = /m$/.test($('eTono').value);
     for (const id of ['eMujer', 'eHombre']) {
       const actual = $(id).value;
@@ -128,7 +141,12 @@
     };
     $('guardar').disabled = true; msg.textContent = 'Guardando…'; msg.className = 'e-msg';
     try {
-      const r = await rpc('editar_cancion', datos);
+      const semis = avisoTransponer();
+      const conAcordes = semis !== null && semis !== 0 && $('eTranspSi').checked;
+      if (conAcordes) {   // la letra con los acordes ya pasados al tono nuevo; se guarda todo junto
+        datos.p_letra = transponerTexto(separar(c.contenido || '').letra, semis, useFlats(datos.p_tono, 0));
+      }
+      const r = await rpc(conAcordes ? 'editar_cancion_y_letra' : 'editar_cancion', datos);
       if (!r.ok) {
         if (/clave/i.test(r.error) && !/intentos/i.test(r.error)) {   // la clave cambió o es incorrecta
           guardarClave('');

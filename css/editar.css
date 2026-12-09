@@ -116,3 +116,10 @@
   #leTexto { font-size: 16px; padding: 12px; }   /* 16px: en iPhone no hace zoom al escribir */
   .le-ver { padding: 4px 16px calc(30px + env(safe-area-inset-bottom)); }
 }
+
+/* Al cambiar el tono original: pasar también los acordes */
+.e-transp { display: flex; gap: 10px; align-items: flex-start; margin-top: -4px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.e-transp[hidden], .e-transp-no[hidden] { display: none; }
+.e-transp input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+.e-transp b { font-family: var(--mono); }
+.e-transp-no { margin-top: -4px; font-size: 13px; color: var(--muted); }

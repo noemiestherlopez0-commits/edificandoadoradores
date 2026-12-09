@@ -48,6 +48,7 @@
 .song .ch:empty { display: none; }
 .song .ly { white-space: pre; }
 .song .sec { color: var(--muted); margin: 4px 0 2px; display: flex; align-items: baseline; gap: .15em 2ch; flex-wrap: wrap; }
+.song .barras .ch { padding-right: 0; }
 .song .chords-only { display: inline-flex; gap: 2ch; flex-wrap: wrap; }
 .song .sec .chords-only { display: contents; }
 .song .gap { height: 1.15em; }
