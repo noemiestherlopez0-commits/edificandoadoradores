@@ -67,6 +67,19 @@ A Él no lo mat[C#]aron, se entregó primero
 4. Cargarla en Supabase: `node scripts/respaldo.mjs --sql <nombre>` genera el SQL a ejecutar.
 5. Guardar en GitHub (commit + push). Vercel publica solo.
 
+Si el link es la página con todas las versiones (sin `.shtml` al final), se usa la versión
+mejor valorada, completa. Para elegir otra, pasar el link de esa versión (ej. `...-3.shtml`).
+El tono se calcula con los acordes: revisarlo y corregirlo en `{key: ...}` si hace falta.
+
+### Muchas canciones juntas
+
+Con una planilla CSV con columnas `Nombre`, `Artista` y `Enlace`:
+
+1. Ver cómo quedan: `node scripts/importar-lote.mjs canciones.csv --previas carpeta/`
+   (avisa con "REVISAR" las que conviene mirar: pocos acordes, tono dudoso, etc.)
+2. Guardarlas: agregar `--guardar` (las que ya existen no se tocan).
+3. Seguir desde el paso 3 de arriba.
+
 ## Canciones pedidas
 
 En la lista hay una tarjeta flotante **Agregar canción** (abajo a la derecha). Ahí cualquiera con el link:
