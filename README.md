@@ -80,6 +80,20 @@ Con una planilla CSV con columnas `Nombre`, `Artista` y `Enlace`:
 2. Guardarlas: agregar `--guardar` (las que ya existen no se tocan).
 3. Seguir desde el paso 3 de arriba.
 
+## Editar tonos, BPM y ritmo desde la web
+
+En cada canción está el botón del lápiz ✏️. Con la **clave del equipo** se puede cambiar el tono
+original, el tono de mujer y de hombre, el BPM (con el botón "Marcar" se calcula tocando al ritmo)
+y si es rápida o lenta. El cambio lo ve todo el equipo al instante.
+
+- La clave la revisa Supabase y se guarda cifrada (`privado.clave_edicion`); no está en el código.
+- Después de 8 claves equivocadas desde un mismo lugar (o 30 en total) se frena 15 minutos.
+- Cada cambio queda en `canciones_historial`, así se puede volver atrás.
+- Para pasar esos cambios a los archivos y al respaldo:
+  `node scripts/traer-de-supabase.mjs --guardar` y luego `node scripts/respaldo.mjs` (y commit + push).
+- Cambiar la clave (desde el editor SQL de Supabase):
+  `update privado.clave_edicion set hash = extensions.crypt('NUEVA-CLAVE', extensions.gen_salt('bf', 10)), actualizada = now() where id = 1;`
+
 ## Canciones pedidas
 
 En la lista hay una tarjeta flotante **Agregar canción** (abajo a la derecha). Ahí cualquiera con el link:

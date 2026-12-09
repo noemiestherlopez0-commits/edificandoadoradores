@@ -67,12 +67,14 @@
     const n = filtrosActivos();
     $('limpiar').classList.toggle('act', n > 0 || !!estado.q);
     $('badge').hidden = !n; $('badge').textContent = n;
+    $('badgeTop').hidden = !n; $('badgeTop').textContent = n;
     let chips = '';
     if (estado.q) chips += `<button class="achip" data-quitar="q">“${esc(estado.q)}”${ICON.x}</button>`;
     if (estado.ritmo !== 'todas') chips += `<button class="achip ${estado.ritmo}" data-quitar="ritmo">${estado.ritmo === 'rapida' ? 'Rápidas' : 'Lentas'}${ICON.x}</button>`;
     for (const k of estado.tonos) chips += `<button class="achip" data-quitar="tono" data-tono="${esc(k)}">Tono ${esc(k)}${ICON.x}</button>`;
     if (estado.min > BPM_MIN || estado.max < BPM_MAX) chips += `<button class="achip" data-quitar="bpm">${estado.min}–${estado.max} BPM${ICON.x}</button>`;
-    $('chips').innerHTML = chips ? `<span class="lbl">Filtros activos:</span>${chips}` : '';
+    $('chips').innerHTML = chips ? `<span class="lbl">${ICON.sliders}</span>${chips}` : '';
+    $('chips').classList.toggle('solo-busqueda', !!estado.q && n === 0);
 
     $('contador').innerHTML = `Mostrando <b>${lista.length}</b> de ${canciones.length}`;
     $('verResultados').textContent = `Ver ${lista.length} ${lista.length === 1 ? 'canción' : 'canciones'}`;
@@ -105,6 +107,7 @@
         html += `<a class="trw ${esNueva(c) ? 'is-new' : ''}" href="cancion.html?c=${encodeURIComponent(c.slug)}">
           <div><div class="t">${esc(c.titulo)}${esNueva(c) ? '<span class="newtag">Nueva</span>' : ''}</div>
             <div class="a">${esc(c.artista || '—')}${sub ? '<span class="m-sub">·</span><span class="m-sub">' + sub + '</span>' : ''}</div></div>
+          <span class="m-rit ${c.ritmo || ''}" title="${c.ritmo === 'rapida' ? 'Rápida' : c.ritmo === 'lenta' ? 'Lenta' : ''}">${c.ritmo === 'rapida' ? ICON.fast : c.ritmo === 'lenta' ? ICON.slow : ''}</span>
           <div><span class="kpill">${esc(c.tono)}</span></div>
           <div class="c-bpm">${c.bpm ? `<b>${c.bpm}</b><span class="bar"><i class="${c.ritmo || ''}" style="width:${ancho}%"></i></span>` : '<span class="nobpm">Falta BPM</span>'}</div>
           <div class="c-rit">${ritmoBadge(c.ritmo)}</div>
@@ -144,7 +147,9 @@
       estado.orden = c === 'bpm' ? (estado.orden === 'bpmAsc' ? 'bpmDesc' : 'bpmAsc') : c;
     }
     else if (b.id === 'limpiar') limpiar();
-    else if (b.id === 'abrirFiltros' || b.id === 'pillTono') { abrirPanel(true); return; }
+    else if (b.id === 'abrirFiltros' || b.id === 'abrirFiltrosTop' || b.id === 'pillTono') { abrirPanel(true); return; }
+    else if (b.id === 'abrirBuscar') { buscando(true); return; }
+    else if (b.id === 'cerrarBuscar') { buscando(false); estado.q = ''; $('buscar').value = ''; }
     else if (b.id === 'verResultados') { abrirPanel(false); return; }
     else return;
     pintar();
@@ -156,8 +161,14 @@
   $('scrim').addEventListener('click', () => abrirPanel(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirPanel(false); });
 
-  if (matchMedia('(max-width: 520px)').matches) $('buscar').placeholder = 'Buscar…';
+  // En el celular el buscador es solo una lupa: al tocarla se abre arriba
+  function buscando(si) {
+    document.querySelector('.topbar').classList.toggle('buscando', si);
+    if (si) $('buscar').focus();
+  }
+  if (matchMedia('(max-width: 899px)').matches) $('buscar').placeholder = '';
   $('buscar').value = estado.q;
+  if (estado.q) buscando(true);
   $('buscar').addEventListener('input', (e) => { estado.q = e.target.value; pintar(); });
 
   for (const id of ['orden', 'ordenMovil']) {

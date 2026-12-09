@@ -54,7 +54,7 @@ main { min-width: 0; }
 select.cubre { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 
 .chipsrow { display: flex; gap: 8px; margin-bottom: 14px; align-items: center; min-height: 30px; flex-wrap: wrap; }
-.chipsrow .lbl { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.chipsrow .lbl { font-size: 13px; color: var(--muted); margin-right: 2px; display: flex; }
 .achip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
 .achip svg { color: var(--muted); }
 .achip.lenta { background: var(--slow-bg); border-color: #DBE4FF; color: var(--slow); }
@@ -140,4 +140,38 @@ select.cubre { position: absolute; inset: 0; width: 100%; height: 100%; opacity:
 @media (max-width: 520px) {
   .topbar .brand small { display: none; }
   .topbar .brand b { font-size: 15px; white-space: normal; line-height: 1.1; max-width: 120px; }
+}
+
+/* ---------- Celular simplificado: lupa y símbolos en lugar de texto ---------- */
+.t-acciones { display: none; }
+.m-rit { display: none; }
+@media (max-width: 899px) {
+  .topbar { gap: 10px; padding: 0 12px 0 16px; height: 62px; }
+  .t-acciones { display: flex !important; gap: 6px; margin-left: auto; }
+  .t-ic { width: 44px; height: 44px; border-radius: 14px; background: #F2F1EE; display: grid; place-items: center; position: relative; color: var(--ink); }
+  .t-ic svg { width: 20px; height: 20px; }
+  .t-ic .badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; font-style: normal; font-weight: 700; display: grid; place-items: center; padding: 0 5px; }
+  .topbar .search { display: none; }
+  .topbar.buscando .brand, .topbar.buscando .t-acciones { display: none !important; }
+  .topbar.buscando .search { display: flex; flex: 1; margin: 0; }
+  .t-cerrar { display: grid !important; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #E6E3DD; color: var(--ink); flex: none; margin-right: -8px; }
+  .search input::-webkit-search-cancel-button { display: none; }
+
+  .libhead, .m-controles { display: none !important; }
+  .lib { padding-top: 0; }
+  .chipsrow:not(:empty) { padding-top: 10px; }
+  .chipsrow.solo-busqueda { display: none; }
+  .grp { display: none; }
+  .trw, .grp + .trw { border-top: 1px solid #F1EFEB; }
+  .table { border-top: 0; }
+  .trw { padding: 13px 16px; align-items: center; }
+  .trw .a .m-sub { display: none; }
+  .m-rit { display: grid; place-items: center; width: 22px; flex: none; }
+  .m-rit svg { width: 18px; height: 18px; }
+  .m-rit.rapida { color: var(--fast); }
+  .m-rit.lenta { color: var(--slow); }
+  .trw.is-new { background: transparent; }
+  .newtag { display: none; }
+  .chipsrow [data-quitar="q"] { display: none; }   /* la búsqueda ya se ve en el buscador */
+
 }

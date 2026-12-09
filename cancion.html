@@ -9,6 +9,7 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/cancion.css">
+<link rel="stylesheet" href="css/editar.css">
 </head>
 <body class="page-cancion">
   <header class="topbar">
@@ -16,7 +17,7 @@
     <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"></form>
   </header>
 
-  <div class="m-top solo-movil"><a class="bk" href="./" aria-label="Volver a la lista" data-icon="back"></a><div><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div></div>
+  <div class="m-top solo-movil"><a class="bk" href="./" aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar tonos, BPM y ritmo" data-icon="pencil"></button></div>
 
   <div class="song-layout">
     <aside class="tools solo-escritorio">
@@ -33,6 +34,7 @@
         <div class="trow"><span class="ic" data-icon="texto"></span><span class="lbl">Texto</span>
           <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><span class="val plain" id="escala">100%</span><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div></div>
       </div>
+      <button class="editbtn" data-abrir-editor><span data-icon="pencil"></span>Editar tonos, BPM y ritmo</button>
     </aside>
 
     <main class="sheet" id="hoja">
@@ -44,6 +46,50 @@
       <div class="song" id="letra"><div class="estado">Cargando canción…</div></div>
     </main>
   </div>
+
+  <!-- Editar los datos de la canción (con la clave del equipo) -->
+  <div class="e-scrim" id="eScrim"></div>
+  <aside class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="eTitulo" aria-hidden="true">
+    <div class="handle"></div>
+    <header class="e-head">
+      <div><h2 id="eTitulo">Editar canción</h2><p id="eSub"></p></div>
+      <button class="e-cerrar" id="cerrarEditor" aria-label="Cerrar" data-icon="x"></button>
+    </header>
+
+    <form class="e-clave" id="formClave" novalidate autocomplete="off">
+      <p>Para cambiar los datos hace falta la clave del equipo.</p>
+      <label class="campo"><span>Clave</span><input id="clave" type="password" inputmode="numeric" autocomplete="off" maxlength="40"></label>
+      <button class="e-boton" type="submit" id="entrar">Entrar</button>
+      <p class="e-msg" id="msgClave" role="status" aria-live="polite"></p>
+    </form>
+
+    <form class="e-form" id="formEditar" novalidate autocomplete="off" hidden>
+      <label class="campo"><span>Tono original <small>en el que están escritos los acordes</small></span><select id="eTono"></select></label>
+      <div class="e-dos">
+        <label class="campo"><span>Tono mujer</span><select id="eMujer"></select></label>
+        <label class="campo"><span>Tono hombre</span><select id="eHombre"></select></label>
+      </div>
+      <div class="campo"><span>Velocidad (BPM)</span>
+        <div class="e-bpm">
+          <button type="button" class="e-paso" data-bpm="-1" aria-label="Bajar BPM">−</button>
+          <input id="eBpm" type="number" inputmode="numeric" min="30" max="250" placeholder="—" aria-label="BPM">
+          <button type="button" class="e-paso" data-bpm="1" aria-label="Subir BPM">+</button>
+          <button type="button" class="e-tap" id="eTap"><span data-icon="metro"></span><span id="eTapTx">Marcar</span></button>
+        </div>
+        <small class="e-ayuda">Tocá “Marcar” al ritmo de la canción y calcula el BPM.</small>
+      </div>
+      <div class="campo"><span>Ritmo</span>
+        <div class="e-ritmo" id="eRitmo">
+          <button type="button" data-r="">Sin elegir</button>
+          <button type="button" data-r="rapida" class="rapida"><span data-icon="fast"></span>Rápida</button>
+          <button type="button" data-r="lenta" class="lenta"><span data-icon="slow"></span>Lenta</button>
+        </div>
+      </div>
+      <button class="e-boton" type="submit" id="guardar">Guardar</button>
+      <p class="e-msg" id="msgEditar" role="status" aria-live="polite"></p>
+      <button type="button" class="e-salir" id="salirEdicion">Olvidar la clave en este dispositivo</button>
+    </form>
+  </aside>
 
   <div class="m-fade solo-movil"></div>
   <div class="m-tool solo-movil">
@@ -59,5 +105,6 @@
   <script src="js/acordes.js"></script>
   <script src="js/canciones.js"></script>
   <script src="js/cancion.js"></script>
+  <script src="js/editar.js"></script>
 </body>
 </html>

@@ -81,10 +81,10 @@ body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
 
 /* ---------- Celular: la tarjeta más compacta y el panel sube desde abajo ---------- */
 @media (max-width: 899px) {
-  .fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 7px 16px 7px 7px; gap: 10px; border-radius: 16px; }
-  .fab-ic { width: 40px; height: 40px; border-radius: 12px; }
-  .fab-tx b { font-size: 14.5px; }
-  .fab-tx small { font-size: 12px; }
+  /* En el celular: solo el símbolo + */
+  .fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding: 0; border-radius: 50%; }
+  .fab-ic { width: 58px; height: 58px; border-radius: 50%; }
+  .fab-tx { display: none; }
   .pedidos { top: auto; left: 0; width: auto; max-height: 92vh; height: 92vh; border-radius: 26px 26px 0 0; transform: translateY(105%); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-top: 8px; }
   .pedidos .handle { display: block; }
   .p-head { padding: 6px 18px 0; }

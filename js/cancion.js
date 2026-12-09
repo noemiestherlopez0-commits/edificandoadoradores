@@ -92,12 +92,16 @@
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cancion) pantallaEncendida(); });
 
+  // El editor (editar.js) avisa cuando se guardaron cambios
+  window.cancionActualizada = (c) => { cancion = c; window.CANCION = c; pintar(); };
+
   ponerIconos();
   if (!slug) { mostrarError('Falta elegir una canción', 'Volvé a la lista y tocá una.'); return; }
   cargarCancion(slug)
     .then(({ cancion: c }) => {
       if (!c) { mostrarError('No encontré esa canción', 'Puede que el link esté mal escrito.'); return; }
       cancion = c;
+      window.CANCION = c;
       document.title = `${c.titulo} · Edificando Adoradores`;
       $('titulo').textContent = c.titulo; $('miga').textContent = c.titulo; $('mTitulo').textContent = c.titulo;
       $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
