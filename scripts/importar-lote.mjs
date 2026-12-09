@@ -10,6 +10,7 @@
 // Las vistas previas quedan en la carpeta que indique --previas (por defecto, no se escriben).
 // (En la máquina de Claude se corre con NODE_USE_ENV_PROXY=1 para salir a internet.)
 
+import { crearSlug } from './chordpro.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -79,7 +80,15 @@ async function main() {
       const { html, url: version } = await traerPaginaLacuerda(url);
       const res = convertirLacuerda(html, { titulo: nombre.trim(), artista: (artista || '').trim(), fuente: version });
       const rev = revisar(res);
-      const destino = path.join(RAIZ, 'canciones', res.slug + '.cho');
+      let destino = path.join(RAIZ, 'canciones', res.slug + '.cho');
+      // Mismo nombre que otra canción pero de otro artista (ej. "Gracias"): el archivo lleva también el artista
+      if (fs.existsSync(destino)) {
+        const artistaExistente = (fs.readFileSync(destino, 'utf8').match(/\{artist:\s*([^}]*)\}/) || [])[1] || '';
+        if (crearSlug(artistaExistente) !== crearSlug(res.artista || '')) {
+          res.slug = res.slug + '-' + crearSlug(res.artista || 'otra');
+          destino = path.join(RAIZ, 'canciones', res.slug + '.cho');
+        }
+      }
       let estado = 'vista previa';
       if (fs.existsSync(destino)) estado = 'ya existía (no se tocó)';
       else if (guardarlas) { fs.writeFileSync(destino, res.texto); estado = 'guardada'; }

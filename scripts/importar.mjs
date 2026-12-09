@@ -157,7 +157,7 @@ export function convertirLacuerda(html, opciones = {}) {
   const lineas = crudas.map((l) => {
     const tieneAcordes = /<a\b/i.test(l);
     // los corchetes de la letra (ej: [X2]) se cambian por paréntesis para no confundirlos con acordes
-    let texto = decodificar(sinEtiquetas(l)).replace(/[\u0080-\u009f\u200b\ufeff]/g, '').replace(/\s+$/, '');
+    let texto = decodificar(sinEtiquetas(l)).normalize('NFC').replace(/\u00a0/g, ' ').replace(/[\u0080-\u009f\u200b\ufeff]/g, '').replace(/\s+$/, '');
     if (tieneAcordes) texto = texto.replace(/([A-G][#b]?[^\s/]*)\/(\s+)([A-G][#b]?)/g, '$1/$3$2');
     if (!tieneAcordes) texto = texto.replace(/\[([^\]]*)\]/g, '($1)');
     // Tablatura ("E) -0-  E) -2-"), o una línea con más palabras que acordes (letra o indicaciones):
