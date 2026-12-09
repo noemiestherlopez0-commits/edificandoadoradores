@@ -183,3 +183,7 @@ select.cubre { position: absolute; inset: 0; width: 100%; height: 100%; opacity:
 @keyframes deshacerEntra { from { transform: translateY(12px); opacity: 0; } }
 @media (max-width: 899px) { .deshacer { left: 12px; right: 86px; bottom: calc(16px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .deshacer { animation: none; } }
+
+/* Buscando por frase: el pedacito de letra donde aparece */
+.trw .frase { margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.trw .frase mark { background: var(--accent-soft); color: var(--accent-ink); font-style: normal; font-weight: 700; border-radius: 4px; padding: 0 2px; }

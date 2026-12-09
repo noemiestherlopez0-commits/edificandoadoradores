@@ -94,3 +94,46 @@
   .m-tool .stepper .btn { width: 36px; height: 36px; }
   .m-tool .stepper .val { min-width: 46px; }
 }
+
+/* ---------- Barra de abajo (celular): − tono + | acordes | lista ---------- */
+.m-tool { gap: 6px; }
+.m-paso { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #CBD7E6; background: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 500; line-height: 1; flex: none; }
+.m-paso:active { transform: scale(.94); }
+.m-paso:disabled { opacity: .35; }
+.m-tono { flex: 1; min-width: 62px; height: 48px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.m-tono:active { background: var(--accent-soft); }
+.m-tono b { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--accent-ink); line-height: 1.1; }
+.m-tono small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+.m-acordes { height: 48px; min-width: 56px; padding: 0 6px; border-radius: 14px; background: var(--chip); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; color: var(--ink); }
+.m-acordes small { font-size: 10.5px; font-weight: 700; }
+.m-acordes-ic { display: grid; place-items: center; height: 20px; }
+.m-acordes.on { background: var(--accent-soft); color: var(--accent-ink); }
+.m-tool .m-volver { flex: none; }
+
+/* Tamaño de letra (celular) */
+.m-aa { font-weight: 800; font-size: 15px; letter-spacing: -.02em; margin-right: 6px; }
+.m-aa.on { background: var(--accent-soft); color: var(--accent-ink); }
+.m-texto { position: fixed; top: 64px; right: 10px; z-index: 40; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(var(--sombra), .18); padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; }
+.m-texto[hidden] { display: none !important; }
+
+/* Ocultar acordes: queda solo la letra */
+.song.sin-acordes .ch, .song.sin-acordes .barras, .song.sin-acordes .chords-only { display: none; }
+.song.sin-acordes .line:has(> .chords-only:only-child) { display: none; }
+
+/* Tono y BPM en la misma línea también en el celular */
+@media (max-width: 899px) {
+  .keyline { flex-wrap: nowrap; white-space: nowrap; gap: 6px; }
+  .keyline .orig, .keyline .rit.sin { display: none; }
+  .keyline .kdiv { margin: 0 4px; flex: none; }
+  .keyline .chip, .keyline .rit { flex: none; }
+}
+@media (max-width: 360px) {
+  .m-paso { width: 40px; height: 40px; }
+  .m-acordes { min-width: 50px; }
+  .keyline { font-size: 13.5px; gap: 5px; }
+}
+@media (max-width: 899px) {
+  .keyline { overflow: hidden; }
+  .keyline .metro { min-width: 0; overflow: hidden; }
+  .keyline .metro > :last-child { overflow: hidden; text-overflow: ellipsis; }
+}

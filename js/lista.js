@@ -35,7 +35,9 @@
     guardarEnUrl();
     const cR = conteos(filtrar(canciones, { ...estado, ritmo: 'todas' }));
     const cT = conteos(filtrar(canciones, { ...estado, tonos: [] }));
-    const lista = ordenar(filtrar(canciones, estado), estado.orden);
+    let lista = ordenar(filtrar(canciones, estado), estado.orden);
+    // Buscando: primero las que coinciden por título o artista, después las que lo tienen en la letra
+    if (estado.q.trim() && estado.orden !== 'tono') lista = [...lista.filter((c) => enTitulo(c, estado.q)), ...lista.filter((c) => !enTitulo(c, estado.q))];
 
     // Ritmo (hay dos grupos: el del panel y el de arriba en el celular)
     const opt = (id, label, n, icon) => `<button class="${estado.ritmo === id ? 'on ' : ''}${id}" data-ritmo="${id}" aria-pressed="${estado.ritmo === id}"><span class="l">${icon || ''}${label}</span><i>${n}</i></button>`;
@@ -100,13 +102,15 @@
     for (const g of agrupar(lista, o)) {
       if (g.key && o === 'tono') html += `<div class="grp"><b>${esc(g.key)}</b><span>${keyLabel(g.key)}</span><i>${g.items.length} ${g.items.length === 1 ? 'canción' : 'canciones'}</i></div>`;
       for (const c of g.items) {
+        const f = estado.q.trim() && !enTitulo(c, estado.q) ? buscarFrase(c, estado.q) : null;
+        const frase = f ? `<div class="frase">${esc(f.antes)}<mark>${esc(f.frase)}</mark>${esc(f.despues)}</div>` : '';
         const ancho = c.bpm ? Math.max(6, Math.min(100, ((c.bpm - 50) / 100) * 100)) : 0;
         const sub = c.bpm
           ? `<span class="rt ${c.ritmo || ''}">${c.ritmo === 'rapida' ? ICON.fast : c.ritmo === 'lenta' ? ICON.slow : ''}${c.bpm} BPM</span>`
           : (c.ritmo ? `<span class="rt ${c.ritmo}">${c.ritmo === 'rapida' ? ICON.fast + 'Rápida' : ICON.slow + 'Lenta'}</span>` : '');
         html += `<a class="trw ${esNueva(c) ? 'is-new' : ''}" href="cancion.html?c=${encodeURIComponent(c.slug)}">
           <div><div class="t">${esc(c.titulo)}${esNueva(c) ? '<span class="newtag">Nueva</span>' : ''}</div>
-            <div class="a">${esc(c.artista || '—')}${sub ? '<span class="m-sub">·</span><span class="m-sub">' + sub + '</span>' : ''}</div></div>
+            <div class="a">${esc(c.artista || '—')}${sub ? '<span class="m-sub">·</span><span class="m-sub">' + sub + '</span>' : ''}</div>${frase}</div>
           <span class="m-rit ${c.ritmo || ''}" title="${c.ritmo === 'rapida' ? 'Rápida' : c.ritmo === 'lenta' ? 'Lenta' : ''}">${c.ritmo === 'rapida' ? ICON.fast : c.ritmo === 'lenta' ? ICON.slow : ''}</span>
           <div><span class="kpill">${esc(c.tono)}</span></div>
           <div class="c-bpm">${c.bpm ? `<b>${c.bpm}</b><span class="bar"><i class="${c.ritmo || ''}" style="width:${ancho}%"></i></span>` : '<span class="nobpm">Falta BPM</span>'}</div>
@@ -167,7 +171,7 @@
     document.body.classList.toggle('buscando', si);
     if (si) $('buscar').focus();
   }
-  if (matchMedia('(max-width: 899px)').matches) $('buscar').placeholder = '';
+  if (matchMedia('(max-width: 899px)').matches) $('buscar').placeholder = 'Canción, artista o frase';
   $('buscar').value = estado.q;
   if (estado.q) buscando(true);
   $('buscar').addEventListener('input', (e) => { estado.q = e.target.value; pintar(); });

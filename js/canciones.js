@@ -29,11 +29,12 @@ async function pedirRespaldo() {
 
 async function cargarCanciones() {
   try {
-    return { lista: await pedirSupabase('select=slug,titulo,artista,tono,bpm,ritmo,creada'), origen: 'supabase' };
+    const d = await pedirSupabase('select=slug,titulo,artista,tono,bpm,ritmo,creada,contenido');
+    return { lista: d.map(conLetra), origen: 'supabase' };
   } catch (e) {
     console.warn('Usando la copia de respaldo:', e.message);
     const d = await pedirRespaldo();
-    return { lista: d.map(({ contenido, ...c }) => c), origen: 'respaldo' };
+    return { lista: d.map(conLetra), origen: 'respaldo' };
   }
 }
 
@@ -63,6 +64,39 @@ function esNueva(c) {
   return (Date.now() - new Date(c.creada).getTime()) / 86400000 <= DIAS_NUEVA;
 }
 
+// ---------- Buscar por frases de la letra ----------
+// Cada letra se pasa a minúsculas sin tildes ni signos, letra por letra (así las posiciones coinciden
+// con el texto original y se puede mostrar el pedacito donde aparece la frase).
+const MIN_FRASE = 3;   // con menos letras solo se busca en el título y el artista
+function normalizarIgual(s) {
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const n = s[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    out += /^[a-z0-9]$/.test(n) ? n : ' ';
+  }
+  return out;
+}
+function conLetra({ contenido, ...c }) {
+  const lineas = (contenido || '').replace(/\r/g, '').split('\n')
+    .filter((l) => !/^\s*\{/.test(l) && !(l.indexOf('[') < 0 && lineaDeAcordes(l)) && !/^\s*[A-Ga-g][#b]?\s*\|.*-{4,}/.test(l))
+    .map((l) => l.replace(/\[[^\]]*\]/g, '').trim()).filter(Boolean);
+  const letra = lineas.join(' ');
+  return { ...c, letra, letraNorm: normalizarIgual(letra) };
+}
+// Devuelve el pedacito de letra donde está la frase, o null
+function buscarFrase(c, q) {
+  const palabras = normalizarIgual(q).trim().split(/\s+/).filter(Boolean);
+  if (!c.letraNorm || palabras.join('').length < MIN_FRASE) return null;
+  const m = new RegExp('(?:^|\\s)(' + palabras.join('\\s+') + ')').exec(c.letraNorm);
+  if (!m) return null;
+  const ini = m.index + m[0].length - m[1].length, fin = ini + m[1].length;
+  let a = Math.max(0, ini - 28), z = Math.min(c.letra.length, fin + 40);
+  if (a > 0) a = c.letra.indexOf(' ', a) + 1 || a;
+  if (z < c.letra.length) z = c.letra.lastIndexOf(' ', z) > fin ? c.letra.lastIndexOf(' ', z) : z;
+  return { antes: (a > 0 ? '…' : '') + c.letra.slice(a, ini), frase: c.letra.slice(ini, fin), despues: c.letra.slice(fin, z) + (z < c.letra.length ? '…' : '') };
+}
+const enTitulo = (c, q) => sinAcentos(c.titulo + ' ' + c.artista).includes(sinAcentos(q || '').trim());
+
 // ---------- Filtrar y ordenar ----------
 function filtrar(lista, f) {
   const q = sinAcentos(f.q || '').trim();
@@ -71,7 +105,7 @@ function filtrar(lista, f) {
     if (f.ritmo !== 'todas' && c.ritmo !== f.ritmo) return false;
     if (f.tonos.length && !f.tonos.includes(c.tono)) return false;
     if (rangoActivo && (!c.bpm || c.bpm < f.min || c.bpm > f.max)) return false;
-    if (q && !sinAcentos(c.titulo + ' ' + c.artista).includes(q)) return false;
+    if (q && !enTitulo(c, q) && !buscarFrase(c, f.q)) return false;
     return true;
   });
 }

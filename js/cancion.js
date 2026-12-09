@@ -10,6 +10,7 @@
     semis: Number(guardado('tono:' + slug, 0)) || 0,
     latino: guardado('cifrado', 'ingles') === 'latino',
     escala: Number(guardado('escala', 1)) || 1,
+    acordes: guardado('acordes', 'si') !== 'no',   // ocultar acordes: para cantar solo con la letra
   };
   let cancion = null;
 
@@ -45,9 +46,15 @@
     document.querySelectorAll('[data-accion="bajar"]').forEach((b) => { b.disabled = prefs.semis <= -11; });
     document.querySelectorAll('[data-accion="subir"]').forEach((b) => { b.disabled = prefs.semis >= 11; });
     document.querySelectorAll('[data-cifrado]').forEach((b) => { b.classList.toggle('on', (b.dataset.cifrado === 'latino') === prefs.latino); });
-    $('mCifrado').textContent = prefs.latino ? 'Do' : 'C';
-    $('mCifrado').classList.toggle('on', prefs.latino);
-    $('escala').textContent = Math.round(prefs.escala * 100) + '%';
+    $('mCifradoTx').textContent = prefs.latino ? 'Do Re Mi' : 'C D E';
+    document.querySelectorAll('[data-escala]').forEach((e) => { e.textContent = Math.round(prefs.escala * 100) + '%'; });
+    document.querySelectorAll('[data-acordes]').forEach((b) => { b.classList.toggle('on', (b.dataset.acordes === 'si') === prefs.acordes); });
+    $('mAcordes').setAttribute('aria-pressed', String(!prefs.acordes));
+    $('mAcordes').classList.toggle('on', !prefs.acordes);
+    $('mAcordes').querySelector('.m-acordes-ic').innerHTML = prefs.acordes ? ICON.note : ICON.noteOff;
+    $('mAcordesTx').textContent = prefs.acordes ? 'Ocultar' : 'Mostrar';
+    $('mAcordes').setAttribute('aria-label', prefs.acordes ? 'Ocultar acordes' : 'Mostrar acordes');
+    $('letra').classList.toggle('sin-acordes', !prefs.acordes);
 
     const delta = prefs.semis
       ? `<span class="chip">${semisLabel(prefs.semis)}</span><span class="orig">original: <b>${esc(original)}</b></span>`
@@ -74,6 +81,8 @@
     else if (a === 'bajar') prefs.semis = Math.max(-11, prefs.semis - 1);
     else if (a === 'original') prefs.semis = 0;
     else if (a === 'cifrado') prefs.latino = !prefs.latino;
+    else if (a === 'acordes') prefs.acordes = !prefs.acordes;
+    else if (b.dataset.acordes) prefs.acordes = b.dataset.acordes === 'si';
     else if (a === 'achicar') prefs.escala = Math.max(0.8, +(prefs.escala - 0.1).toFixed(2));
     else if (a === 'agrandar') prefs.escala = Math.min(1.6, +(prefs.escala + 0.1).toFixed(2));
     else if (b.dataset.cifrado) prefs.latino = b.dataset.cifrado === 'latino';
@@ -82,8 +91,14 @@
     guardar('tono:' + slug, prefs.semis);
     guardar('cifrado', prefs.latino ? 'latino' : 'ingles');
     guardar('escala', prefs.escala);
+    guardar('acordes', prefs.acordes ? 'si' : 'no');
     pintar();
   });
+
+  // "Aa" (celular): abre y cierra el tamaño de letra
+  const mostrarTexto = (si) => { $('mTexto').hidden = !si; $('mAa').setAttribute('aria-expanded', String(si)); $('mAa').classList.toggle('on', si); };
+  $('mAa').addEventListener('click', () => mostrarTexto($('mTexto').hidden));
+  document.addEventListener('click', (e) => { if (!$('mTexto').hidden && !e.target.closest('#mTexto, #mAa')) mostrarTexto(false); });
 
   // Mantener la pantalla encendida mientras se mira la canción (en los celulares que lo permiten)
   let wakeLock = null;

@@ -16,10 +16,10 @@
 <body class="page-cancion">
   <header class="topbar">
     <a class="brand" href="./"><span class="logo"><img src="img/logo-jev.png" alt="" width="38" height="38"></span><span><b>Edificando Adoradores <span class="jev">JEV</span></b><small>Cancionero</small></span></a>
-    <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"></form>
+    <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción, artista o frase…" autocomplete="off" aria-label="Buscar canción, artista o una frase de la letra"></form>
   </header>
 
-  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar canción" data-icon="pencil"></button></div>
+  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit m-aa" id="mAa" aria-label="Tamaño de letra" aria-expanded="false" aria-controls="mTexto">Aa</button><button class="m-edit" data-abrir-editor aria-label="Editar canción" data-icon="pencil"></button></div>
 
   <div class="song-layout">
     <aside class="tools solo-escritorio">
@@ -33,8 +33,10 @@
       <div class="card">
         <div class="trow"><span class="ic" data-icon="cifrado"></span><span class="lbl">Cifrado</span>
           <div class="seg2"><button data-cifrado="ingles">C D E</button><button data-cifrado="latino">Do Re Mi</button></div></div>
+        <div class="trow"><span class="ic" data-icon="note"></span><span class="lbl">Acordes</span>
+          <div class="seg2"><button data-acordes="si">Mostrar</button><button data-acordes="no">Ocultar</button></div></div>
         <div class="trow"><span class="ic" data-icon="texto"></span><span class="lbl">Texto</span>
-          <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><span class="val plain" id="escala">100%</span><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div></div>
+          <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><span class="val plain" data-escala>100%</span><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div></div>
       </div>
       <button class="editbtn" data-abrir-editor><span data-icon="pencil"></span>Editar canción</button>
     </aside>
@@ -131,13 +133,18 @@
 
   <div class="m-fade solo-movil"></div>
   <div class="m-tool solo-movil">
+    <button class="m-paso" data-accion="bajar" aria-label="Bajar medio tono">−</button>
+    <button class="m-tono" data-accion="cifrado" id="mCifrado" aria-label="Tono actual. Tocá para cambiar entre C D E y Do Re Mi"><b data-tono-actual></b><small id="mCifradoTx">C D E</small></button>
+    <button class="m-paso" data-accion="subir" aria-label="Subir medio tono">+</button>
+    <span class="m-sep"></span>
+    <button class="m-acordes" data-accion="acordes" id="mAcordes" aria-pressed="false"><span class="m-acordes-ic"></span><small id="mAcordesTx">Ocultar</small></button>
     <a class="m-volver" href="./" data-volver aria-label="Volver a la lista de canciones"><span data-icon="lista"></span></a>
-    <span class="m-sep"></span>
-    <div class="stepper"><button class="btn" data-accion="bajar" aria-label="Bajar medio tono">−</button><span class="val" data-tono-actual></span><button class="btn" data-accion="subir" aria-label="Subir medio tono">+</button></div>
-    <span class="m-sep"></span>
-    <button class="m-tbtn" data-accion="cifrado" id="mCifrado" aria-label="Cambiar cifrado">C</button>
-    <button class="m-tbtn" data-accion="achicar" aria-label="Letra más chica">A−</button>
-    <button class="m-tbtn" data-accion="agrandar" aria-label="Letra más grande">A+</button>
+  </div>
+
+  <!-- Tamaño de letra en el celular (se abre con "Aa", arriba) -->
+  <div class="m-texto solo-movil" id="mTexto" hidden>
+    <span>Tamaño de letra</span>
+    <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><span class="val plain" data-escala>100%</span><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div>
   </div>
 
   <script src="js/config.js"></script>
