@@ -3,6 +3,14 @@
 Web para los músicos y cantantes: letras con los acordes arriba de cada frase, subir o bajar tono,
 cifrado inglés (C D E) o latino (Do Re Mi), y filtros por ritmo (rápida/lenta), tono y BPM.
 
+**Web:** https://edificando-adoradores.vercel.app
+
+| Servicio | Proyecto |
+|---|---|
+| GitHub | `noemiestherlopez0-commits/edificandoadoradores` (rama `main`: cada cambio se publica solo) |
+| Vercel | `edificando-adoradores` (variables `SUPABASE_URL` y `SUPABASE_KEY` para la tarea diaria) |
+| Supabase | `edificando-adoradores` (San Pablo, plan gratis) |
+
 ## Cómo está armada
 
 | Pieza | Qué hace |
