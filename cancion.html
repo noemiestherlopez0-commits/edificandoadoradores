@@ -19,7 +19,7 @@
     <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"></form>
   </header>
 
-  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar tonos, BPM y ritmo" data-icon="pencil"></button></div>
+  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar canción" data-icon="pencil"></button></div>
 
   <div class="song-layout">
     <aside class="tools solo-escritorio">
@@ -36,7 +36,7 @@
         <div class="trow"><span class="ic" data-icon="texto"></span><span class="lbl">Texto</span>
           <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><span class="val plain" id="escala">100%</span><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div></div>
       </div>
-      <button class="editbtn" data-abrir-editor><span data-icon="pencil"></span>Editar tonos, BPM y ritmo</button>
+      <button class="editbtn" data-abrir-editor><span data-icon="pencil"></span>Editar canción</button>
     </aside>
 
     <main class="sheet" id="hoja">
@@ -66,6 +66,7 @@
     </form>
 
     <form class="e-form" id="formEditar" novalidate autocomplete="off" hidden>
+      <button type="button" class="e-letra" id="abrirLetra"><span class="e-letra-ic" data-icon="texto"></span><span class="e-letra-tx"><b>Editar letra y acordes</b><small>Mover acordes corridos o agregar los que faltan</small></span><span data-icon="chev"></span></button>
       <label class="campo"><span>Tono original <small>en el que están escritos los acordes</small></span><select id="eTono"></select></label>
       <div class="e-dos">
         <label class="campo"><span>Tono mujer</span><select id="eMujer"></select></label>
@@ -103,6 +104,28 @@
       <button type="button" class="e-salir" id="salirEdicion">Olvidar la clave en este dispositivo</button>
     </form>
   </aside>
+
+  <!-- Editor de letra y acordes (pantalla completa) -->
+  <div class="le" id="letraEd" role="dialog" aria-modal="true" aria-labelledby="leTitulo" hidden>
+    <header class="le-head">
+      <button type="button" class="le-cerrar" id="leCerrar" aria-label="Cerrar sin guardar" data-icon="x"></button>
+      <div class="le-tit"><h2 id="leTitulo">Letra y acordes</h2><p id="leSub"></p></div>
+      <button type="button" class="le-guardar" id="leGuardar">Guardar</button>
+    </header>
+    <div class="le-tabs">
+      <button type="button" class="on" data-le-tab="escribir">Escribir</button>
+      <button type="button" data-le-tab="ver">Vista previa</button>
+    </div>
+    <p class="e-msg" id="msgLetra" role="status" aria-live="polite"></p>
+    <div class="le-cuerpo" data-ver="escribir">
+      <section class="le-escribir">
+        <p class="le-ayuda">Cada acorde va entre corchetes, <b>justo antes de la sílaba</b> donde cae: <code>Je[A]sús</code>. Tocá un acorde de abajo y se pone donde está el cursor.</p>
+        <div class="le-acordes" id="leAcordes" aria-label="Acordes para insertar"></div>
+        <textarea id="leTexto" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Letra con acordes"></textarea>
+      </section>
+      <section class="le-ver" aria-label="Vista previa"><div class="song le-previa" id="lePrevia"></div></section>
+    </div>
+  </div>
 
   <div class="m-fade solo-movil"></div>
   <div class="m-tool solo-movil">

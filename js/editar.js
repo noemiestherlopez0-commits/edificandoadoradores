@@ -202,8 +202,116 @@
       msg.textContent = err.message; msg.className = 'e-msg error';
     } finally { $('siBorrar').disabled = false; }
   }
+  // ---------- Editar letra y acordes (pantalla completa) ----------
+  // Los datos de arriba ({title}, {key}, etc.) no se muestran: se guardan solos tal como están.
+  const DATO = /^\s*\{(title|artist|key|tempo|ritmo|tono_mujer|tono_hombre|source|added):[^}]*\}\s*$/i;
+  let leOriginal = '', leCabecera = '', lePintar = 0;
+
+  function separar(contenido) {
+    const lineas = contenido.replace(/\r/g, '').split('\n');
+    return {
+      cabecera: lineas.filter((l) => DATO.test(l)).join('\n'),
+      letra: lineas.filter((l) => !DATO.test(l)).join('\n').trim(),
+    };
+  }
+  const leCambio = () => $('leTexto').value.trim() !== leOriginal;
+
+  function pintarPrevia() {
+    const r = renderSong(leCabecera + '\n\n' + $('leTexto').value, { semis: 0, latin: false });
+    $('lePrevia').innerHTML = r.html;
+  }
+
+  function ponerChips() {
+    const vistos = [];
+    for (const m of $('leTexto').value.matchAll(/\[([^\]\s]{1,12})\]/g)) if (!vistos.includes(m[1])) vistos.push(m[1]);
+    $('leAcordes').innerHTML = vistos.map((c) => `<button type="button" data-acorde="${esc(c)}">${esc(c)}</button>`).join('') +
+      '<button type="button" class="otro" data-acorde="">+ Otro</button>';
+  }
+
+  function abrirLetra() {
+    const c = window.CANCION;
+    if (!c) return;
+    const { cabecera, letra } = separar(c.contenido || '');
+    leCabecera = cabecera; leOriginal = letra;
+    $('leSub').textContent = c.titulo;
+    $('leTexto').value = letra;
+    $('msgLetra').textContent = ''; $('msgLetra').className = 'e-msg';
+    leTab('escribir');
+    ponerChips(); pintarPrevia();
+    abrir(false);
+    $('letraEd').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('leTexto').scrollTop = 0;
+    setTimeout(() => $('leCerrar').focus({ preventScroll: true }), 50);
+  }
+
+  function cerrarLetra(forzar) {
+    if (!forzar && leCambio() && !confirm('Tenés cambios sin guardar. ¿Salir igual y perderlos?')) return;
+    $('letraEd').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function leTab(t) {
+    document.querySelector('.le-cuerpo').dataset.ver = t;
+    document.querySelectorAll('[data-le-tab]').forEach((b) => b.classList.toggle('on', b.dataset.leTab === t));
+    if (t === 'ver') pintarPrevia();
+  }
+
+  function insertarAcorde(acorde) {
+    const ta = $('leTexto');
+    const ini = ta.selectionStart, fin = ta.selectionEnd;
+    ta.focus({ preventScroll: true });
+    ta.setRangeText(`[${acorde}]`, ini, fin, 'end');
+    if (!acorde) ta.setSelectionRange(ini + 1, ini + 1);   // "+ Otro": deja el cursor entre los corchetes
+    pintarPrevia();
+  }
+
+  async function guardarLetra() {
+    const c = window.CANCION, msg = $('msgLetra');
+    const letra = $('leTexto').value.trim();
+    if (!letra) { msg.textContent = 'La letra no puede quedar vacía.'; msg.className = 'e-msg error'; return; }
+    if (!leCambio()) { cerrarLetra(true); return; }
+    if (!leerClave()) { cerrarLetra(true); abrir(true); return; }
+    $('leGuardar').disabled = true; msg.textContent = 'Guardando…'; msg.className = 'e-msg';
+    try {
+      const r = await rpc('editar_letra', { p_clave: leerClave(), p_slug: c.slug, p_letra: letra });
+      if (!r.ok) {
+        if (/clave/i.test(r.error) && !/intentos/i.test(r.error)) {
+          guardarClave('');
+          msg.textContent = 'La clave cambió. Copiá tu texto por las dudas, cerrá y volvé a entrar con la clave.'; msg.className = 'e-msg error';
+        } else { msg.textContent = r.error; msg.className = 'e-msg error'; }
+        return;
+      }
+      const { cancion: nueva } = await cargarCancion(c.slug);
+      window.cancionActualizada(nueva || { ...c, contenido: leCabecera + '\n\n' + letra + '\n' });
+      leOriginal = letra;
+      msg.textContent = '¡Guardado! Ya lo ve todo el equipo.'; msg.className = 'e-msg ok';
+      setTimeout(() => cerrarLetra(true), 900);
+    } catch (err) {
+      msg.textContent = err.message; msg.className = 'e-msg error';
+    } finally { $('leGuardar').disabled = false; }
+  }
+
+  $('leTexto').addEventListener('input', () => { clearTimeout(lePintar); lePintar = setTimeout(pintarPrevia, 200); });
+  $('letraEd').addEventListener('mousedown', (e) => { if (e.target.closest('[data-acorde]')) e.preventDefault(); });   // no perder el cursor del texto
+  $('letraEd').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'leCerrar') cerrarLetra(false);
+    else if (b.id === 'leGuardar') guardarLetra();
+    else if (b.dataset.leTab) leTab(b.dataset.leTab);
+    else if (b.dataset.acorde !== undefined) insertarAcorde(b.dataset.acorde);
+  });
+  $('abrirLetra').addEventListener('click', abrirLetra);
+  window.addEventListener('beforeunload', (e) => { if (!$('letraEd').hidden && leCambio()) { e.preventDefault(); e.returnValue = ''; } });
+
   $('eScrim').addEventListener('click', () => abrir(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('editor').classList.contains('abierto')) abrir(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('letraEd').hidden) cerrarLetra(false);
+    else if ($('editor').classList.contains('abierto')) abrir(false);
+  });
 
   ponerIconos($('editor'));
+  ponerIconos($('letraEd'));
 })();

@@ -100,6 +100,13 @@ y si es rápida o lenta. El cambio lo ve todo el equipo al instante.
 - Cambiar la clave (desde el editor SQL de Supabase):
   `update privado.clave_edicion set hash = extensions.crypt('NUEVA-CLAVE', extensions.gen_salt('bf', 10)), actualizada = now() where id = 1;`
 
+## Corregir la letra y los acordes desde la web
+
+En la canción: lápiz ✏️ → **Editar letra y acordes**. Cada acorde va entre corchetes justo antes de la sílaba
+donde cae (`Je[A]sús`); los botones de acordes lo ponen donde está el cursor y la vista previa se ve en vivo.
+Pide la misma clave. Los datos de arriba (título, tono, BPM…) no se tocan. Cada versión anterior queda en
+`canciones_historial`, así que siempre se puede volver atrás.
+
 ## Canciones pedidas
 
 En la lista hay una tarjeta flotante **Agregar canción** (abajo a la derecha). Ahí cualquiera con el link:
