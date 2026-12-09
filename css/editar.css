@@ -1,11 +1,11 @@
 /* editar.css — Panel para editar tonos, BPM y ritmo de una canción */
 
 /* Botón para abrir el editor */
-.editbtn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 14px; border: 1.5px dashed #D6D1C9; color: var(--muted); font-weight: 600; font-size: 14px; background: transparent; transition: border-color .15s, color .15s, background .15s; }
+.editbtn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 14px; border: 1.5px dashed #C8D4E4; color: var(--muted); font-weight: 600; font-size: 14px; background: transparent; transition: border-color .15s, color .15s, background .15s; }
 .editbtn:hover { border-color: var(--accent); color: var(--accent-ink); background: #fff; }
 .m-top .m-tit { flex: 1; min-width: 0; }
 .m-top .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-edit { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); background: #F2F1EE; flex: none; }
+.m-edit { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); background: var(--chip); flex: none; }
 .m-edit svg { width: 18px; height: 18px; }
 
 /* Panel: desde la derecha en la computadora, hoja desde abajo en el celular */
@@ -18,7 +18,7 @@
 .e-head > div { flex: 1; min-width: 0; }
 .e-head h2 { font-size: 22px; letter-spacing: -.02em; }
 .e-head p { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: 3px; }
-.e-cerrar { width: 38px; height: 38px; border-radius: 50%; background: #F2F1EE; display: grid; place-items: center; flex: none; }
+.e-cerrar { width: 38px; height: 38px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; flex: none; }
 
 .e-clave, .e-form { display: grid; gap: 16px; padding: 20px 24px 32px; }
 .e-clave > p { font-size: 14px; color: var(--muted); line-height: 1.45; }
@@ -33,18 +33,18 @@
 .e-bpm { display: flex; gap: 8px; }
 .e-bpm input { width: 0; flex: 1; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 17px; -moz-appearance: textfield; }
 .e-bpm input::-webkit-outer-spin-button, .e-bpm input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.e-paso { width: 46px; height: 46px; border-radius: 12px; background: #F2F1EE; font-size: 22px; font-weight: 600; flex: none; }
+.e-paso { width: 46px; height: 46px; border-radius: 12px; background: var(--chip); font-size: 22px; font-weight: 600; flex: none; }
 .e-tap { display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 14px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; flex: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 .e-tap:active { transform: scale(.96); }
 .e-ayuda { font-size: 12px; color: var(--muted); }
 
-.e-ritmo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; background: #F0EEEA; border-radius: 12px; }
+.e-ritmo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; background: #ECF2F9; border-radius: 12px; }
 .e-ritmo button { display: flex; align-items: center; justify-content: center; gap: 5px; height: 42px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .e-ritmo button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .e-ritmo button.rapida[aria-pressed="true"] { color: var(--fast); }
 .e-ritmo button.lenta[aria-pressed="true"] { color: var(--slow); }
 
-.e-boton { height: 50px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; }
+.e-boton { height: 50px; border-radius: 14px; background: var(--grad-btn); color: #fff; font-weight: 700; font-size: 16px; }
 .e-boton:disabled { opacity: .6; cursor: default; }
 .e-msg { font-size: 13.5px; line-height: 1.4; border-radius: 10px; padding: 10px 12px; }
 .e-msg:empty { display: none; }
@@ -63,7 +63,7 @@
 
 @media (max-width: 899px) {
   .editor { top: auto; left: 0; width: 100%; max-height: 92vh; border-radius: 24px 24px 0 0; transform: translateY(105%); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -10px 30px rgba(0,0,0,.18); }
-  .editor .handle { display: block; width: 40px; height: 5px; border-radius: 3px; background: #D9D5CE; margin: 8px auto 0; flex: none; }
+  .editor .handle { display: block; width: 40px; height: 5px; border-radius: 3px; background: #CBD7E6; margin: 8px auto 0; flex: none; }
   .e-head { padding: 12px 18px 14px; }
   .e-clave, .e-form { padding: 16px 18px 24px; gap: 14px; }
   .editor input, .editor select { font-size: 16px; }   /* 16px evita el zoom del iPhone */

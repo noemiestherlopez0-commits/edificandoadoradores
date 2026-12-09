@@ -7,14 +7,14 @@
 .trow + .trow { border-top: 1px solid var(--line); }
 .trow .ic { display: flex; flex: none; }
 .trow .lbl { font-size: 15px; font-weight: 500; flex: 1; }
-.trow.sub { min-height: 42px; font-size: 13px; color: var(--muted); justify-content: space-between; background: #FBFAF8; border-radius: 0 0 18px 18px; }
+.trow.sub { min-height: 42px; font-size: 13px; color: var(--muted); justify-content: space-between; background: #F8FBFE; border-radius: 0 0 18px 18px; }
 .trow.sub b { font-family: var(--mono); color: var(--ink); }
 
 /* Tonos guardados: Original · Mujer · Hombre */
 .voces-fila { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 14px 14px; }
 .voces-fila[hidden], .voces-movil[hidden], .trow[hidden] { display: none !important; }
 .voces-tit { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-left: 4px; }
-.voces { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 3px; background: #F0EEEA; border-radius: 12px; padding: 3px; }
+.voces { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 3px; background: #ECF2F9; border-radius: 12px; padding: 3px; }
 .voz { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px 8px; border-radius: 9px; color: var(--muted); }
 .voz span { font-size: 12px; font-weight: 600; }
 .voz b { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
@@ -60,7 +60,7 @@
 .m-tool { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 64px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 8px 28px rgba(0,0,0,.14); align-items: center; justify-content: space-between; padding: 0 10px; z-index: 30; }
 .m-tool .stepper .btn { width: 40px; height: 40px; font-size: 22px; }
 .m-tool .stepper .val { min-width: 54px; font-size: 16px; }
-.m-tbtn { height: 40px; min-width: 44px; padding: 0 10px; border-radius: 12px; background: #F2F1EE; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.m-tbtn { height: 40px; min-width: 44px; padding: 0 10px; border-radius: 12px; background: var(--chip); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 .m-tbtn.on { background: var(--accent-soft); color: var(--accent-ink); }
 .m-sep { width: 1px; height: 30px; background: var(--line); }
 /* Volver a la lista: abajo a la izquierda, donde llega el pulgar */

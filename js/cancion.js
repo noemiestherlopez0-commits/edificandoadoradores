@@ -102,7 +102,7 @@
       if (!c) { mostrarError('No encontré esa canción', 'Puede que el link esté mal escrito.'); return; }
       cancion = c;
       window.CANCION = c;
-      document.title = `${c.titulo} · Edificando Adoradores`;
+      document.title = `${c.titulo} · Edificando Adoradores JEV`;
       $('titulo').textContent = c.titulo; $('miga').textContent = c.titulo; $('mTitulo').textContent = c.titulo;
       $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
       pintar();
