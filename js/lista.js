@@ -161,9 +161,10 @@
   $('scrim').addEventListener('click', () => abrirPanel(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirPanel(false); });
 
-  // En el celular el buscador es solo una lupa: al tocarla se abre arriba
+  // En el celular el buscador es una lupa flotante abajo: al tocarla se abre la barra arriba
   function buscando(si) {
     document.querySelector('.topbar').classList.toggle('buscando', si);
+    document.body.classList.toggle('buscando', si);
     if (si) $('buscar').focus();
   }
   if (matchMedia('(max-width: 899px)').matches) $('buscar').placeholder = '';

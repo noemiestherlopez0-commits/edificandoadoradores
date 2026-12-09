@@ -174,7 +174,8 @@
   $('tabPedidas').addEventListener('click', () => pestana('pedidas'));
 
   // ---------- Abrir y cerrar ----------
-  const resto = () => [document.querySelector('.topbar'), document.querySelector('.lib'), $('abrirPedidos')];
+  const resto = () => [document.querySelector('.topbar'), document.querySelector('.lib'), $('abrirPedidos'), $('abrirBuscar')];
+  let origen = 'abrirPedidos';   // a qué botón vuelve el foco al cerrar
   function abrir(si, cual = 'pedir') {
     panel.classList.toggle('abierto', si);
     $('pScrim').classList.toggle('abierto', si);
@@ -193,10 +194,11 @@
     } else {
       if (/^#pedi(r|das)$/.test(location.hash)) history.replaceState(null, '', base);
       $('msgLista').textContent = '';
-      $('abrirPedidos').focus({ preventScroll: true });
+      $(origen).focus({ preventScroll: true });
     }
   }
-  $('abrirPedidos').addEventListener('click', () => abrir(true));
+  $('abrirPedidos').addEventListener('click', () => { origen = 'abrirPedidos'; abrir(true); });
+  $('abrirPedidosTop').addEventListener('click', () => { origen = 'abrirPedidosTop'; abrir(true); });
   $('cerrarPedidos').addEventListener('click', () => abrir(false));
   $('pScrim').addEventListener('click', () => abrir(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('abierto')) abrir(false); });

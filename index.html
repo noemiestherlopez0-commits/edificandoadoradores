@@ -16,7 +16,7 @@
     <a class="brand" href="./"><span class="logo" data-icon="note"></span><span><b>Edificando Adoradores</b><small>Cancionero</small></span></a>
     <label class="search"><span data-icon="search"></span><input id="buscar" type="search" placeholder="Buscar canción o artista…" autocomplete="off" aria-label="Buscar canción o artista"><button class="t-cerrar solo-movil" id="cerrarBuscar" type="button" aria-label="Cerrar búsqueda" data-icon="x"></button></label>
     <div class="t-acciones solo-movil">
-      <button class="t-ic" id="abrirBuscar" aria-label="Buscar" data-icon="search"></button>
+      <button class="t-ic" id="abrirPedidosTop" aria-label="Agregar canción" aria-haspopup="dialog" aria-controls="pedidos" data-icon="plus"></button>
       <button class="t-ic" id="abrirFiltrosTop" aria-label="Filtrar y ordenar"><span data-icon="sliders"></span><i class="badge" id="badgeTop" hidden></i></button>
     </div>
   </header>
@@ -79,6 +79,8 @@
     <span class="fab-ic" data-icon="plus"></span>
     <span class="fab-tx"><b>Agregar canción</b><small id="fabSub">Pedí la que falta</small></span>
   </button>
+  <!-- En el celular, el botón flotante es la lupa (el "+" está arriba) -->
+  <button class="fab fab-buscar" id="abrirBuscar" aria-label="Buscar canción o artista"><span class="fab-ic" data-icon="search"></span></button>
 
   <!-- Sector "Agregar canción": formulario + lista de canciones pedidas -->
   <div class="p-scrim" id="pScrim"></div>
