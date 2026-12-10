@@ -9,9 +9,12 @@
   const prefs = {
     semis: Number(guardado('tono:' + slug, 0)) || 0,
     latino: guardado('cifrado', 'ingles') === 'latino',
-    escala: Number(guardado('escala', 1)) || 1,
-    acordes: guardado('acordes', 'si') !== 'no',   // ocultar acordes: para cantar solo con la letra
+    // Tamaño de letra: se ajusta SOLO al ancho del celular (auto). A−/A+ suman un ajuste encima de eso.
+    ajuste: Number(guardado('escala-ajuste', 1)) || 1,
+    // Acordes: ocultos por defecto. Si el músico toca "Mostrar", quedan prendidos en SU celular hasta que los vuelva a ocultar.
+    acordes: guardado('acordes-v2', 'no') === 'si',
   };
+  let auto = 1;   // tamaño que entra justo en el ancho de la pantalla (lo calcula ajustarTamano)
   let cancion = null;
 
   // Botones de tonos guardados: Original + los que tenga la canción (mujer / hombre)
@@ -46,7 +49,7 @@
     document.querySelectorAll('[data-accion="bajar"]').forEach((b) => { b.disabled = prefs.semis <= -11; });
     document.querySelectorAll('[data-accion="subir"]').forEach((b) => { b.disabled = prefs.semis >= 11; });
     document.querySelectorAll('[data-cifrado]').forEach((b) => { b.classList.toggle('on', (b.dataset.cifrado === 'latino') === prefs.latino); });
-    document.querySelectorAll('[data-escala]').forEach((e) => { e.textContent = Math.round(prefs.escala * 100) + '%'; });
+
     document.querySelectorAll('[data-acordes]').forEach((b) => { b.classList.toggle('on', (b.dataset.acordes === 'si') === prefs.acordes); });
     $('mAcordes').setAttribute('aria-pressed', String(!prefs.acordes));
     $('mAcordes').classList.toggle('on', !prefs.acordes);
@@ -61,12 +64,38 @@
     const bpm = cancion.bpm
       ? `<span class="metro">${ICON.metro}<b>${cancion.bpm}</b> BPM</span>`
       : `<span class="metro">${ICON.metro}<span class="falta">Falta BPM</span></span>`;
-    $('linea').innerHTML = `Tono: <span class="k">${esc(tono)}</span>${delta}<span class="kdiv"></span>${bpm}${ritmoBadge(cancion.ritmo, true)}`;
+    // Si la canción tiene tonos guardados (Original / Mujer / Hombre), esos botones ya dicen el tono:
+    // no repetimos "Tono: X" arriba, dejamos solo BPM y ritmo.
+    const conVoces = voces().length > 1;
+    $('linea').innerHTML = conVoces
+      ? `${bpm}${ritmoBadge(cancion.ritmo, true)}`
+      : `Tono: <span class="k">${esc(tono)}</span>${delta}<span class="kdiv"></span>${bpm}${ritmoBadge(cancion.ritmo, true)}`;
 
     pintarVoces();
-    $('letra').style.setProperty('--escala', prefs.escala);
     $('letra').innerHTML = r.html;
+    ajustarTamano();
   }
+
+  // Busca el tamaño de letra más grande con el que ningún renglón se parte en dos.
+  function ajustarTamano() {
+    const el = $('letra');
+    el.style.setProperty('--escala', 1);
+    el.classList.add('midiendo');                       // renglones sin cortar, para medir su largo real
+    let fit = 1;
+    el.querySelectorAll('.line, .sec').forEach((l) => {
+      if (l.offsetParent === null || !l.scrollWidth) return;   // ocultos
+      fit = Math.min(fit, l.clientWidth / l.scrollWidth);
+    });
+    el.classList.remove('midiendo');
+    auto = Math.max(0.6, Math.min(1, Math.floor(fit * 0.98 * 100) / 100));
+    const escala = +(auto * prefs.ajuste).toFixed(3);
+    el.style.setProperty('--escala', escala);
+    const txt = Math.round(escala * 100) + '%' + (prefs.ajuste === 1 ? ' · auto' : '');
+    document.querySelectorAll('[data-escala]').forEach((e) => { e.textContent = txt; });
+  }
+  let tAjuste;
+  window.addEventListener('resize', () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => cancion && ajustarTamano(), 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => cancion && ajustarTamano());
 
   function mostrarError(titulo, detalle) {
     $('letra').innerHTML = `<div class="estado"><b>${titulo}</b>${detalle}<br><a class="boton" href="./">Volver a la lista</a></div>`;
@@ -82,15 +111,16 @@
     else if (a === 'cifrado') prefs.latino = !prefs.latino;
     else if (a === 'acordes') prefs.acordes = !prefs.acordes;
     else if (b.dataset.acordes) prefs.acordes = b.dataset.acordes === 'si';
-    else if (a === 'achicar') prefs.escala = Math.max(0.8, +(prefs.escala - 0.1).toFixed(2));
-    else if (a === 'agrandar') prefs.escala = Math.min(1.6, +(prefs.escala + 0.1).toFixed(2));
+    else if (a === 'achicar') prefs.ajuste = Math.max(0.7, +(prefs.ajuste - 0.1).toFixed(2));
+    else if (a === 'agrandar') prefs.ajuste = Math.min(1.6, +(prefs.ajuste + 0.1).toFixed(2));
+    else if (a === 'auto') prefs.ajuste = 1;
     else if (b.dataset.cifrado) prefs.latino = b.dataset.cifrado === 'latino';
     else if (b.dataset.voz) prefs.semis = Number(b.dataset.semis) || 0;
     else return;
     guardar('tono:' + slug, prefs.semis);
     guardar('cifrado', prefs.latino ? 'latino' : 'ingles');
-    guardar('escala', prefs.escala);
-    guardar('acordes', prefs.acordes ? 'si' : 'no');
+    guardar('escala-ajuste', prefs.ajuste);
+    guardar('acordes-v2', prefs.acordes ? 'si' : 'no');
     pintar();
   });
 

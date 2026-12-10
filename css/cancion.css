@@ -52,6 +52,10 @@
 .song .chords-only { display: inline-flex; gap: 2ch; flex-wrap: wrap; }
 .song .sec .chords-only { display: contents; }
 .song .gap { height: 1.15em; }
+/* Solo durante la medición del tamaño automático (no se ve: dura un instante) */
+.song.midiendo .line, .song.midiendo .sec { flex-wrap: nowrap; }
+.song.midiendo .line.plain { white-space: pre; }
+.song.midiendo .chords-only { flex-wrap: nowrap; }
 
 /* ---------- Celular ---------- */
 .m-top { display: flex; align-items: center; gap: 8px; padding: 8px 14px 10px 8px; border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 20; }
@@ -188,5 +192,7 @@
 
 /* Safari (iPhone) agrega relleno propio a los botones: lo sacamos y centramos el ícono fijo */
 .yt-fab, .m-yt { -webkit-appearance: none; appearance: none; padding: 0; position: relative; overflow: hidden; line-height: 0; }
-.yt-fab > span, .m-yt > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.yt-fab > span, .m-yt > span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; margin: 0; padding: 0; }
 .yt-fab svg, .m-yt svg { display: block; flex: none; }
+/* Valor del tamaño de letra: tocarlo vuelve a "auto" */
+.stepper button.val { background: none; border: 0; padding: 0 4px; cursor: pointer; white-space: nowrap; min-width: 92px; font: inherit; font-family: var(--ui); font-size: 14px; font-weight: 600; color: var(--ink); }
