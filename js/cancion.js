@@ -164,7 +164,12 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cancion) pantallaEncendida(); });
 
   // El editor (editar.js) avisa cuando se guardaron cambios
-  window.cancionActualizada = (c) => { cancion = c; window.CANCION = c; pintar(); };
+  window.cancionActualizada = (c) => { cancion = c; window.CANCION = c; ponerNombres(c); pintar(); };
+  function ponerNombres(c) {
+    document.title = `${c.titulo} · Edificando Adoradores JEV`;
+    $('titulo').textContent = c.titulo; $('miga').textContent = c.titulo; $('mTitulo').textContent = c.titulo;
+    $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
+  }
 
   ponerIconos();
   if (!slug) { mostrarError('Falta elegir una canción', 'Volvé a la lista y tocá una.'); return; }
@@ -173,9 +178,7 @@
       if (!c) { mostrarError('No encontré esa canción', 'Puede que el link esté mal escrito.'); return; }
       cancion = c;
       window.CANCION = c;
-      document.title = `${c.titulo} · Edificando Adoradores JEV`;
-      $('titulo').textContent = c.titulo; $('miga').textContent = c.titulo; $('mTitulo').textContent = c.titulo;
-      $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
+      ponerNombres(c);
       pintar();
       $('yt').hidden = !ytActivo();
       $('mYt').hidden = !ytActivo();

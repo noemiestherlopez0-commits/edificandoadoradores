@@ -75,6 +75,8 @@
     if (![...$('eTono').options].some((o) => o.value === c.tono)) $('eTono').insertAdjacentHTML('afterbegin', `<option value="${esc(c.tono)}" selected>${esc(c.tono)}</option>`);
     $('eMujer').innerHTML = opciones(menor, c.tono_mujer || '', true);
     $('eHombre').innerHTML = opciones(menor, c.tono_hombre || '', true);
+    $('eNombre').value = c.titulo || '';
+    $('eArtista').value = c.artista || '';
     $('eBpm').value = c.bpm || '';
     ponerRitmo(c.ritmo || '');
     $('eTranspSi').checked = true;
@@ -133,9 +135,13 @@
     const bpmTxt = $('eBpm').value.trim();
     const bpm = bpmTxt ? Math.round(Number(bpmTxt)) : null;
     if (bpm !== null && !(bpm >= 30 && bpm <= 250)) { msg.textContent = 'El BPM tiene que estar entre 30 y 250 (o vacío).'; msg.className = 'e-msg error'; return; }
+    const nombre = $('eNombre').value.replace(/\s+/g, ' ').trim();
+    const artista = $('eArtista').value.replace(/\s+/g, ' ').trim();
+    if (!nombre) { msg.textContent = 'Falta el nombre de la canción.'; msg.className = 'e-msg error'; $('eNombre').focus(); return; }
+    if (!artista) { msg.textContent = 'Falta el nombre del artista.'; msg.className = 'e-msg error'; $('eArtista').focus(); return; }
     const c = window.CANCION;
     const datos = {
-      p_clave: leerClave(), p_slug: c.slug, p_tono: $('eTono').value,
+      p_clave: leerClave(), p_slug: c.slug, p_titulo: nombre, p_artista: artista, p_tono: $('eTono').value,
       p_tono_mujer: $('eMujer').value || null, p_tono_hombre: $('eHombre').value || null,
       p_bpm: bpm, p_ritmo: ritmo || null,
     };
@@ -146,7 +152,8 @@
       if (conAcordes) {   // la letra con los acordes ya pasados al tono nuevo; se guarda todo junto
         datos.p_letra = transponerTexto(separar(c.contenido || '').letra, semis, useFlats(datos.p_tono, 0));
       }
-      const r = await rpc(conAcordes ? 'editar_cancion_y_letra' : 'editar_cancion', datos);
+      // Una sola llamada guarda todo (nombre, artista, tonos, BPM y acordes): si algo falla, no se guarda nada a medias
+      const r = await rpc('editar_cancion_completa', datos);
       if (!r.ok) {
         if (/clave/i.test(r.error) && !/intentos/i.test(r.error)) {   // la clave cambió o es incorrecta
           guardarClave('');
@@ -156,7 +163,7 @@
         return;
       }
       const { cancion: nueva } = await cargarCancion(c.slug);
-      window.cancionActualizada(nueva || { ...c, tono: datos.p_tono, tono_mujer: datos.p_tono_mujer, tono_hombre: datos.p_tono_hombre, bpm, ritmo: datos.p_ritmo });
+      window.cancionActualizada(nueva || { ...c, titulo: nombre, artista, tono: datos.p_tono, tono_mujer: datos.p_tono_mujer, tono_hombre: datos.p_tono_hombre, bpm, ritmo: datos.p_ritmo });
       msg.textContent = '¡Guardado! Ya lo ve todo el equipo.'; msg.className = 'e-msg ok';
       setTimeout(() => { if ($('editor').classList.contains('abierto')) abrir(false); }, 1100);
     } catch (err) {

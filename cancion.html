@@ -74,6 +74,8 @@
 
     <form class="e-form" id="formEditar" novalidate autocomplete="off" hidden>
       <button type="button" class="e-letra" id="abrirLetra"><span class="e-letra-ic" data-icon="texto"></span><span class="e-letra-tx"><b>Editar letra y acordes</b><small>Mover acordes corridos o agregar los que faltan</small></span><span data-icon="chev"></span></button>
+      <label class="campo"><span>Nombre de la canción</span><input id="eNombre" type="text" maxlength="120" autocomplete="off" autocapitalize="sentences" spellcheck="false"></label>
+      <label class="campo"><span>Artista</span><input id="eArtista" type="text" maxlength="120" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
       <label class="campo"><span>Tono original <small>en el que están escritos los acordes</small></span><select id="eTono"></select></label>
       <label class="e-transp" id="eTransp" hidden><input type="checkbox" id="eTranspSi" checked><span>Pasar también los acordes de <b id="eTranspDe"></b> a <b id="eTranspA"></b></span></label>
       <p class="e-transp-no" id="eTranspNo" hidden>De mayor a menor no se pueden pasar los acordes: solo cambia el nombre del tono.</p>

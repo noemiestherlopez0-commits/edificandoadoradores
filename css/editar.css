@@ -123,3 +123,4 @@
 .e-transp input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
 .e-transp b { font-family: var(--mono); }
 .e-transp-no { margin-top: -4px; font-size: 13px; color: var(--muted); }
+.editor input[type="text"] { font-size: 16px; }   /* 16px: el iPhone no hace zoom al escribir */
