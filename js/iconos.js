@@ -38,7 +38,33 @@ const ICON = {
   bateria: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="11" rx="8.5" ry="3"/><path d="M3.5 11v6c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3v-6"/><path d="M7 13.6v6M17 13.6v6M12 14v6"/><path d="M9.5 2.5l2.5 6M18.5 3l-4 5.6"/></svg>',
   pencil: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
 };
-// Reemplaza <span data-icon="nombre"></span> por el ícono correspondiente
+// Dibujos de los «Aspectos de Dios» (64x64). Se usan en aspectos.html y en el acceso de la pantalla principal.
+// El trazo toma el color del texto; lo que tiene class="acf" (relleno) o "acs" (trazo) toma el color de acento --ac.
+const dibSvg = (d) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const DIBUJOS = {
+  // Sol que sale sobre el mar: la luz y las aguas de la creación
+  sol: dibSvg('<path d="M17 38a15 15 0 0 1 30 0z" class="acf"/><path d="M32 9.5v6M16.4 22.4l-4.2-4.2M47.6 22.4l4.2-4.2M10.7 32.3l-5.7-1.5M53.3 32.3l5.7-1.5"/><path d="M5 38h54"/><path d="M11 46.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0 7-2.2 10.5 0 7-2.2 10.5 0"/><path d="M18 54.5c3.5-2.2 7-2.2 10.5 0s7 2.2 10.5 0 7-2.2 10.5 0" opacity=".7"/>'),
+  // Corona
+  corona: dibSvg('<path d="M11 24l10.5 9L32 17.5 42.5 33 53 24l-3.5 22h-35z" class="acf"/><path d="M16 39.5h32" opacity=".85"/><path d="M15 54h34"/><circle cx="11" cy="21" r="3" fill="currentColor"/><circle cx="32" cy="13.5" r="3" fill="currentColor"/><circle cx="53" cy="21" r="3" fill="currentColor"/>'),
+  // Llama (santidad) con destellos
+  llama: dibSvg('<path d="M32 10c2 8 13 14 13 26.5a13 13 0 0 1-26 0c0-6.5 3-10.5 6.5-14 0 4.5 1.5 7.5 4.5 8.5-1.5-7.5 0-14.5 2-21z" class="acf"/><path d="M32 49.5a5.5 5.5 0 0 1-5.5-5.5c0-3.4 2.3-5.6 5.5-9.3 3.2 3.7 5.5 5.9 5.5 9.3a5.5 5.5 0 0 1-5.5 5.5z" fill="currentColor"/><path d="M13 17l-3.5-3.5M51 17l3.5-3.5M8.5 32H4M55.5 32H60" opacity=".85"/>'),
+  // Montes bajo un cielo de estrellas (el Altísimo)
+  montes: dibSvg('<path d="M3 55l17.5-23.5 9 12L38 32l23 23z" class="acf" fill-opacity=".45"/><path d="M15.9 37.7l2.3 1.6 2.3-2 2.3 2 2.4-1.5M34.2 36.8l1.9 1.4 1.9-1.8 2 1.8 2.1-1.3" stroke-width="2"/><path d="M46.0 9.0L48.0 14.2L53.6 14.5L49.2 18.1L50.7 23.5L46.0 20.4L41.3 23.5L42.8 18.1L38.4 14.5L44.0 14.2z" class="acf" stroke-width="2"/><circle cx="14" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle cx="26" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="58" cy="29" r="1.3" fill="currentColor" stroke="none"/><circle cx="28" cy="21" r="1" fill="currentColor" stroke="none"/>'),
+  // Nube y rayo
+  rayo: dibSvg('<path d="M19.5 35a9.5 9.5 0 0 1-1-18.9A12.5 12.5 0 0 1 42.4 13 10 10 0 0 1 45.5 35z"/><path d="M35 27l-9.5 14.5h8.5l-4.5 15 14-19h-8.5L39.5 27z" class="acf" stroke-width="2.2"/><path d="M17 42.5l-2.5 5M52 41l-2.5 5M21.5 50l-1.5 3" opacity=".7"/>'),
+  // Arco iris: el pacto que no se rompe
+  arco: dibSvg('<path d="M9 46a23 23 0 0 1 46 0"/><path d="M16 46a16 16 0 0 1 32 0" class="acs" stroke-width="4.2"/><path d="M23 46a9 9 0 0 1 18 0" opacity=".8"/><path d="M5 51.5a5 5 0 0 1 5-5 6.5 6.5 0 0 1 12 2.5 3.8 3.8 0 0 1-.5 7.5H9a4 4 0 0 1-4-5z" fill="currentColor" stroke="none"/><path d="M59 51.5a5 5 0 0 0-5-5 6.5 6.5 0 0 0-12 2.5 3.8 3.8 0 0 0 .5 7.5H55a4 4 0 0 0 4-5z" fill="currentColor" stroke="none"/>'),
+  // Corazón sostenido por dos manos (Padre que recoge)
+  manos: dibSvg('<path d="M32 34.5c-1.4-.9-12-7.5-12-15.5a6.3 6.3 0 0 1 12-2.7A6.3 6.3 0 0 1 44 19c0 8-10.6 14.6-12 15.5z" class="acf"/><path d="M6 31c3.5 0 6 2.5 8 6l3 5c2.5 3.8 7 5.5 15 5.5S44.5 45.8 47 42l3-5c2-3.5 4.5-6 8-6"/><path d="M6 31v8.5c0 4.5 3.5 7.5 8 10.5l3 5.5M58 31v8.5c0 4.5-3.5 7.5-8 10.5l-3 5.5"/>'),
+  // Paloma en vuelo
+  paloma: dibSvg('<path d="M27 31.5C25.5 22 28.5 14 36 8.5c1 9 4 17.5 10.5 24.5" fill="currentColor" fill-opacity=".22"/><path d="M9 30.5l4.5-1.8C14.8 25 18.6 23.8 22 26c3 2 5.6 5 9.6 6.2 5 1.4 10.6 1.4 14.4.6L58 29l-5 10.5c-5.8 4.6-13.6 6.6-21.6 5-7.4-1.5-14-6.4-18.2-12.2z" class="acf"/><circle cx="17.5" cy="29.3" r="1.5" fill="currentColor" stroke="none"/><path d="M33 44.6c-1.3 2.9-.8 5.8 1.6 7.9M41.5 42.9c.3 3 1.9 5.4 4.8 6.9" opacity=".85"/><path d="M9.5 34.5c-2.4 2-3.6 4.4-3.8 7.2" opacity=".9"/><path d="M7.2 38.2c-2.4-.2-3.9.6-4.6 2.3 2 .7 3.6.2 4.6-2.3zM6.3 41.8c-1.8 1.1-2.4 2.6-1.9 4.3 1.8-.4 2.6-1.8 1.9-4.3z" fill="currentColor" stroke-width="1.4"/>'),
+  // Cruz con luz sobre el monte (para «Salvador»)
+  cruz: dibSvg('<path d="M5 56c8-6 17-8.5 27-8.5S51 50 59 56"/><path d="M28.5 48V25.5h-7v-7h7v-8h7v8h7v7h-7V48z" class="acf"/><path d="M15 14l-4-4M49 14l4-4M11 29H6M53 29h5" opacity=".85"/>'),
+  // Destello de luz (aspectos que todavía no tienen dibujo propio)
+  luz: dibSvg('<path d="M32 8c2.2 12.5 6.8 17.6 22 22-15.2 4.4-19.8 9.5-22 22-2.2-12.5-6.8-17.6-22-22 15.2-4.4 19.8-9.5 22-22z" class="acf"/><path d="M51 45c.7 3.8 2 5.4 6 6.5-4 1.1-5.3 2.7-6 6.5-.7-3.8-2-5.4-6-6.5 4-1.1 5.3-2.7 6-6.5zM13 7c.5 2.8 1.5 4 4.5 4.8-3 .8-4 2-4.5 4.8-.5-2.8-1.5-4-4.5-4.8 3-.8 4-2 4.5-4.8z" fill="currentColor" stroke="none"/>'),
+};
+// Reemplaza <span data-icon="nombre"></span> por el ícono, y <span data-dibujo="nombre"></span> por el dibujo
 function ponerIconos(raiz = document) {
   raiz.querySelectorAll('[data-icon]').forEach((e) => { e.innerHTML = ICON[e.dataset.icon] || ''; });
+  raiz.querySelectorAll('[data-dibujo]').forEach((e) => { e.innerHTML = DIBUJOS[e.dataset.dibujo] || ''; });
 }

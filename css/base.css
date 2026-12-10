@@ -97,3 +97,7 @@ svg { display: block; flex: none; }
 @keyframes gGira { to { transform: rotate(360deg); } }
 .g-volver { position: fixed; top: 50%; left: 6px; z-index: 90; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--muted); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(15, 23, 42, .18); opacity: 0; transform: translate(0, -50%); pointer-events: none; transition: opacity .15s, color .15s, background .15s; }
 .g-volver.listo { background: var(--accent); color: #fff; }
+
+/* Dibujos de los «Aspectos de Dios» (js/iconos.js): las partes de color toman el acento --ac */
+.acf { fill: var(--ac); }
+.acs { stroke: var(--ac); }

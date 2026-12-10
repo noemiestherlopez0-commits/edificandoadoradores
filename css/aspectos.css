@@ -18,8 +18,6 @@
 .a-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 /* Cada tarjeta tiene su color (--c1 → --c2), su dibujo y el mismo dibujo grande y suave de fondo (marca de agua) */
 .a-main { --c1: #0B4FC2; --c2: #0A6CF5; --ac: #BFE3FF; }
-.acf { fill: var(--ac); }
-.acs { stroke: var(--ac); }
 .a-card { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 3px; min-height: 172px; padding: 14px 14px 14px; color: #fff; border-radius: 20px; overflow: hidden;
   background: radial-gradient(120% 85% at 100% 0%, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 58%), linear-gradient(155deg, var(--c1) 0%, var(--c2) 100%);
   box-shadow: 0 8px 20px -10px rgba(var(--sombra), .55); transition: transform .15s ease, box-shadow .15s ease; }

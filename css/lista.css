@@ -194,10 +194,26 @@ select.cubre { position: absolute; inset: 0; width: 100%; height: 100%; opacity:
 @media (prefers-reduced-motion: reduce) { .trw.titila { animation: none; background-color: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); } }
 
 /* Acceso a «Aspectos de Dios» (arriba de la lista) */
-.asp-acceso { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 14px 16px; border-radius: 18px; background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(10, 108, 245, .25); transition: transform .15s ease, box-shadow .15s ease; }
+/* Cielo de noche con luces de los colores de los aspectos y unas estrellitas */
+.asp-acceso { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 14px 16px; border-radius: 18px; color: #fff;
+  background:
+    radial-gradient(70% 150% at 6% 115%, rgba(34, 197, 94, .38), rgba(34, 197, 94, 0) 60%),
+    radial-gradient(60% 140% at 42% -25%, rgba(139, 92, 246, .6), rgba(139, 92, 246, 0) 62%),
+    radial-gradient(55% 150% at 86% 120%, rgba(225, 29, 72, .5), rgba(225, 29, 72, 0) 60%),
+    radial-gradient(42% 120% at 104% -15%, rgba(251, 191, 36, .42), rgba(251, 191, 36, 0) 60%),
+    linear-gradient(120deg, #0E1530 0%, #1B1645 100%);
+  box-shadow: 0 12px 26px -12px rgba(27, 22, 69, .75); transition: transform .15s ease, box-shadow .15s ease; }
+.asp-acceso::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .75;
+  background:
+    radial-gradient(1.3px 1.3px at 40% 9%, #fff 60%, transparent), radial-gradient(1px 1px at 55% 6%, #fff 60%, transparent),
+    radial-gradient(1.6px 1.6px at 69% 11%, #fff 60%, transparent), radial-gradient(1px 1px at 78% 91%, #fff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 62% 93%, #fff 60%, transparent), radial-gradient(1px 1px at 88% 17%, #fff 60%, transparent),
+    radial-gradient(1.1px 1.1px at 96% 82%, #fff 60%, transparent), radial-gradient(1.4px 1.4px at 85% 92%, #fff 60%, transparent); }
 .asp-acceso:active { transform: scale(.985); }
-@media (hover: hover) { .asp-acceso:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(10, 108, 245, .3); } }
-.asp-ic { width: 44px; height: 44px; border-radius: 13px; background: rgba(255, 255, 255, .2); display: grid; place-items: center; flex: none; }
+@media (hover: hover) { .asp-acceso:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(27, 22, 69, .85); } }
+.asp-mos { flex: none; display: grid; grid-template-columns: repeat(2, 24px); gap: 3px; transform: rotate(-6deg); }
+.asp-mos span { width: 24px; height: 24px; padding: 2.5px; border-radius: 7px; color: #fff; background: linear-gradient(155deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 8px rgba(0, 0, 0, .25); }
+.asp-mos svg { display: block; width: 100%; height: 100%; }
 .asp-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .asp-tx b { font-size: 17px; letter-spacing: -.01em; }
 .asp-tx small { font-size: 13px; opacity: .92; font-weight: 500; }
