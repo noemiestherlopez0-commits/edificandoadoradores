@@ -138,6 +138,7 @@
     <button class="m-paso" data-accion="subir" aria-label="Subir medio tono">+</button>
     <span class="m-sep"></span>
     <button class="m-acordes" data-accion="acordes" id="mAcordes" aria-pressed="false"><span class="m-acordes-ic"></span><small id="mAcordesTx">Ocultar</small></button>
+    <button class="m-yt" id="mYt" data-yt-toggle aria-expanded="false" aria-controls="ytMenu" aria-label="Tutoriales en YouTube" hidden><span class="yt-play" data-icon="play"></span><span class="yt-x" data-icon="x"></span></button>
     <a class="m-volver" href="./" data-volver aria-label="Volver a la lista de canciones"><span data-icon="lista"></span></a>
   </div>
 
@@ -145,13 +146,14 @@
   <div class="yt" id="yt" hidden>
     <div class="yt-scrim" id="ytScrim"></div>
     <nav class="yt-menu" id="ytMenu" aria-label="Buscar tutoriales en YouTube">
+      <a class="yt-op" data-yt="" target="_blank" rel="noopener"><span class="yt-tx">Artista</span><span class="yt-ic" data-icon="persona"></span></a>
       <a class="yt-op" data-yt="voces" target="_blank" rel="noopener"><span class="yt-tx">Voces</span><span class="yt-ic" data-icon="mic"></span></a>
       <a class="yt-op" data-yt="piano" target="_blank" rel="noopener"><span class="yt-tx">Piano</span><span class="yt-ic" data-icon="piano"></span></a>
       <a class="yt-op" data-yt="guitarra" target="_blank" rel="noopener"><span class="yt-tx">Guitarra</span><span class="yt-ic" data-icon="guitarra"></span></a>
       <a class="yt-op" data-yt="bajo" target="_blank" rel="noopener"><span class="yt-tx">Bajo</span><span class="yt-ic" data-icon="bajo"></span></a>
       <a class="yt-op" data-yt="batería" target="_blank" rel="noopener"><span class="yt-tx">Batería</span><span class="yt-ic" data-icon="bateria"></span></a>
     </nav>
-    <button class="yt-fab" id="ytFab" aria-expanded="false" aria-controls="ytMenu" aria-label="Tutoriales en YouTube"><span class="yt-play" data-icon="play"></span><span class="yt-x" data-icon="x"></span></button>
+    <button class="yt-fab" id="ytFab" data-yt-toggle aria-expanded="false" aria-controls="ytMenu" aria-label="Tutoriales en YouTube"><span class="yt-play" data-icon="play"></span><span class="yt-x" data-icon="x"></span></button>
   </div>
 
   <!-- Tamaño de letra en el celular (se abre con "Aa", arriba) -->

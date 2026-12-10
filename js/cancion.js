@@ -100,17 +100,23 @@
   const ytActivo = () => !YT_SOLO_EN.length || YT_SOLO_EN.includes(slug);
   function abrirYt(si) {
     $('yt').classList.toggle('abierto', si);
-    $('ytFab').setAttribute('aria-expanded', String(si));
-    $('ytFab').setAttribute('aria-label', si ? 'Cerrar tutoriales' : 'Tutoriales en YouTube');
-    if (si) {   // la búsqueda: nombre + artista + tutorial + lo que tocó
+    document.body.classList.toggle('yt-abierto', si);
+    document.querySelectorAll('[data-yt-toggle]').forEach((b) => {
+      b.setAttribute('aria-expanded', String(si));
+      b.setAttribute('aria-label', si ? 'Cerrar tutoriales' : 'Tutoriales en YouTube');
+    });
+    // En el celular, la columna de opciones sube justo encima del botón de la barra
+    const bm = $('mYt').getBoundingClientRect();
+    $('ytMenu').style.right = si && bm.width ? Math.max(8, innerWidth - (bm.left + bm.width / 2) - 29) + 'px' : '';
+    if (si) {   // la búsqueda: nombre + artista + tutorial + lo que tocó ("Artista": solo artista y canción)
       document.querySelectorAll('[data-yt]').forEach((a) => {
-        const q = `${cancion.titulo} ${cancion.artista || ''} tutorial ${a.dataset.yt}`.replace(/\s+/g, ' ').trim();
+        const q = (a.dataset.yt ? `${cancion.titulo} ${cancion.artista || ''} tutorial ${a.dataset.yt}` : `${cancion.artista || ''} ${cancion.titulo}`).replace(/\s+/g, ' ').trim();
         a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
         a.setAttribute('aria-label', `Buscar en YouTube: ${q}`);
       });
     }
   }
-  $('ytFab').addEventListener('click', () => abrirYt(!$('yt').classList.contains('abierto')));
+  document.querySelectorAll('[data-yt-toggle]').forEach((b) => b.addEventListener('click', () => abrirYt(!$('yt').classList.contains('abierto'))));
   $('ytScrim').addEventListener('click', () => abrirYt(false));
   $('ytMenu').addEventListener('click', (e) => { if (e.target.closest('[data-yt]')) setTimeout(() => abrirYt(false), 150); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('yt').classList.contains('abierto')) abrirYt(false); });
@@ -142,6 +148,7 @@
       $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
       pintar();
       $('yt').hidden = !ytActivo();
+      $('mYt').hidden = !ytActivo();
       pantallaEncendida();
     })
     .catch((e) => { console.error(e); mostrarError('No se pudo cargar la canción', 'Revisá tu conexión a internet.'); });
