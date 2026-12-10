@@ -7,7 +7,8 @@
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado */ } };
 
   const prefs = {
-    semis: Number(guardado('tono:' + slug, 0)) || 0,
+    // ?t=N: viene de una recomendada y se abre ya en ese tono (si no, el que eligió el músico la última vez)
+    semis: new URLSearchParams(location.search).has('t') ? Math.max(-11, Math.min(11, Number(new URLSearchParams(location.search).get('t')) || 0)) : (Number(guardado('tono:' + slug, 0)) || 0),
     latino: guardado('cifrado', 'ingles') === 'latino',
     // Tamaño de letra: se ajusta SOLO al ancho del celular (auto). A−/A+ suman un ajuste encima de eso.
     ajuste: Number(guardado('escala-ajuste', 1)) || 1,
@@ -93,15 +94,25 @@
     if (!actual) { caja.hidden = true; return; }
     const ritmo = cancion.ritmo === 'rapida' || cancion.ritmo === 'lenta' ? cancion.ritmo : null;
     const peso = (c) => (ritmo && c.ritmo === ritmo ? 0 : !c.ritmo ? 1 : 2);   // mismo ritmo, sin dato, el otro
+    // Coincide si su tono original, o el de mujer / hombre, es el que se está tocando ahora
+    const coincide = (c) => {
+      if (tonoClave(c.tono) === actual) return { voz: null, semis: 0 };
+      for (const [campo, voz] of [['tono_mujer', 'Mujer'], ['tono_hombre', 'Hombre']]) {
+        if (c[campo] && tonoClave(c[campo]) === actual) { const n = semisHacia(c.tono, c[campo]); if (n !== null) return { voz, semis: n }; }
+      }
+      return null;
+    };
     const lista = todas
-      .filter((c) => c.slug !== cancion.slug && tonoClave(c.tono) === actual)
-      .sort((a, b) => peso(a) - peso(b) || porNombre(a, b))
+      .filter((c) => c.slug !== cancion.slug)
+      .map((c) => ({ c, m: coincide(c) }))
+      .filter((x) => x.m)
+      .sort((a, b) => peso(a.c) - peso(b.c) || (a.m.voz ? 1 : 0) - (b.m.voz ? 1 : 0) || porNombre(a.c, b.c))
       .slice(0, 5);
     if (!lista.length) { caja.hidden = true; return; }
     $('recomTono').textContent = document.querySelector('[data-tono-actual]').textContent;
     $('recomSub').textContent = ritmo ? `Primero las ${ritmo === 'lenta' ? 'lentas' : 'rápidas'}, como esta.` : 'Para seguir sin cambiar de tono.';
-    $('recomLista').innerHTML = lista.map((c) => `<a class="recom-it" href="cancion.html?c=${encodeURIComponent(c.slug)}">
-        <span class="recom-tx"><b>${esc(c.titulo)}</b><small>${esc(c.artista || '')}</small></span>
+    $('recomLista').innerHTML = lista.map(({ c, m }) => `<a class="recom-it" href="cancion.html?c=${encodeURIComponent(c.slug)}${m.semis ? '&t=' + m.semis : ''}">
+        <span class="recom-tx"><b>${esc(c.titulo)}</b><small>${esc(c.artista || '')}${m.voz ? ` · <span class="recom-voz">tono de ${m.voz.toLowerCase()}</span>` : ''}</small></span>
         ${c.ritmo ? ritmoBadge(c.ritmo, true) : ""}<span class="recom-flecha">›</span></a>`).join('');
     caja.hidden = false;
   }
