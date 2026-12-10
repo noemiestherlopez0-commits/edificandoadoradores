@@ -169,6 +169,19 @@
   "creada": "2026-12-10"
  },
  {
+  "slug": "cantare-de-tu-amor-por-siempre",
+  "titulo": "Cantaré de tu amor por siempre",
+  "artista": "Hillsong United",
+  "tono": "E",
+  "bpm": null,
+  "ritmo": null,
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Cantaré de tu amor por siempre}\n{artist: Hillsong United}\n{key: E}\n{source: https://acordes.lacuerda.net/hillsong_united/cantare_de_tu_amor_por_siempre.shtml}\n{added: 2026-12-10}\n\n{section: Verso}\n[E] Sobre montañas y el [F#m]mar tu río corre para [A]amar\nY al abrir mi cora[B]zón el Salvador libre me ha[E]rá\nEstoy feliz en la ver[F#m]dad a ti mis manos alza[A]ré\nPor eso siempre canta[B]ré de cuando viniste a [E]mí\n\n{section: Coro}\n[E]Cantaré de tu am[F#m]or por siempre\n[A]Cantaré de tu am[B]or por siempre\n[E]Cantaré de tu am[F#m]or por siempre\n[A]Cantaré de tu am[B]or por siempre\n\n{section: Puente}\n[F#m] Estamos dan[E/G#]zando [A] dicen que es locu[B/A]ra\n[F#m] Pero cuando el mundo [E/G#]vea tu luz\nDanza[A]rá también como dan[B]zamos hoy [E]\n",
+  "fuente": "https://acordes.lacuerda.net/hillsong_united/cantare_de_tu_amor_por_siempre.shtml",
+  "creada": "2026-12-10"
+ },
+ {
   "slug": "cantare-de-tu-amor",
   "titulo": "Cantaré de tu amor",
   "artista": "Danilo Montero",
