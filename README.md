@@ -3,7 +3,7 @@
 Web para los músicos y cantantes: letras con los acordes arriba de cada frase, subir o bajar tono,
 cifrado inglés (C D E) o latino (Do Re Mi), y filtros por ritmo (rápida/lenta), tono y BPM.
 
-**Web:** https://edificando-adoradores.vercel.app
+**Web:** https://cancionerojev.vercel.app (también sigue andando https://edificando-adoradores.vercel.app)
 
 | Servicio | Proyecto |
 |---|---|
