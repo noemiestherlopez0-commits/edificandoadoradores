@@ -126,7 +126,7 @@
 
   // ---------- Tutoriales en YouTube ----------
   // De prueba solo en estas canciones; para ponerlo en todas, dejar la lista vacía: []
-  const YT_SOLO_EN = ['oceanos'];
+  const YT_SOLO_EN = [];   // vacío = YouTube en todas las canciones
   const ytActivo = () => !YT_SOLO_EN.length || YT_SOLO_EN.includes(slug);
   function abrirYt(si) {
     $('yt').classList.toggle('abierto', si);
