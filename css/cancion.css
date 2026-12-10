@@ -114,11 +114,17 @@
 .m-acordes.on { background: var(--accent-soft); color: var(--accent-ink); }
 .m-tool .m-volver { flex: none; }
 
-/* Tamaño de letra (celular) */
-.m-aa { font-weight: 800; font-size: 15px; letter-spacing: -.02em; margin-right: 6px; }
+/* Tamaño de letra (celular): "Aa" en la tarjeta de abajo; abre A+ y A− arriba, sobresaliendo de la tarjeta */
+.m-aa-w { position: relative; flex: none; }
+.m-aa { height: 48px; min-width: 46px; padding: 0 6px; border-radius: 14px; background: var(--chip); color: var(--ink); font-weight: 800; font-size: 17px; letter-spacing: -.02em; display: grid; place-items: center; }
 .m-aa.on { background: var(--accent-soft); color: var(--accent-ink); }
-.m-texto { position: fixed; top: 64px; right: 10px; z-index: 40; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(var(--sombra), .18); padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; }
-.m-texto[hidden] { display: none !important; }
+.m-aa-pop { position: absolute; left: 50%; bottom: calc(100% + 18px); transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 31; animation: aaSube .18s ease-out; }
+.m-aa-pop[hidden] { display: none !important; }
+.m-aa-b { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.18); color: var(--accent-ink); font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+.m-aa-b:active { transform: scale(.92); background: var(--accent-soft); }
+@keyframes aaSube { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 360px) { .m-aa { min-width: 40px; padding: 0 4px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .m-aa-pop { animation: none; } }
 
 /* Ocultar acordes: queda solo la letra */
 .song.sin-acordes .ch, .song.sin-acordes .barras, .song.sin-acordes .chords-only { display: none; }
@@ -196,3 +202,25 @@
 .yt-fab svg, .m-yt svg { display: block; flex: none; }
 /* Valor del tamaño de letra: tocarlo vuelve a "auto" */
 .stepper button.val { background: none; border: 0; padding: 0 4px; cursor: pointer; white-space: nowrap; min-width: 92px; font: inherit; font-family: var(--ui); font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* Tarjeta de abajo con "Aa": todo un poco más compacto para que entre también con el botón de YouTube */
+@media (max-width: 899px) {
+  .m-tool { gap: 4px; padding: 0 8px; }
+  .m-paso { width: 40px; height: 40px; }
+  .m-tono { min-width: 50px; }
+  .m-acordes { min-width: 52px; padding: 0 4px; }
+  .m-aa { min-width: 42px; }
+  .m-tool .m-yt { width: 44px; height: 44px; }
+  .m-tool .m-volver { width: 44px; height: 44px; }
+}
+@media (max-width: 374px) {
+  .m-tool { left: 6px; right: 6px; gap: 3px; padding: 0 6px; }
+  .m-paso { width: 36px; height: 36px; font-size: 22px; }
+  .m-tono { min-width: 44px; }
+  .m-tono b { font-size: 18px; }
+  .m-acordes { min-width: 46px; }
+  .m-acordes small { font-size: 10px; }
+  .m-aa { min-width: 38px; font-size: 15px; }
+  .m-tool .m-yt, .m-tool .m-volver { width: 40px; height: 40px; }
+  .m-sep { display: none; }
+}

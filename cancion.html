@@ -24,7 +24,7 @@
     <form class="search" action="./" method="get" role="search"><span data-icon="search"></span><input name="q" type="search" placeholder="Buscar canción, artista o frase…" autocomplete="off" aria-label="Buscar canción, artista o una frase de la letra"></form>
   </header>
 
-  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit m-aa" id="mAa" aria-label="Tamaño de letra" aria-expanded="false" aria-controls="mTexto">Aa</button><button class="m-edit" data-abrir-editor aria-label="Editar canción" data-icon="pencil"></button></div>
+  <div class="m-top solo-movil"><a class="bk" href="./" data-volver aria-label="Volver a la lista" data-icon="back"></a><div class="m-tit"><div class="tt" id="mTitulo">&nbsp;</div><div class="ar" id="mArtista"></div></div><button class="m-edit" data-abrir-editor aria-label="Editar canción" data-icon="pencil"></button></div>
 
   <div class="song-layout">
     <aside class="tools solo-escritorio">
@@ -145,6 +145,13 @@
     <button class="m-paso" data-accion="subir" aria-label="Subir medio tono">+</button>
     <span class="m-sep"></span>
     <button class="m-acordes" data-accion="acordes" id="mAcordes" aria-pressed="false"><span class="m-acordes-ic"></span><small id="mAcordesTx">Ocultar</small></button>
+    <div class="m-aa-w">
+      <div class="m-aa-pop" id="mTexto" hidden>
+        <button class="m-aa-b" data-accion="agrandar" aria-label="Letra más grande">A+</button>
+        <button class="m-aa-b" data-accion="achicar" aria-label="Letra más chica">A−</button>
+      </div>
+      <button class="m-aa" id="mAa" aria-label="Tamaño de letra" aria-expanded="false" aria-controls="mTexto">Aa</button>
+    </div>
     <button class="m-yt" id="mYt" data-yt-toggle aria-expanded="false" aria-controls="ytMenu" aria-label="Tutoriales en YouTube" hidden><span class="yt-play" data-icon="play"></span><span class="yt-x" data-icon="x"></span></button>
     <a class="m-volver" href="./" data-volver aria-label="Volver a la lista de canciones"><span data-icon="lista"></span></a>
   </div>
@@ -161,12 +168,6 @@
       <a class="yt-op" data-yt="batería" target="_blank" rel="noopener"><span class="yt-tx">Batería</span><span class="yt-ic" data-icon="bateria"></span></a>
     </nav>
     <button class="yt-fab" id="ytFab" data-yt-toggle aria-expanded="false" aria-controls="ytMenu" aria-label="Tutoriales en YouTube"><span class="yt-play" data-icon="play"></span><span class="yt-x" data-icon="x"></span></button>
-  </div>
-
-  <!-- Tamaño de letra en el celular (se abre con "Aa", arriba) -->
-  <div class="m-texto solo-movil" id="mTexto" hidden>
-    <span>Tamaño de letra</span>
-    <div class="stepper"><button class="btn txt" data-accion="achicar" aria-label="Letra más chica">A−</button><button class="val plain" data-accion="auto" data-escala aria-label="Tamaño automático">auto</button><button class="btn txt" data-accion="agrandar" aria-label="Letra más grande">A+</button></div>
   </div>
 
   <script src="js/config.js"></script>
