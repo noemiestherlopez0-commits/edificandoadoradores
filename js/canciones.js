@@ -27,12 +27,35 @@ async function pedirRespaldo() {
   return respaldoCache;
 }
 
+// Copia en el celular: cada vez que hay internet se guardan todas las canciones como están en la web,
+// así sin conexión se ven igual (y sin las que están en la papelera).
+const GUARDADAS = 'canciones-guardadas';
+function guardarEnCelular(d) {
+  try { localStorage.setItem(GUARDADAS, JSON.stringify({ fecha: Date.now(), canciones: d })); } catch (e) { /* sin lugar: no pasa nada */ }
+}
+function leerDelCelular() {
+  try {
+    const g = JSON.parse(localStorage.getItem(GUARDADAS) || 'null');
+    return g && Array.isArray(g.canciones) && g.canciones.length ? g : null;
+  } catch (e) { return null; }
+}
+
+function actualizarEnCelular(c) {   // si se abrió o editó una canción con internet, su copia queda al día
+  const g = leerDelCelular(); if (!g) return;
+  const i = g.canciones.findIndex((x) => x.slug === c.slug);
+  if (i >= 0) g.canciones[i] = c; else g.canciones.push(c);
+  guardarEnCelular(g.canciones);
+}
+
 async function cargarCanciones() {
   try {
-    const d = await pedirSupabase('select=slug,titulo,artista,tono,bpm,ritmo,creada,contenido');
+    const d = await pedirSupabase('select=*');
+    guardarEnCelular(d);
     return { lista: d.map(conLetra), origen: 'supabase' };
   } catch (e) {
-    console.warn('Usando la copia de respaldo:', e.message);
+    console.warn('Sin conexión con la base de datos:', e.message);
+    const g = leerDelCelular();
+    if (g) return { lista: g.canciones.map(conLetra), origen: 'celular', fecha: g.fecha };
     const d = await pedirRespaldo();
     return { lista: d.map(conLetra), origen: 'respaldo' };
   }
@@ -41,10 +64,14 @@ async function cargarCanciones() {
 async function cargarCancion(slug) {
   try {
     const d = await pedirSupabase(`select=*&slug=eq.${encodeURIComponent(slug)}`);
+    if (d[0]) actualizarEnCelular(d[0]);
     return { cancion: d[0] || null, origen: 'supabase' };   // si no está, no existe o está en la papelera
   } catch (e) {
-    console.warn('Usando la copia de respaldo:', e.message);
+    console.warn('Sin conexión con la base de datos:', e.message);
   }
+  const g = leerDelCelular();
+  const enCelular = g && g.canciones.find((c) => c.slug === slug);
+  if (enCelular) return { cancion: enCelular, origen: 'celular' };
   const d = await pedirRespaldo();
   return { cancion: d.find((c) => c.slug === slug) || null, origen: 'respaldo' };
 }

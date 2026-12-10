@@ -233,10 +233,11 @@
   // ---------- Arranque ----------
   ponerIconos();
   cargarCanciones()
-    .then(({ lista, origen }) => {
+    .then(({ lista, origen, fecha }) => {
       canciones = borrada ? lista.filter((c) => c.slug !== borrada.slug) : lista;
       window.CANCIONES = lista;   // el sector de pedidos lo usa para avisar si una canción ya está
-      if (origen === 'respaldo' && window.CONFIG.supabaseUrl) $('origen').textContent = 'Mostrando la copia de respaldo (la base de datos no respondió).';
+      if (origen === 'celular') $('origen').textContent = 'Sin internet: mostrando las canciones guardadas en este celular (' + new Date(fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }) + ').';
+      else if (origen === 'respaldo' && window.CONFIG.supabaseUrl) $('origen').textContent = 'Mostrando la copia de respaldo (la base de datos no respondió).';
       pintar();
       marcarUltima();
     })
