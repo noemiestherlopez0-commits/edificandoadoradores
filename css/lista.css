@@ -187,3 +187,8 @@ select.cubre { position: absolute; inset: 0; width: 100%; height: 100%; opacity:
 /* Buscando por frase: el pedacito de letra donde aparece */
 .trw .frase { margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .trw .frase mark { background: var(--accent-soft); color: var(--accent-ink); font-style: normal; font-weight: 700; border-radius: 4px; padding: 0 2px; }
+
+/* Canción de la que venís: titila 3 veces al volver a la lista */
+.trw.titila { animation: titila .85s ease-in-out 3; }
+@keyframes titila { 0%, 100% { background-color: transparent; box-shadow: none; } 45% { background-color: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .trw.titila { animation: none; background-color: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); } }

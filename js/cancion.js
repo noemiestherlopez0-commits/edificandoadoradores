@@ -180,6 +180,7 @@
       window.CANCION = c;
       ponerNombres(c);
       pintar();
+      try { sessionStorage.setItem('ultima-cancion', c.slug); } catch { /* modo privado */ }   // la lista la marca al volver
       $('yt').hidden = !ytActivo();
       $('mYt').hidden = !ytActivo();
       pantallaEncendida();

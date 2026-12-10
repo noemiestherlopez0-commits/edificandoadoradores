@@ -215,6 +215,21 @@
   }
   if (borrada) avisoBorrada(borrada);
 
+  // ---------- Al volver de una canción: la marcamos titilando, por si saliste sin querer ----------
+  function marcarUltima() {
+    let slug = null;
+    try { slug = sessionStorage.getItem('ultima-cancion'); sessionStorage.removeItem('ultima-cancion'); } catch { /* modo privado */ }
+    if (!slug) return;
+    const fila = document.querySelector(`.trw[href="cancion.html?c=${CSS.escape(encodeURIComponent(slug))}"]`);
+    if (!fila) return;
+    fila.scrollIntoView({ block: 'center' });
+    fila.classList.remove('titila'); void fila.offsetWidth;   // reinicia la animación
+    fila.classList.add('titila');
+    setTimeout(() => fila.classList.remove('titila'), 2700);
+  }
+  // Si el navegador muestra la lista guardada (al tocar "atrás"), el código no vuelve a arrancar: lo hacemos acá
+  addEventListener('pageshow', (e) => { if (e.persisted && canciones.length) marcarUltima(); });
+
   // ---------- Arranque ----------
   ponerIconos();
   cargarCanciones()
@@ -223,6 +238,7 @@
       window.CANCIONES = lista;   // el sector de pedidos lo usa para avisar si una canción ya está
       if (origen === 'respaldo' && window.CONFIG.supabaseUrl) $('origen').textContent = 'Mostrando la copia de respaldo (la base de datos no respondió).';
       pintar();
+      marcarUltima();
     })
     .catch((e) => {
       console.error(e);

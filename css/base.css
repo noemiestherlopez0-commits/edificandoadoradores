@@ -89,3 +89,11 @@ svg { display: block; flex: none; }
   .brand b { font-size: 17px; }
   .brand small { font-size: 12px; }
 }
+
+/* ---------- Gestos (gestos.js) ---------- */
+.g-recarga { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; z-index: 90; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--muted); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(15, 23, 42, .18); opacity: 0; transform: translate(-50%, 0); pointer-events: none; transition: opacity .15s, color .15s; }
+.g-recarga.listo { color: var(--accent); }
+.g-recarga.girando svg { animation: gGira .6s linear infinite; }
+@keyframes gGira { to { transform: rotate(360deg); } }
+.g-volver { position: fixed; top: 50%; left: 6px; z-index: 90; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--muted); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(15, 23, 42, .18); opacity: 0; transform: translate(0, -50%); pointer-events: none; transition: opacity .15s, color .15s, background .15s; }
+.g-volver.listo { background: var(--accent); color: #fff; }
