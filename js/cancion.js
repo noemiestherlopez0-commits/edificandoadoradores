@@ -37,7 +37,7 @@
   }
 
   function pintar() {
-    const r = renderSong(cancion.contenido, { semis: prefs.semis, latin: prefs.latino });
+    const r = renderSong(cancion.contenido, { semis: prefs.semis, latin: prefs.latino, sinAcordes: !prefs.acordes });
     const original = prefs.latino ? chordFormatter(0, false, true)(cancion.tono) : cancion.tono;
     const tono = r.key || original;
 

@@ -72,6 +72,29 @@ function transponerTexto(texto, semis, flats) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Sin acordes: solo la letra, como texto corrido y prolijo (sin huecos donde iban los acordes,
+// sin espacios dobles y sin las partes que eran solo acordes, como la Intro).
+function soloLetra(lines) {
+  const out = [];
+  let seccion = null;
+  const gap = () => { if (out.length && out[out.length - 1] !== '<div class="gap"></div>') out.push('<div class="gap"></div>'); };
+  for (const raw of lines) {
+    const l = raw.replace(/\s+$/, '');
+    const d = l.match(/^\s*\{(\w+):\s*(.*?)\s*\}$/);
+    if (d) { if (d[1].toLowerCase() === 'section') seccion = d[2]; continue; }
+    if (l.trim() === '') { gap(); continue; }
+    if (l.indexOf('[') < 0 && lineaDeAcordes(l)) continue;                   // línea de acordes sueltos
+    if (/^\s*[A-Ga-g][#b]?\s*\|.*-{4,}/.test(l)) continue;                    // tablatura
+    const texto = l.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    if (!texto) continue;
+    if (seccion !== null) { gap(); out.push(`<div class="sec"><span>[${esc(seccion)}]</span></div>`); seccion = null; }
+    out.push(`<div class="line plain">${esc(texto)}</div>`);
+  }
+  while (out[0] === '<div class="gap"></div>') out.shift();
+  while (out.length && out[out.length - 1] === '<div class="gap"></div>') out.pop();
+  return out.join('');
+}
+
 function renderSong(src, opts = {}) {
   const semis = opts.semis || 0;
   const lines = src.replace(/\r/g, '').split('\n');
@@ -82,6 +105,7 @@ function renderSong(src, opts = {}) {
   }
   const flats = meta.key ? useFlats(meta.key, semis) : false;
   const fmt = chordFormatter(semis, flats, !!opts.latin);
+  if (opts.sinAcordes) return { meta, html: soloLetra(lines), key: meta.key ? fmt(meta.key) : '', originalKey: meta.key || '' };
   const out = [];
   let lastSection = -1;
 
