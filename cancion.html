@@ -141,6 +141,19 @@
     <a class="m-volver" href="./" data-volver aria-label="Volver a la lista de canciones"><span data-icon="lista"></span></a>
   </div>
 
+  <!-- Tutoriales en YouTube: botón rojo flotante que abre 5 búsquedas (voces y cada instrumento) -->
+  <div class="yt" id="yt" hidden>
+    <div class="yt-scrim" id="ytScrim"></div>
+    <nav class="yt-menu" id="ytMenu" aria-label="Buscar tutoriales en YouTube">
+      <a class="yt-op" data-yt="voces" target="_blank" rel="noopener"><span class="yt-tx">Voces</span><span class="yt-ic" data-icon="mic"></span></a>
+      <a class="yt-op" data-yt="piano" target="_blank" rel="noopener"><span class="yt-tx">Piano</span><span class="yt-ic" data-icon="piano"></span></a>
+      <a class="yt-op" data-yt="guitarra" target="_blank" rel="noopener"><span class="yt-tx">Guitarra</span><span class="yt-ic" data-icon="guitarra"></span></a>
+      <a class="yt-op" data-yt="bajo" target="_blank" rel="noopener"><span class="yt-tx">Bajo</span><span class="yt-ic" data-icon="bajo"></span></a>
+      <a class="yt-op" data-yt="batería" target="_blank" rel="noopener"><span class="yt-tx">Batería</span><span class="yt-ic" data-icon="bateria"></span></a>
+    </nav>
+    <button class="yt-fab" id="ytFab" aria-expanded="false" aria-controls="ytMenu" aria-label="Tutoriales en YouTube"><span class="yt-play" data-icon="play"></span><span class="yt-x" data-icon="x"></span></button>
+  </div>
+
   <!-- Tamaño de letra en el celular (se abre con "Aa", arriba) -->
   <div class="m-texto solo-movil" id="mTexto" hidden>
     <span>Tamaño de letra</span>

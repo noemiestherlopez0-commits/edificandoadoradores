@@ -94,6 +94,27 @@
     pintar();
   });
 
+  // ---------- Tutoriales en YouTube ----------
+  // De prueba solo en estas canciones; para ponerlo en todas, dejar la lista vacía: []
+  const YT_SOLO_EN = ['oceanos'];
+  const ytActivo = () => !YT_SOLO_EN.length || YT_SOLO_EN.includes(slug);
+  function abrirYt(si) {
+    $('yt').classList.toggle('abierto', si);
+    $('ytFab').setAttribute('aria-expanded', String(si));
+    $('ytFab').setAttribute('aria-label', si ? 'Cerrar tutoriales' : 'Tutoriales en YouTube');
+    if (si) {   // la búsqueda: nombre + artista + tutorial + lo que tocó
+      document.querySelectorAll('[data-yt]').forEach((a) => {
+        const q = `${cancion.titulo} ${cancion.artista || ''} tutorial ${a.dataset.yt}`.replace(/\s+/g, ' ').trim();
+        a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+        a.setAttribute('aria-label', `Buscar en YouTube: ${q}`);
+      });
+    }
+  }
+  $('ytFab').addEventListener('click', () => abrirYt(!$('yt').classList.contains('abierto')));
+  $('ytScrim').addEventListener('click', () => abrirYt(false));
+  $('ytMenu').addEventListener('click', (e) => { if (e.target.closest('[data-yt]')) setTimeout(() => abrirYt(false), 150); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('yt').classList.contains('abierto')) abrirYt(false); });
+
   // "Aa" (celular): abre y cierra el tamaño de letra
   const mostrarTexto = (si) => { $('mTexto').hidden = !si; $('mAa').setAttribute('aria-expanded', String(si)); $('mAa').classList.toggle('on', si); };
   $('mAa').addEventListener('click', () => mostrarTexto($('mTexto').hidden));
@@ -120,6 +141,7 @@
       $('titulo').textContent = c.titulo; $('miga').textContent = c.titulo; $('mTitulo').textContent = c.titulo;
       $('artista').textContent = c.artista; $('mArtista').textContent = c.artista;
       pintar();
+      $('yt').hidden = !ytActivo();
       pantallaEncendida();
     })
     .catch((e) => { console.error(e); mostrarError('No se pudo cargar la canción', 'Revisá tu conexión a internet.'); });
