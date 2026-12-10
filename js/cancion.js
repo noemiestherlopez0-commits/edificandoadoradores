@@ -46,7 +46,6 @@
     document.querySelectorAll('[data-accion="bajar"]').forEach((b) => { b.disabled = prefs.semis <= -11; });
     document.querySelectorAll('[data-accion="subir"]').forEach((b) => { b.disabled = prefs.semis >= 11; });
     document.querySelectorAll('[data-cifrado]').forEach((b) => { b.classList.toggle('on', (b.dataset.cifrado === 'latino') === prefs.latino); });
-    $('mCifradoTx').textContent = prefs.latino ? 'Do Re Mi' : 'C D E';
     document.querySelectorAll('[data-escala]').forEach((e) => { e.textContent = Math.round(prefs.escala * 100) + '%'; });
     document.querySelectorAll('[data-acordes]').forEach((b) => { b.classList.toggle('on', (b.dataset.acordes === 'si') === prefs.acordes); });
     $('mAcordes').setAttribute('aria-pressed', String(!prefs.acordes));

@@ -102,7 +102,7 @@
 .m-paso:disabled { opacity: .35; }
 .m-tono { flex: 1; min-width: 62px; height: 48px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
 .m-tono:active { background: var(--accent-soft); }
-.m-tono b { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--accent-ink); line-height: 1.1; }
+.m-tono b { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--accent-ink); line-height: 1.1; }
 .m-tono small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
 .m-acordes { height: 48px; min-width: 56px; padding: 0 6px; border-radius: 14px; background: var(--chip); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; color: var(--ink); }
 .m-acordes small { font-size: 10.5px; font-weight: 700; }
