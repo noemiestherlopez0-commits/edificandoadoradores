@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crearSlug, normalizarRitmo, normalizarTonoGuardado } from './chordpro.mjs';
+import { arreglarAcordes } from './arreglar-acordes.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -238,7 +239,7 @@ export function convertirLacuerda(html, opciones = {}) {
   if (opciones.ritmo) cab.push(`{ritmo: ${normalizarRitmo(opciones.ritmo) === 'rapida' ? 'rápida' : 'lenta'}}`);
   if (opciones.fuente) cab.push(`{source: ${opciones.fuente}}`);
   cab.push(`{added: ${opciones.fecha || new Date().toISOString().slice(0, 10)}}`);
-  return { titulo, artista, tono, primerAcorde: todosLosAcordes[0] || null, acordes: todosLosAcordes.length, slug: crearSlug(titulo), texto: cab.join('\n') + '\n\n' + limpio + '\n' };
+  return { titulo, artista, tono, primerAcorde: todosLosAcordes[0] || null, acordes: todosLosAcordes.length, slug: crearSlug(titulo), texto: cab.join('\n') + '\n\n' + arreglarAcordes(limpio).texto + '\n' };   // acordes en cifrado latino o sin marcar
 }
 
 async function main() {
