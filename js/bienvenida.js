@@ -12,12 +12,13 @@
     $('bvPasos').hidden = true; $('bvMsg').textContent = '';
     $('bvDescargar').hidden = APP.instalada();
     if (conPasos) descargar();
-    setTimeout(() => $('bvEmpezar').focus({ preventScroll: true }), 50);
+    // En compu el foco va a "Empezar" (para el teclado); en celular no hace falta y deja un borde feo
+    if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => $('bvEmpezar').focus({ preventScroll: true }), 50);
   }
   function cerrar() {
     $('bienvenida').classList.add('saliendo');
     try { sessionStorage.setItem(VISTO, '1'); } catch { /* modo privado */ }
-    setTimeout(() => { $('bienvenida').hidden = true; $('bienvenida').classList.remove('saliendo'); document.body.style.overflow = ''; if (foco && foco !== document.body) foco.focus({ preventScroll: true }); }, 220);
+    setTimeout(() => { $('bienvenida').hidden = true; $('bienvenida').classList.remove('saliendo'); document.body.style.overflow = ''; if (foco && foco !== document.body) foco.focus({ preventScroll: true }); }, 320);
   }
   async function descargar() {
     const r = await APP.instalar();

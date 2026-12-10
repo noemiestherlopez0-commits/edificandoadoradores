@@ -23,21 +23,26 @@
   <!-- Bienvenida: aparece al entrar (salvo en la app instalada) -->
   <div class="bienv" id="bienvenida" role="dialog" aria-modal="true" aria-labelledby="bvTitulo" hidden>
     <div class="bv-caja">
-      <img class="bv-logo" src="img/icono-512.png" alt="Jesús es Vida" width="128" height="128">
-      <h1 id="bvTitulo">¡Bienvenido!</h1>
-      <p class="bv-sub">Edificando Adoradores JEV</p>
-      <button class="bv-empezar" id="bvEmpezar">Empezar<span data-icon="chev"></span></button>
-      <button class="bv-descargar" id="bvDescargar"><span data-icon="descargar"></span>Descargar web en el celular</button>
-      <p class="bv-msg" id="bvMsg" role="status" aria-live="polite"></p>
-      <div class="bv-pasos" id="bvPasos" hidden>
-        <ol id="bvPasosIos">
-          <li>Tocá <b>Compartir</b> <span class="bv-ic" data-icon="compartir"></span></li>
-          <li>Elegí <b>Agregar a inicio</b> <span class="bv-ic" data-icon="masCuadro"></span></li>
-        </ol>
-        <ol id="bvPasosOtro">
-          <li>Tocá el menú <b>⋮</b></li>
-          <li>Elegí <b>Instalar app</b></li>
-        </ol>
+      <div class="bv-centro">
+        <div class="bv-marca"><span class="bv-halo" aria-hidden="true"></span><img class="bv-logo" src="img/icono-512.png" alt="Jesús es Vida" width="104" height="104"></div>
+        <p class="bv-hola">Bienvenido</p>
+        <h1 id="bvTitulo">Edificando Adoradores</h1>
+        <p class="bv-sub">Cancionero del equipo de alabanza</p>
+      </div>
+      <div class="bv-acciones">
+        <button class="bv-empezar" id="bvEmpezar">Empezar<span data-icon="chev"></span></button>
+        <button class="bv-descargar" id="bvDescargar"><span data-icon="descargar"></span>Descargar web en el celular</button>
+        <p class="bv-msg" id="bvMsg" role="status" aria-live="polite"></p>
+        <div class="bv-pasos" id="bvPasos" hidden>
+          <ol id="bvPasosIos">
+            <li>Tocá <b>Compartir</b> <span class="bv-ic" data-icon="compartir"></span></li>
+            <li>Elegí <b>Agregar a inicio</b> <span class="bv-ic" data-icon="masCuadro"></span></li>
+          </ol>
+          <ol id="bvPasosOtro">
+            <li>Tocá el menú <b>⋮</b> del navegador</li>
+            <li>Elegí <b>Instalar app</b></li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
