@@ -58,7 +58,18 @@
     else if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
   }
 
+  // Ojito: muestra u oculta la clave mientras se escribe (sin perder el lugar del cursor)
+  function verClave(si) {
+    $('clave').type = si ? 'text' : 'password';
+    $('verClave').setAttribute('aria-pressed', String(si));
+    $('verClave').setAttribute('aria-label', si ? 'Ocultar la clave' : 'Mostrar la clave');
+    $('verClave').innerHTML = ICON[si ? 'ojoNo' : 'ojo'];
+  }
+  $('verClave').addEventListener('pointerdown', (e) => e.preventDefault());   // que no se cierre el teclado
+  $('verClave').addEventListener('click', (e) => { e.preventDefault(); verClave($('clave').type === 'password'); $('clave').focus({ preventScroll: true }); });
+
   function mostrarPaso(paso) {
+    verClave(false);
     $('formClave').hidden = paso !== 'clave';
     $('formEditar').hidden = paso !== 'editar';
     $('msgClave').textContent = ''; $('msgEditar').textContent = '';

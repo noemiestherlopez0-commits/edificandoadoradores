@@ -130,3 +130,10 @@
   .editor { bottom: var(--teclado, 0px); max-height: calc(var(--vvh, 100vh) * .92); transition: transform .28s ease, bottom .2s ease; }
   .con-teclado .editor { max-height: calc(var(--vvh, 100vh) - 12px); padding-bottom: 0; }
 }
+
+/* Clave: botón del ojito para ver lo que se escribe */
+.clave-w { position: relative; display: block; }
+.editor .clave-w input { padding-right: 52px; }
+.ver-clave { position: absolute; top: 3px; right: 3px; width: 44px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); background: transparent; }
+.ver-clave[aria-pressed="true"] { color: var(--accent); }
+.ver-clave:active { background: var(--chip); }
