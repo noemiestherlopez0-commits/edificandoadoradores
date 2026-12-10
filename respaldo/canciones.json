@@ -143,6 +143,19 @@
   "creada": "2026-12-09"
  },
  {
+  "slug": "bueno-es-dios",
+  "titulo": "Bueno es Dios",
+  "artista": "Majo Solís",
+  "tono": "A",
+  "bpm": null,
+  "ritmo": null,
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Bueno es Dios}\n{artist: Majo Solís}\n{key: A}\n{source: https://acordes.lacuerda.net/majo_solis/bueno_es_dios.shtml}\n{added: 2026-12-10}\n\n{section: Intro}\n[A] [D] [A]\n[F#m] [E] [D] [A]\n[A] [D] [A]\n[F#m] [E] [D] [A]\n\n{section: Verso 1}\nRey de [A]mi corazón, agua q[D]ue sacia mi [A]sed\nmonte [F#m]al que subi[E]ré oh [D]mi canc[A]ión\n\nRey de [A]mi corazón, sombra q[D]ue me esconde[A]rá\nre[F#m]scate en tempes[E]tad oh [D]mi canc[A]ión\n\n{section: Coro}\nBueno es [F#m]Dios, [E]oh B[D]ueno es D[A]ios\nBueno es [F#m]Dios, [E]oh B[D]ueno es D[A]ios\n\n{section: Verso 2}\nRey de [A]mi corazón, siento q[D]ue llena mi [A]ser\nmi [F#m]ancla firme y f[E]iel oh [D]mi canc[A]ión\n\nRey de [A]mi corazón, fuego que [D]hay en mi inter[A]ior\nel [F#m]eco de mi [E]voz oh [D]mi canc[A]ión\n\n{section: Coro}\nBueno es [F#m]Dios, [E]oh B[D]ueno es D[A]ios (x4)\n\n{section: Puente}\n[A]Tú no me fallarás, Tú nunca me fallarás\n[F#m]Tú no me fallarás, Tú nunca me fallarás\n[A]Tú no me fallarás, Tú nunca me fallarás\n[F#m]Tú no me fallarás, [E]Tú nunca me fallarás\n\n[A]Tú no me fallarás, Tú nunca me fallarás\n[F#m]Tú [E]no me fallarás, [D]Tú nunca me falla[A]rás\n[A]Tú no me fallarás, [D]Tú nunca me falla[E]rás\n[F#m]Tú [E]no me fallarás, [D]Tú nunca me falla[A]rás\n\n{section: Coro}\nBueno es [F#m]Dios, [E]oh B[D]ueno es D[A]ios (x4)\n\n{section: Puente}\n[F#m]Tú [E]no me fallarás, [D]Tú nunca me falla[A]rás (x4)\n",
+  "fuente": "https://acordes.lacuerda.net/majo_solis/bueno_es_dios.shtml",
+  "creada": "2026-12-10"
+ },
+ {
   "slug": "cantare-de-tu-amor",
   "titulo": "Cantaré de tu amor",
   "artista": "Danilo Montero",
