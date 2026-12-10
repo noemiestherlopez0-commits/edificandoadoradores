@@ -611,6 +611,19 @@
   "creada": "2026-12-09"
  },
  {
+  "slug": "fiesta-en-el-desierto-montesanto",
+  "titulo": "Fiesta en el desierto",
+  "artista": "Montesanto",
+  "tono": "C#m",
+  "bpm": null,
+  "ritmo": null,
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Fiesta en el desierto}\n{artist: Montesanto}\n{key: C#m}\n{source: https://acordes.lacuerda.net/montesanto/fiesta_en_el_desierto.shtml}\n{added: 2026-12-10}\n\n{section: Verso I}\n[C#m]En Santiago uno, verso dos\nestá escrito que tenga gozo\n[C#m]Cuando pase por diversas pruebas\nPorque de allí saldré victorioso\n\n{section: Pre-coro}\n[A]Mi lamento cambiaste por [B]danza\n[G#]Ya no hay tristeza, [C#m]solo alabanza\n[A]Mi lamento cambiaste por [B]danza\n[G#]Ya no hay tristeza.\n\n{section: Coro}\n[A]Yo Danzo, danzo, danzo, danzo[B], danzo, danzo         [G#7]\n[C#m]En el proceso\n[A]Y Grito, grito, grito, [B]grito, grito, [G#7]grito\n[C#m]No moriré\n[A]Doy vueltas, vueltas, vueltas, vu[B]eltas, vueltas, vuelta[G#7]s\n[C#m]No me avergüenzo\n[A]Hay fiesta, fiesta fiesta, fie[B]sta, fiesta        [G#7]\n[G#]Fiesta en el desierto\n\n{section: Melodía}\n[A] [B] [G#7] [G#] [F#] [E] [B/D#]\n\n(Verso I · Pre-coro · Coro con \"doy vueltas\" estilo corito · Melodía x4)\n\n{section: Puente}\n\n//[C#m]Aunque venga la enfermedad\nMientras viva te alabaré\n[C#m]Aunque mis labios quieran callar\nMientras viva te alabaré\n[A]Aunque el desierto me quiera secar\n[B]Mientras viva te alabaré\n[G#]Aun[(G#/C)]que la higuera no florezca\n[G#7]  Mientras viva te alabaré//\n\n(Pre-coro · Coro con \"doy vueltas\" estilo corito · Melodía x4)\n",
+  "fuente": "https://acordes.lacuerda.net/montesanto/fiesta_en_el_desierto.shtml",
+  "creada": "2026-12-10"
+ },
+ {
   "slug": "fiesta-en-el-desierto",
   "titulo": "Fiesta en el desierto",
   "artista": "Dagoberto Osorio",
