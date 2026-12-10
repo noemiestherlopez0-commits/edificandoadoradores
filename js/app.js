@@ -20,4 +20,26 @@
     },
   };
   if (instalada()) document.documentElement.classList.add('es-app');
+
+  // Teclado del celular: en iPhone tapa la pantalla sin achicarla. Medimos cuánto ocupa (--teclado)
+  // y el alto que queda libre (--vvh) para que las tarjetas de abajo suban por encima del teclado.
+  const vv = window.visualViewport;
+  if (vv) {
+    const raiz = document.documentElement;
+    const medir = () => {
+      const tapa = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      raiz.style.setProperty('--teclado', tapa + 'px');
+      raiz.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      raiz.classList.toggle('con-teclado', tapa > 80);
+    };
+    vv.addEventListener('resize', medir);
+    vv.addEventListener('scroll', medir);
+    medir();
+    // Al tocar un campo, lo llevamos a la vista cuando termina de abrir el teclado
+    document.addEventListener('focusin', (e) => {
+      const campo = e.target.closest('input, textarea, select');
+      if (!campo) return;
+      setTimeout(() => { medir(); campo.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
+    });
+  }
 })();

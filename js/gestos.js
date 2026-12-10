@@ -3,7 +3,7 @@
 //  2) Tirar la pantalla hacia abajo para recargar      (solo en la app instalada: el navegador ya lo trae).
 //  3) Deslizar desde el borde izquierdo para volver     (solo en la app instalada del iPhone: Android ya lo trae).
 (function () {
-  const celular = () => matchMedia('(max-width: 860px)').matches;
+  const celular = () => matchMedia('(max-width: 899px)').matches;
   const app = () => window.APP && APP.instalada();
 
   // ¿El dedo está sobre algo que todavía puede subir (una lista con scroll)? Entonces no es gesto: es scroll.

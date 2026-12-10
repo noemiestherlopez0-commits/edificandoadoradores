@@ -90,7 +90,7 @@ body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
   #abrirPedidos { display: none; }
   .fab-buscar { display: flex; }
   body.buscando .fab-buscar { display: none; }
-  .pedidos { top: auto; left: 0; width: auto; max-height: 92vh; height: 92vh; border-radius: 26px 26px 0 0; transform: translateY(105%); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-top: 8px; }
+  .pedidos { top: auto; left: 0; width: auto; max-height: 92vh; height: min(92vh, calc(var(--vvh, 100vh) * .92)); border-radius: 26px 26px 0 0; transform: translateY(105%); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-top: 8px; }
   .pedidos .handle { display: block; }
   .p-head { padding: 6px 18px 0; }
   .p-tabs { margin: 14px 18px 0; }
@@ -109,3 +109,9 @@ body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
 .p-enviar.p-wa { background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .7); }
 .p-enviar.p-wa:active { background: #1EBE5A; }
 .p-nota-wa { margin-top: -4px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+/* Con el teclado abierto, la tarjeta sube por encima de él (app.js mide --teclado y --vvh) */
+@media (max-width: 899px) {
+  .pedidos { bottom: var(--teclado, 0px); max-height: calc(var(--vvh, 100vh) * .92); transition: transform .28s ease, bottom .2s ease; }
+  .con-teclado .pedidos { max-height: calc(var(--vvh, 100vh) - 12px); padding-bottom: 0; }
+}

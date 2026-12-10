@@ -124,3 +124,9 @@
 .e-transp b { font-family: var(--mono); }
 .e-transp-no { margin-top: -4px; font-size: 13px; color: var(--muted); }
 .editor input[type="text"] { font-size: 16px; }   /* 16px: el iPhone no hace zoom al escribir */
+
+/* Con el teclado abierto, la tarjeta sube por encima de él (app.js mide --teclado y --vvh) */
+@media (max-width: 899px) {
+  .editor { bottom: var(--teclado, 0px); max-height: calc(var(--vvh, 100vh) * .92); transition: transform .28s ease, bottom .2s ease; }
+  .con-teclado .editor { max-height: calc(var(--vvh, 100vh) - 12px); padding-bottom: 0; }
+}
