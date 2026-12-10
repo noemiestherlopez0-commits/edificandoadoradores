@@ -245,7 +245,7 @@
     let deLaLista = false;
     try {
       const r = new URL(document.referrer);
-      deLaLista = r.origin === location.origin && /\/(index\.html)?$/.test(r.pathname);
+      deLaLista = r.origin === location.origin && /\/(index\.html|aspectos\.html)?$/.test(r.pathname);   // también desde «Aspectos de Dios»
     } catch (_) { /* sin referrer */ }
     if (deLaLista && history.length > 1) { e.preventDefault(); history.back(); }
   });

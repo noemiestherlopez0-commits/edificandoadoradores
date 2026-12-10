@@ -1,0 +1,564 @@
+{
+  "version": 1,
+  "biblia": "Reina-Valera 1909 (dominio público)",
+  "aspectos": [
+    {
+      "id": "creador",
+      "nombre": "Creador",
+      "nombresDeDios": [
+        {
+          "nombre": "Elohim",
+          "significado": "Dios",
+          "cita": "Génesis 1:1"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 95:6",
+        "texto": "Venid, adoremos y postrémonos; arrodillémonos delante de Jehová nuestro hacedor."
+      },
+      "frase": "Todo existe por Él, también nosotros.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 33:6",
+          "texto": "Por la palabra de Jehová fueron hechos los cielos, y todo el ejército de ellos por el espíritu de su boca."
+        },
+        {
+          "cita": "Salmo 100:3",
+          "texto": "Reconoced que Jehová él es Dios: él nos hizo, y no nosotros a nosotros mismos; pueblo suyo somos, y ovejas de su prado."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Cuán grande es Él",
+          "artista": "Cristal Lewis"
+        },
+        {
+          "titulo": "Indescriptible",
+          "artista": "Hillsong United"
+        },
+        {
+          "titulo": "Sea la luz",
+          "artista": "Marcos Brunet"
+        },
+        {
+          "titulo": "Me rindo ante ti",
+          "artista": "Esperanza de Vida"
+        }
+      ]
+    },
+    {
+      "id": "rey-eterno",
+      "nombre": "Rey eterno",
+      "nombresDeDios": [
+        {
+          "nombre": "El Olam",
+          "significado": "Dios eterno",
+          "cita": "Génesis 21:33"
+        },
+        {
+          "nombre": "Adonai",
+          "significado": "Señor",
+          "cita": "Salmo 8:1"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 145:13",
+        "texto": "Tu reino es reino de todos los siglos, y tu señorío en toda generación y generación."
+      },
+      "frase": "Reina sobre todo, y su reino no se termina.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 10:16",
+          "texto": "Jehová, Rey eterno y perpetuo…"
+        },
+        {
+          "cita": "Salmo 47:7",
+          "texto": "Porque Dios es el Rey de toda la tierra: cantad con inteligencia."
+        },
+        {
+          "cita": "Salmo 24:7",
+          "texto": "Alzad, oh puertas, vuestras cabezas, y alzaos vosotras, puertas eternas, y entrará el Rey de gloria."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Al que está sentado en el trono",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "En el trono está",
+          "artista": "Christine D'Clario"
+        },
+        {
+          "titulo": "Hay un Rey",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Me rindo ante ti",
+          "artista": "Esperanza de Vida"
+        },
+        {
+          "titulo": "Padre nuestro",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Para que entre el Rey",
+          "artista": "Marcos Brunet"
+        },
+        {
+          "titulo": "Que ruja el león",
+          "artista": "CCint Music"
+        },
+        {
+          "titulo": "Que se abra el cielo",
+          "artista": "Christine D'Clario"
+        },
+        {
+          "titulo": "Quién podrá",
+          "artista": "Averly Morillo"
+        },
+        {
+          "titulo": "Rey",
+          "artista": "Christine D'Clario"
+        },
+        {
+          "titulo": "Santo por siempre",
+          "artista": "Bethel Music"
+        },
+        {
+          "titulo": "Toda lengua y toda nación",
+          "artista": "Toma tu Lugar"
+        }
+      ]
+    },
+    {
+      "id": "santo",
+      "nombre": "Santo",
+      "nombresDeDios": [
+        {
+          "nombre": "Kedosh Israel",
+          "significado": "el Santo de Israel",
+          "cita": "Salmo 71:22"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 99:9",
+        "texto": "Ensalzad a Jehová nuestro Dios, y encorvaos al monte de su santidad; porque Jehová nuestro Dios es santo."
+      },
+      "frase": "Es puro y distinto a todo; por eso nos postramos.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 99:3",
+          "texto": "Alaben tu nombre grande y tremendo: él es santo."
+        },
+        {
+          "cita": "Salmo 22:3",
+          "texto": "Tú empero eres santo, tú que habitas entre las alabanzas de Israel."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Aquí te esperaré",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Nos unimos al cielo",
+          "artista": "Marcos Brunet"
+        },
+        {
+          "titulo": "Santo es el que vive",
+          "artista": "Montesanto"
+        },
+        {
+          "titulo": "Santo por siempre",
+          "artista": "Bethel Music"
+        },
+        {
+          "titulo": "Santo (Una cosa)",
+          "artista": "Toma tu Lugar"
+        }
+      ]
+    },
+    {
+      "id": "grande-y-digno",
+      "nombre": "Grande y digno",
+      "nombresDeDios": [
+        {
+          "nombre": "El Elyon",
+          "significado": "el Altísimo",
+          "cita": "Salmo 47:2"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 145:3",
+        "texto": "Grande es Jehová y digno de suprema alabanza: y su grandeza es inescrutable."
+      },
+      "frase": "Su grandeza no tiene fin y merece toda la alabanza.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 8:1",
+          "texto": "Oh Jehová, Señor nuestro, ¡cuán grande es tu nombre en toda la tierra, que has puesto tu gloria sobre los cielos!"
+        },
+        {
+          "cita": "Salmo 57:5",
+          "texto": "Ensálzate sobre los cielos, oh Dios; sobre toda la tierra tu gloria."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Al que está sentado en el trono",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Beso tus pies",
+          "artista": "Marcos Brunet"
+        },
+        {
+          "titulo": "Construiré mi vida",
+          "artista": "Evan Craft"
+        },
+        {
+          "titulo": "Cuán grande es Él",
+          "artista": "Cristal Lewis"
+        },
+        {
+          "titulo": "Damos honor a ti",
+          "artista": "Coalo Zamorano"
+        },
+        {
+          "titulo": "Derramo el perfume",
+          "artista": "Montesanto"
+        },
+        {
+          "titulo": "Digno",
+          "artista": "Marcos Brunet"
+        },
+        {
+          "titulo": "Digno es el cordero",
+          "artista": "En Tu Presencia"
+        },
+        {
+          "titulo": "Dios incomparable",
+          "artista": "Generación 12"
+        },
+        {
+          "titulo": "En honor a ti",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Eres digno de gloria",
+          "artista": "Coalo Zamorano"
+        },
+        {
+          "titulo": "Exáltate",
+          "artista": "Marcos Witt"
+        },
+        {
+          "titulo": "Indescriptible",
+          "artista": "Hillsong United"
+        },
+        {
+          "titulo": "Jesús en el centro",
+          "artista": "Coalo Zamorano"
+        },
+        {
+          "titulo": "No hay lugar más alto",
+          "artista": "Miel San Marcos"
+        },
+        {
+          "titulo": "Nos unimos al cielo",
+          "artista": "Marcos Brunet"
+        },
+        {
+          "titulo": "Perfume a tus pies",
+          "artista": "Claudio Freidzon"
+        },
+        {
+          "titulo": "Queremos darte adoración",
+          "artista": "Michael Bunster"
+        },
+        {
+          "titulo": "Quiebro mi vaso",
+          "artista": "Andrés Vega"
+        },
+        {
+          "titulo": "Tumbas a jardines",
+          "artista": "Elevation Worship"
+        },
+        {
+          "titulo": "Vine a adorarte",
+          "artista": "Hillsong United"
+        }
+      ]
+    },
+    {
+      "id": "poderoso",
+      "nombre": "Poderoso",
+      "nombresDeDios": [
+        {
+          "nombre": "El Shaddai",
+          "significado": "Todopoderoso",
+          "cita": "Génesis 17:1"
+        },
+        {
+          "nombre": "Jehová Sabaot",
+          "significado": "Señor de los ejércitos",
+          "cita": "Salmo 24:10"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 77:14",
+        "texto": "Tú eres el Dios que hace maravillas: tú hiciste notoria en los pueblos tu fortaleza."
+      },
+      "frase": "Para Él no hay imposibles.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 147:5",
+          "texto": "Grande es el Señor nuestro, y de mucha potencia; y de su entendimiento no hay número."
+        },
+        {
+          "cita": "Salmo 118:16",
+          "texto": "La diestra de Jehová sublime: la diestra de Jehová hace valentías."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Dios de lo imposible",
+          "artista": "Marco Barrientos"
+        },
+        {
+          "titulo": "Eres todopoderoso",
+          "artista": "Danilo Montero"
+        },
+        {
+          "titulo": "Levanto un aleluya",
+          "artista": "Adoración Viva"
+        },
+        {
+          "titulo": "Lo harás otra vez",
+          "artista": "Elevation Worship"
+        },
+        {
+          "titulo": "Los carros del faraón",
+          "artista": "Centro Vida"
+        },
+        {
+          "titulo": "Los muros caerán",
+          "artista": "Miel San Marcos"
+        },
+        {
+          "titulo": "Mi Dios",
+          "artista": "Rey de Reyes"
+        },
+        {
+          "titulo": "Que ruja el león",
+          "artista": "CCint Music"
+        },
+        {
+          "titulo": "Quién podrá",
+          "artista": "Averly Morillo"
+        },
+        {
+          "titulo": "Resucítame",
+          "artista": "Alexis Peña"
+        },
+        {
+          "titulo": "Unción en el aire",
+          "artista": "Cales Louima"
+        },
+        {
+          "titulo": "Way Maker",
+          "artista": "Priscilla Bueno"
+        }
+      ]
+    },
+    {
+      "id": "bueno-y-fiel",
+      "nombre": "Bueno y fiel",
+      "nombresDeDios": [
+        {
+          "nombre": "Yahweh",
+          "significado": "YO SOY: el nombre de su pacto; no cambia y cumple lo que promete",
+          "cita": "Éxodo 3:14"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 136:1",
+        "texto": "Alabad a Jehová, porque es bueno; porque para siempre es su misericordia."
+      },
+      "frase": "Su amor no se agota y siempre cumple lo que promete.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 100:5",
+          "texto": "Porque Jehová es bueno: para siempre es su misericordia, y su verdad por todas las generaciones."
+        },
+        {
+          "cita": "Salmo 89:1",
+          "texto": "Las misericordias de Jehová cantaré perpetuamente: en generación y generación haré notoria tu verdad con mi boca."
+        },
+        {
+          "cita": "Salmo 34:8",
+          "texto": "Gustad, y ved que es bueno Jehová: dichoso el hombre que confiará en él."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Amor sin condición",
+          "artista": "Twice"
+        },
+        {
+          "titulo": "Bueno es Dios",
+          "artista": "Majo Solís"
+        },
+        {
+          "titulo": "Cantaré de tu amor por siempre",
+          "artista": "Hillsong United"
+        },
+        {
+          "titulo": "Cantaría sin parar",
+          "artista": "Delirious"
+        },
+        {
+          "titulo": "Construiré mi vida",
+          "artista": "Evan Craft"
+        },
+        {
+          "titulo": "Fiel",
+          "artista": "Majo y Dan"
+        },
+        {
+          "titulo": "Gracias",
+          "artista": "Majo y Dan"
+        },
+        {
+          "titulo": "La bondad de Dios",
+          "artista": "Bethel Music"
+        },
+        {
+          "titulo": "Lo harás otra vez",
+          "artista": "Elevation Worship"
+        },
+        {
+          "titulo": "Lo único que quiero",
+          "artista": "Abel Zavala"
+        },
+        {
+          "titulo": "Océanos",
+          "artista": "Hillsong Evan Craft Español"
+        },
+        {
+          "titulo": "Quién nos separará",
+          "artista": "Marco Barrientos"
+        },
+        {
+          "titulo": "Te alabaré mi buen Jesús",
+          "artista": "Danilo Montero"
+        },
+        {
+          "titulo": "Tu amor",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Tu amor me inundó",
+          "artista": "Evan Craft"
+        },
+        {
+          "titulo": "Way Maker",
+          "artista": "Priscilla Bueno"
+        }
+      ]
+    },
+    {
+      "id": "padre",
+      "nombre": "Padre",
+      "nombresDeDios": [
+        {
+          "nombre": "Abba",
+          "significado": "Papá",
+          "cita": "Romanos 8:15"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 103:13",
+        "texto": "Como el padre se compadece de los hijos, se compadece Jehová de los que le temen."
+      },
+      "frase": "Nos ama y nos cuida como a hijos.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 68:5",
+          "texto": "Padre de huérfanos y defensor de viudas, es Dios en la morada de su santuario."
+        },
+        {
+          "cita": "Salmo 27:10",
+          "texto": "Aunque mi padre y mi madre me dejaran, Jehová con todo me recogerá."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Abba",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Como dijiste",
+          "artista": "Christine D'Clario"
+        },
+        {
+          "titulo": "Hermoso momento",
+          "artista": "Kairo"
+        },
+        {
+          "titulo": "Padre nuestro",
+          "artista": "Toma tu Lugar"
+        },
+        {
+          "titulo": "Quién dices que soy",
+          "artista": "Hillsong United"
+        }
+      ]
+    },
+    {
+      "id": "perdonador",
+      "nombre": "Perdonador",
+      "nombresDeDios": [
+        {
+          "nombre": "El Nosé",
+          "significado": "Dios perdonador",
+          "cita": "Salmo 99:8"
+        }
+      ],
+      "versiculo": {
+        "cita": "Salmo 103:12",
+        "texto": "Cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones."
+      },
+      "frase": "Su gracia quita lo que nos separaba de Él.",
+      "masSalmos": [
+        {
+          "cita": "Salmo 32:1",
+          "texto": "Bienaventurado aquel cuyas iniquidades son perdonadas, y borrados sus pecados."
+        },
+        {
+          "cita": "Salmo 86:5",
+          "texto": "Porque tú, Señor, eres bueno y perdonador, y grande en misericordia para con todos los que te invocan."
+        }
+      ],
+      "canciones": [
+        {
+          "titulo": "Gracia sublime",
+          "artista": "Julio Melgar"
+        },
+        {
+          "titulo": "Me reconcilio",
+          "artista": "Michael Bunster"
+        },
+        {
+          "titulo": "Preciosa sangre",
+          "artista": "Julio Melgar"
+        },
+        {
+          "titulo": "Vasijas rotas",
+          "artista": "Hillsong United"
+        }
+      ]
+    }
+  ]
+}

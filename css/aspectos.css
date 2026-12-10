@@ -1,0 +1,70 @@
+/* aspectos.css — Sección «Aspectos de Dios»: menú en grilla y detalle. Usa los colores y letras de base.css */
+
+/* ---------- Barra de arriba ---------- */
+.a-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 14px 10px 8px; background: #fff; border-bottom: 1px solid var(--line); }
+.a-bk { width: 40px; height: 40px; display: grid; place-items: center; color: var(--accent); flex: none; border-radius: 12px; }
+.a-bk:active { background: var(--chip); }
+.a-tit { min-width: 0; flex: 1; }
+.a-tit b { display: block; font-size: 16.5px; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-tit small { display: block; font-size: 13px; font-weight: 600; color: var(--accent); }
+.a-logo { width: 34px; height: 34px; border-radius: 10px; overflow: hidden; flex: none; box-shadow: 0 2px 8px rgba(var(--sombra), .18); }
+.a-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.a-main { max-width: 1000px; margin: 0 auto; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); }
+
+/* ---------- Menú: grilla de tarjetas (2 columnas en el celular, más en pantallas grandes) ---------- */
+.a-intro h1 { font-size: 26px; letter-spacing: -.025em; line-height: 1.1; }
+.a-intro p { margin-top: 6px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.a-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.a-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 128px; padding: 18px 14px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 4px 14px rgba(var(--sombra), .06); overflow: hidden; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.a-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--grad); }
+.a-card:active { transform: scale(.98); }
+@media (hover: hover) { .a-card:hover { border-color: var(--accent); box-shadow: 0 10px 26px rgba(var(--sombra), .12); transform: translateY(-2px); } }
+.a-card-tit { font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+.a-card-sub { font-size: 13.5px; font-weight: 600; color: var(--accent-ink); line-height: 1.3; }
+.a-card-n { margin-top: auto; padding-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+@media (min-width: 640px) { .a-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 900px) {
+  .a-main { padding-top: 34px; }
+  .a-intro h1 { font-size: 32px; }
+  .a-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .a-card { min-height: 150px; padding: 22px 18px 16px; }
+  .a-card-tit { font-size: 22px; }
+}
+
+/* ---------- Detalle de un aspecto ---------- */
+.a-det { max-width: 680px; margin: 0 auto; }
+.a-det h1 { font-size: 30px; letter-spacing: -.03em; line-height: 1.1; }
+.a-nombres { list-style: none; margin-top: 8px; display: grid; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.a-nombres b { color: var(--accent-ink); }
+.a-vers { margin-top: 20px; padding: 22px 20px 16px; border-radius: 20px; background: var(--grad); color: #fff; box-shadow: 0 12px 30px rgba(10, 108, 245, .25); }
+.a-vers blockquote { font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -.005em; }
+.a-vers figcaption { margin-top: 12px; font-size: 13px; font-weight: 600; opacity: .9; }
+.a-frase { margin-top: 20px; padding-left: 12px; border-left: 3px solid var(--accent); font-size: 17px; line-height: 1.45; font-weight: 600; }
+
+.a-mas { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.a-mas summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; font-weight: 700; font-size: 15.5px; }
+.a-mas summary::-webkit-details-marker { display: none; }
+.a-mas summary [data-icon] { color: var(--muted); transition: transform .2s ease; }
+.a-mas[open] summary [data-icon] { transform: rotate(180deg); }
+.a-salmo { margin: 0 16px; padding: 12px 0 14px; border-top: 1px solid #EDF3FA; }
+.a-salmo p { font-size: 15.5px; line-height: 1.5; }
+.a-salmo small { display: block; margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+.a-canc { margin-top: 28px; }
+.a-canc h2 { font-size: 19px; letter-spacing: -.01em; }
+.a-canc h2 span { font-size: 15px; font-weight: 600; color: var(--muted); }
+.a-lista { display: grid; gap: 8px; margin-top: 12px; }
+.a-it { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.a-it:active { background: var(--accent-soft); }
+@media (hover: hover) { .a-it:hover { border-color: var(--accent); } }
+.a-it-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.a-it-tx b { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-it-tx small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-it-fl { color: var(--muted); }
+.a-vacio { padding: 14px 2px; color: var(--muted); font-size: 14.5px; }
+
+.a-volver { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 15px; }
+.a-volver:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) { .a-card, .a-mas summary [data-icon] { transition: none; } }
