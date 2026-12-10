@@ -1,2 +1,16 @@
+# Buscadores (Google, etc.): no mostrar la web.
 User-agent: *
 Disallow: /
+
+# Vista previa al compartir el link (WhatsApp, Facebook, Telegram, etc.): pueden leer la página y la imagen.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: LinkedInBot
+User-agent: Discordbot
+User-agent: Applebot
+Allow: /
