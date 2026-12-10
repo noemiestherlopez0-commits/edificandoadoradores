@@ -74,6 +74,41 @@
     pintarVoces();
     $('letra').innerHTML = r.html;
     ajustarTamano();
+    pintarRecom();
+  }
+
+  // ---------- Recomendadas: otras canciones en el mismo tono que se está tocando ----------
+  // Primero las del mismo ritmo (lenta → lentas, rápida → rápidas). Usa la copia guardada en el celular,
+  // así no gasta internet y anda también sin conexión.
+  let todas = null;
+  const tonoClave = (k, semis = 0) => {
+    const m = (k || '').match(/^([A-G][#b]?)(m?)(?!aj)/);
+    if (!m || IDX[m[1]] === undefined) return null;
+    return ((IDX[m[1]] + semis) % 12 + 12) % 12 + (m[2] ? 'm' : '');
+  };
+  function pintarRecom() {
+    const caja = $('recom');
+    if (!todas || !cancion) { caja.hidden = true; return; }
+    const actual = tonoClave(cancion.tono, prefs.semis);
+    if (!actual) { caja.hidden = true; return; }
+    const ritmo = cancion.ritmo === 'rapida' || cancion.ritmo === 'lenta' ? cancion.ritmo : null;
+    const peso = (c) => (ritmo && c.ritmo === ritmo ? 0 : !c.ritmo ? 1 : 2);   // mismo ritmo, sin dato, el otro
+    const lista = todas
+      .filter((c) => c.slug !== cancion.slug && tonoClave(c.tono) === actual)
+      .sort((a, b) => peso(a) - peso(b) || porNombre(a, b))
+      .slice(0, 5);
+    if (!lista.length) { caja.hidden = true; return; }
+    $('recomTono').textContent = document.querySelector('[data-tono-actual]').textContent;
+    $('recomSub').textContent = ritmo ? `Primero las ${ritmo === 'lenta' ? 'lentas' : 'rápidas'}, como esta.` : 'Para seguir sin cambiar de tono.';
+    $('recomLista').innerHTML = lista.map((c) => `<a class="recom-it" href="cancion.html?c=${encodeURIComponent(c.slug)}">
+        <span class="recom-tx"><b>${esc(c.titulo)}</b><small>${esc(c.artista || '')}</small></span>
+        ${c.ritmo ? ritmoBadge(c.ritmo, true) : ""}<span class="recom-flecha">›</span></a>`).join('');
+    caja.hidden = false;
+  }
+  function traerTodas() {
+    const g = leerDelCelular();
+    if (g) { todas = g.canciones; pintarRecom(); return; }
+    cargarCanciones().then(({ lista }) => { todas = lista; pintarRecom(); }).catch(() => {});
   }
 
   // Busca el tamaño de letra más grande con el que ningún renglón se parte en dos.
@@ -188,6 +223,7 @@
       $('yt').hidden = !ytActivo();
       $('mYt').hidden = !ytActivo();
       pantallaEncendida();
+      traerTodas();
     })
     .catch((e) => { console.error(e); mostrarError('No se pudo cargar la canción', 'Revisá tu conexión a internet.'); });
 

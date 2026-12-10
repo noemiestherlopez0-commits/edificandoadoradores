@@ -224,3 +224,17 @@
   .m-tool .m-yt, .m-tool .m-volver { width: 40px; height: 40px; }
   .m-sep { display: none; }
 }
+
+/* Recomendadas al final de la canción (mismo tono) */
+.recom { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+.recom h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.recom h2 b { color: var(--accent-ink); font-family: var(--mono); }
+.recom-sub { margin: 4px 0 14px; font-size: 13.5px; color: var(--muted); }
+.recom-lista { display: grid; gap: 8px; }
+.recom-it { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.recom-it:active { background: var(--accent-soft); }
+@media (hover: hover) { .recom-it:hover { border-color: var(--accent); } }
+.recom-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.recom-tx b { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recom-tx small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recom-flecha { font-size: 22px; color: var(--muted); line-height: 1; }

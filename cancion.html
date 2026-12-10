@@ -64,6 +64,12 @@
       <div class="keyline" id="linea"></div>
       <div class="voces-movil solo-movil" id="vocesMovil" hidden><div class="voces" data-voces></div></div>
       <div class="song" id="letra"><div class="estado">Cargando canción…</div></div>
+      <!-- Al final: canciones recomendadas en el mismo tono (primero las del mismo ritmo) -->
+      <section class="recom" id="recom" hidden aria-labelledby="recomTit">
+        <h2 id="recomTit">Seguí con otra en <b id="recomTono"></b></h2>
+        <p class="recom-sub" id="recomSub"></p>
+        <div class="recom-lista" id="recomLista"></div>
+      </section>
     </main>
   </div>
 
