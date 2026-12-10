@@ -117,6 +117,20 @@
   }
   function mensaje(tipo, texto) { const m = $('msgPedido'); m.className = 'p-msg ' + tipo; m.textContent = texto; }
 
+  // ---------- Mensaje de WhatsApp para Rodri ----------
+  const WHATSAPP_PEDIDOS = '5491139561326';   // 11 3956-1326 (Argentina: 54 9 + número sin el 15)
+  function mensajeWhatsapp(d) {
+    const quien = d.artista ? `«${d.cancion}» de ${d.artista}` : `«${d.cancion}»`;
+    return [
+      `¡Hola Rodri! ¿Cómo estás? Soy ${d.nombre}.`,
+      `Quería pedirte que sumes la canción ${quien} al cancionero de Edificando Adoradores.`,
+      d.link ? `Te dejo el enlace: ${d.link}` : '',
+      d.comentario ? `Un comentario: ${d.comentario}` : '',
+      'Me comprometo a hablar con mi líder de alabanza para proponer esta canción.',
+      '¡Muchas gracias! Bendiciones 🙌',
+    ].filter(Boolean).join('\n\n');
+  }
+
   // ---------- Enviar ----------
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -130,6 +144,7 @@
       comentario: form.comentario.value.trim(),
     };
     if (datos.cancion.length < 2) return marcarError('cancion', 'Escribí el nombre de la canción.');
+    if (datos.nombre.length < 2) return marcarError('nombre', 'Escribí tu nombre, así Rodri sabe quién la pide.');
     if (revisarRepetida()) { form.cancion.focus(); return; }
     if (datos.link) {
       if (!/^https?:\/\//i.test(datos.link) && /^[^\s]+\.[^\s]+$/.test(datos.link)) datos.link = 'https://' + datos.link;
@@ -137,8 +152,16 @@
     }
     for (const k of Object.keys(datos)) if (!datos[k]) delete datos[k];
 
+    // WhatsApp se abre YA (en el mismo toque), si no el celular lo bloquea. El pedido también queda en la lista.
+    const wa = 'https://wa.me/' + WHATSAPP_PEDIDOS + '?text=' + encodeURIComponent(mensajeWhatsapp(datos));
+    if (!form.web.value) {
+      const ventana = window.open(wa, '_blank');
+      if (ventana) { try { ventana.opener = null; } catch { /* nada */ } }
+      else setTimeout(() => { location.href = wa; }, 400);   // bloqueado: vamos directo
+    }
+
     const boton = $('enviarPedido');
-    boton.disabled = true; boton.textContent = 'Enviando…';
+    boton.disabled = true; $('enviarTx').textContent = 'Abriendo WhatsApp…';
     try {
       if (!form.web.value) await api('POST', '', datos);   // si el campo trampa tiene algo, es un robot: no se envía
       if (datos.nombre) guardar('pedido:nombre', datos.nombre);
@@ -154,7 +177,7 @@
       const delServidor = err.servidor && /pedid|hora|encargado/i.test(err.servidor) ? err.servidor : '';
       mensaje('error', delServidor || 'No se pudo enviar el pedido. Revisá tu conexión y probá de nuevo.');
     } finally {
-      setTimeout(() => { boton.disabled = false; boton.textContent = 'Enviar pedido'; }, 1200);
+      setTimeout(() => { boton.disabled = false; $('enviarTx').textContent = 'Enviar pedido por WhatsApp'; }, 1200);
     }
   });
   form.cancion.addEventListener('input', () => { limpiarErrores(); revisarRepetida(); });

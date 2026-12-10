@@ -14,7 +14,7 @@
       ritmo: ['rapida', 'lenta'].includes(p.get('ritmo')) ? p.get('ritmo') : 'todas',
       tonos: p.get('tonos') ? p.get('tonos').split(',').filter(Boolean) : [],
       min: Math.min(min, max), max: Math.max(min, max),
-      orden: ORDENES[p.get('orden')] ? p.get('orden') : 'tono',
+      orden: ORDENES[p.get('orden')] ? p.get('orden') : 'az',
     };
   }
   function guardarEnUrl() {
@@ -24,7 +24,7 @@
     if (estado.tonos.length) p.set('tonos', estado.tonos.join(','));
     if (estado.min > BPM_MIN) p.set('min', estado.min);
     if (estado.max < BPM_MAX) p.set('max', estado.max);
-    if (estado.orden !== 'tono') p.set('orden', estado.orden);
+    if (estado.orden !== 'az') p.set('orden', estado.orden);
     const qs = p.toString();
     history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + location.hash);
   }

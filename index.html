@@ -137,10 +137,11 @@
         <div class="aviso" id="avisoCancion" hidden></div>
         <label class="campo"><span>Artista o grupo</span><input name="artista" maxlength="80" placeholder="Ej: Montesanto"></label>
         <label class="campo"><span>Link <small>opcional · lacuerda.net, YouTube…</small></span><input name="link" maxlength="300" inputmode="url" placeholder="https://"></label>
-        <label class="campo"><span>Tu nombre</span><input name="nombre" maxlength="60" placeholder="Ej: Ana"></label>
+        <label class="campo"><span>Tu nombre <em>*</em></span><input name="nombre" maxlength="60" placeholder="Ej: Ana" autocapitalize="words" required></label>
         <label class="campo"><span>Comentario <small>opcional</small></span><textarea name="comentario" maxlength="300" rows="2" placeholder="Ej: la cantamos en Re, es para el domingo"></textarea></label>
         <label class="trampa" aria-hidden="true">No completar<input name="web" tabindex="-1"></label>
-        <button class="p-enviar" type="submit" id="enviarPedido">Enviar pedido</button>
+        <button class="p-enviar p-wa" type="submit" id="enviarPedido"><span data-icon="whatsapp"></span><span id="enviarTx">Enviar pedido por WhatsApp</span></button>
+        <p class="p-nota-wa">Se abre WhatsApp con el mensaje listo: solo tenés que tocar enviar.</p>
         <p class="p-msg" id="msgPedido" role="status" aria-live="polite"></p>
       </form>
 

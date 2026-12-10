@@ -104,3 +104,8 @@ body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .fab, .pedidos, .p-scrim, .pi.nuevo { transition: none; animation: none; }
 }
+
+/* Botón de WhatsApp */
+.p-enviar.p-wa { background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .7); }
+.p-enviar.p-wa:active { background: #1EBE5A; }
+.p-nota-wa { margin-top: -4px; font-size: 12.5px; color: var(--muted); text-align: center; }

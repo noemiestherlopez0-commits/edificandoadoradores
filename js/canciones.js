@@ -110,7 +110,7 @@ function filtrar(lista, f) {
   });
 }
 
-const porNombre = (a, b) => a.titulo.localeCompare(b.titulo, 'es');
+const porNombre = (a, b) => a.titulo.localeCompare(b.titulo, 'es', { sensitivity: 'base', ignorePunctuation: true });
 const ORDENES = {
   tono:      { label: 'Tono',                    fn: (a, b) => keyOrder(a.tono) - keyOrder(b.tono) || porNombre(a, b) },
   az:        { label: 'Nombre (A–Z)',            corto: 'A–Z', fn: porNombre },
