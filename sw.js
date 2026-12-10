@@ -1,0 +1,22 @@
+// sw.js — Hace que la web se pueda instalar como app y que abra aunque no haya internet.
+// Siempre pide primero la versión nueva a internet; solo si no hay conexión usa la copia guardada.
+// (Así nunca queda una versión vieja trabada.) Para borrar todas las copias: cambiar VERSION.
+const VERSION = 'jev-v1';
+const BASICO = ['./', 'index.html', 'cancion.html', 'manifest.webmanifest', 'respaldo/canciones.json', 'img/logo-jev.png', 'img/icono-192.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASICO)).catch(() => {}).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;   // Supabase y YouTube van directo
+  e.respondWith(
+    fetch(req).then((r) => {
+      if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(req, copia)); }
+      return r;
+    }).catch(() => caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then((r) => r || caches.match('./')))
+  );
+});
