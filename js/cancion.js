@@ -81,13 +81,17 @@
     const el = $('letra');
     el.style.setProperty('--escala', 1);
     el.classList.add('midiendo');                       // renglones sin cortar, para medir su largo real
-    let fit = 1;
+    const fits = [];
     el.querySelectorAll('.line, .sec').forEach((l) => {
       if (l.offsetParent === null || !l.scrollWidth) return;   // ocultos
-      fit = Math.min(fit, l.clientWidth / l.scrollWidth);
+      fits.push(l.clientWidth / l.scrollWidth);
     });
     el.classList.remove('midiendo');
-    auto = Math.max(0.6, Math.min(1, Math.floor(fit * 0.98 * 100) / 100));
+    // Se ajusta a la mayoría de los renglones (no al más largo): los pocos muy largos
+    // (notas, tablaturas) pasan a la línea de abajo en vez de achicar toda la canción.
+    fits.sort((a, b) => a - b);
+    const fit = fits.length ? fits[Math.min(fits.length - 1, Math.floor(fits.length * 0.1))] : 1;
+    auto = Math.max(0.88, Math.min(1, Math.floor(fit * 0.98 * 100) / 100));
     const escala = +(auto * prefs.ajuste).toFixed(3);
     el.style.setProperty('--escala', escala);
     const txt = Math.round(escala * 100) + '%' + (prefs.ajuste === 1 ? ' · auto' : '');
