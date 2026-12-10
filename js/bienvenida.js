@@ -34,6 +34,7 @@
   $('bvEmpezar').addEventListener('click', cerrar);
   $('bvDescargar').addEventListener('click', descargar);
   document.querySelectorAll('[data-instalar]').forEach((b) => b.addEventListener('click', () => mostrar(true)));
+  document.querySelectorAll('[data-inicio]').forEach((b) => b.addEventListener('click', () => mostrar(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('bienvenida').hidden) cerrar(); });
   addEventListener('app-instalada', () => { $('bvDescargar').hidden = true; document.querySelectorAll('[data-instalar]').forEach((b) => { b.hidden = true; }); });
 

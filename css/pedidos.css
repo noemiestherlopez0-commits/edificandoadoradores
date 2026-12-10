@@ -14,6 +14,7 @@
 .fab-tx small.hay { color: var(--accent-ink); font-weight: 600; }
 body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
 .fab-buscar { display: none; }
+.fab-inicio { display: none; }
 
 /* ---------- Panel ---------- */
 .p-scrim { position: fixed; inset: 0; background: rgba(25,18,10,.42); z-index: 45; opacity: 0; pointer-events: none; transition: opacity .25s; }
@@ -90,6 +91,10 @@ body.pedidos-abierto .fab { opacity: 0; pointer-events: none; }
   #abrirPedidos { display: none; }
   .fab-buscar { display: flex; }
   body.buscando .fab-buscar { display: none; }
+  /* Inicio: blanco con la casita azul, abajo a la izquierda (como la lupa pero del otro lado) */
+  .fab-inicio { display: flex; right: auto; left: 16px; }
+  .fab-inicio .fab-ic { background: #fff; color: var(--accent, #2563EB); }
+  body.buscando .fab-inicio { display: none; }
   .pedidos { top: auto; left: 0; width: auto; max-height: 92vh; height: min(92vh, calc(var(--vvh, 100vh) * .92)); border-radius: 26px 26px 0 0; transform: translateY(105%); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-top: 8px; }
   .pedidos .handle { display: block; }
   .p-head { padding: 6px 18px 0; }
