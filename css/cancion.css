@@ -38,7 +38,7 @@
 .metro .falta { font-size: 13.5px; }
 
 /* ---------- Letra con acordes ---------- */
-.song { --escala: 1; font-family: var(--mono); font-size: calc(17px * var(--escala)); line-height: 1.38; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.song { --escala: 1; font-family: var(--letra); font-weight: 500; font-size: calc(17px * var(--escala)); line-height: 1.38; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
 .song .line { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 3px 0; }
 .song .line.plain { display: block; white-space: pre-wrap; }
 .song .wg { display: inline-flex; white-space: nowrap; align-items: flex-end; }
@@ -48,6 +48,7 @@
 .song .ch:empty { display: none; }
 .song .ly { white-space: pre; }
 .song .sec { color: var(--muted); margin: 4px 0 2px; display: flex; align-items: baseline; gap: .15em 2ch; flex-wrap: wrap; }
+.song .barras { font-family: var(--mono); font-weight: 400; }   /* compases tipo | D / F#m / |: letra pareja para que las barras queden una debajo de la otra */
 .song .barras .ch { padding-right: 0; }
 .song .chords-only { display: inline-flex; gap: 2ch; flex-wrap: wrap; }
 .song .sec .chords-only { display: contents; }

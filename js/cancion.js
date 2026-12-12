@@ -146,6 +146,8 @@
   let tAjuste;
   window.addEventListener('resize', () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => cancion && ajustarTamano(), 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => cancion && ajustarTamano());
+  // Si la tipografía de la letra llega después de mostrar la canción, se vuelve a medir con la letra real.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => cancion && ajustarTamano());
 
   function mostrarError(titulo, detalle) {
     $('letra').innerHTML = `<div class="estado"><b>${titulo}</b>${detalle}<br><a class="boton" href="./">Volver a la lista</a></div>`;

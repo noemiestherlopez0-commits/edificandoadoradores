@@ -4,7 +4,7 @@
 const VERSION = 'jev-v3';
 // Todo lo que hace falta para abrir la app sin internet (se guarda apenas se instala o se visita).
 const BASICO = ['./', 'index.html', 'cancion.html', 'aspectos.html', 'data/aspectos.json', 'manifest.webmanifest', 'respaldo/canciones.json', 'icono.svg',
-  'img/logo-jev.png', 'img/icono-192.png', 'img/icono-512.png', 'img/icono-180.png', 'img/icono-32.png',
+  'img/logo-jev.png', 'fonts/figtree.woff2', 'img/icono-192.png', 'img/icono-512.png', 'img/icono-180.png', 'img/icono-32.png',
   'css/base.css', 'css/bienvenida.css', 'css/cancion.css', 'css/editar.css', 'css/lista.css', 'css/pedidos.css', 'css/aspectos.css',
   'js/acordes.js', 'js/app.js', 'js/aspectos.js', 'js/bienvenida.js', 'js/cancion.js', 'js/canciones.js', 'js/config.js', 'js/editar.js',
   'js/gestos.js', 'js/iconos.js', 'js/lista.js', 'js/pedidos.js'];

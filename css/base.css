@@ -1,4 +1,6 @@
 /* base.css — Colores, tipografías y piezas comunes de Edificando Adoradores */
+/* Figtree (licencia libre OFL, ver fonts/LICENCIA-figtree.txt): la letra de las canciones */
+@font-face { font-family: 'Figtree'; src: url('../fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   /* Colores del logo "Jesús es Vida": celeste → azul profundo, blanco y la cruz negra */
@@ -17,6 +19,7 @@
   --fast: #00749E; --fast-bg: #E0F6FF; --fast-bar: #00B4F0;
   --slow: #163B8D; --slow-bg: #E8EDF8; --slow-bar: #3456C7;
   --ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --letra: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
 }
 html { -webkit-text-size-adjust: 100%; }
