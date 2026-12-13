@@ -1040,6 +1040,19 @@
   "creada": "2026-12-10"
  },
  {
+  "slug": "quiero-escuchar-tu-dulce-voz",
+  "titulo": "Quiero escuchar tu dulce voz",
+  "artista": "Marcos Witt",
+  "tono": "G",
+  "bpm": null,
+  "ritmo": "lenta",
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Quiero escuchar tu dulce voz}\n{artist: Marcos Witt}\n{key: G}\n{ritmo: lenta}\n{source: https://acordes.lacuerda.net/marcos_witt/quiero_escuchar_tu_dulce_voz-2.shtml}\n{added: 2026-12-13}\n\n{section: Intro (2 veces)}\n[G] [D] [C] [D]\n\n{section: Estrofa}\n[G]Quiero escuchar tu [D]dulce voz\nRom[C]piendo el silencio en mi s[D]er [Dsus9]\n[G]Sé que me haría est[D]remecer [Dsus9]\nMe har[C]ía llorar o re[D]ír [Dsus9]\nY caer[C]ía rendido ante T[D]i [Dsus9]\n\n{section: Coro}\nY [G]no podría est[D]ar ante Ti\nEscuch[Am]ándote hablar sin llor[Dsus4]ar como un n[D]iño\nY p[G]asaría el t[D]iempo así\nSin quer[Am]er nada más\nNada [Dsus9]más que escucharte habl[G]ar\n\n(Antes del puente se repite todo, con la Intro)\n\n{section: Puente}\n[Bbmaj7] [Fmaj7] [Bbmaj7] [C/D]\n[Bbmaj7] [Am7] [Dsus4] [E] [Esus4] [E]\n\n{section: Coro (sube a A)}\nY [A]no podría est[E]ar ante Ti\nEscuch[Bm]ándote hablar sin llor[Esus4]ar como un n[E]iño\nY p[A]asaría el t[E]iempo así\nSin quer[Bm]er nada más\nSin quer[Esus4]er nada [E]más\n\nY [A]no podría est[E]ar ante Ti\nEscuch[Bm]ándote hablar sin llor[Esus4]ar como un n[E]iño\nY p[A]asaría el t[E]iempo así\nSin quer[Bm]er nada más\nNada [Esus9]más que escucharte habl[A]ar\n\n{section: Final}\n[A] [E] [D] [E]\n",
+  "fuente": "https://acordes.lacuerda.net/marcos_witt/quiero_escuchar_tu_dulce_voz-2.shtml",
+  "creada": "2026-12-13"
+ },
+ {
   "slug": "resucitame",
   "titulo": "Resucítame",
   "artista": "Alexis Peña",
