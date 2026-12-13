@@ -169,6 +169,19 @@
   "creada": "2026-12-10"
  },
  {
+  "slug": "cante-al-senor",
+  "titulo": "Cante al Señor",
+  "artista": "Ingrid Rosario",
+  "tono": "A",
+  "bpm": null,
+  "ritmo": "lenta",
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Cante al Señor}\n{artist: Ingrid Rosario}\n{key: A}\n{ritmo: lenta}\n{source: https://acordes.lacuerda.net/ingrid_rosario/canta_al_senior.shtml}\n{added: 2026-12-13}\n\n{section: Estrofa}\n[A]Mi Cristo, [E]mi Rey\n[F#m]Nadie es [E]como [D]Tú\nToda m[A/C#]i vida qui[D]ero exa[A/E]ltar\nLas maravillas [G]de [D/F#]Tu amo[Esus4]r [E]\n[A]Consuel[E]o, refugio\n[F#m]Torre de fu[E]erza y po[D]der\nTodo mi [A/C#]ser, l[D]o que yo [A/E]soy\nNunca cese [G]de [D/F#]adorar[Esus4] [E]\n\n{section: Coro}\n[A]Cante al [F#m]Señor toda [D]la creació[E]n\n[A]Honra y p[F#m]oder, majest[D]ad sean al [E]Rey\n[F#m]Montes ca[F#m/E]erán y el [D]mar rugirá\nAl [E]sonar [D/F#]de Su N[E/G#]ombre\n[A]Canto con [F#m]gozo al mi[D]rar Tu pod[E]er\n[A]Por siempre yo [F#m]te ama[D]ré y dir[E]é\n[F#m]Incompar[F#m/E]ables pro[D]mesas me [E]das, Se[A]ñor\n\n(Se repite todo. Al llegar a «Canto con gozo» sube un tono, a B)\n",
+  "fuente": "https://acordes.lacuerda.net/ingrid_rosario/canta_al_senior.shtml",
+  "creada": "2026-12-13"
+ },
+ {
   "slug": "celebrad-a-cristo",
   "titulo": "Celebrad a Cristo",
   "artista": "Don Moen",
