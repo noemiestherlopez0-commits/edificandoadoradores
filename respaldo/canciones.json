@@ -208,6 +208,19 @@
   "creada": "2026-12-09"
  },
  {
+  "slug": "creo-en-ti",
+  "titulo": "Creo en ti",
+  "artista": "Julio Melgar",
+  "tono": "C#m",
+  "bpm": null,
+  "ritmo": "lenta",
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Creo en ti}\n{artist: Julio Melgar}\n{key: C#m}\n{ritmo: lenta}\n{source: https://acordes.lacuerda.net/julio_melgar/creo_en_ti-5.shtml}\n{added: 2026-12-13}\n\n{section: Intro}\n[C#m7] [Asus2] [E] [G#m]\n\n{section: Estrofa}\n[C#m7]Quiero levantar a Ti [Asus2]mis manos\nMaravil[E]loso Jesús, mila[G#m]groso Señor,\nS[C#m7]olo llena este lugar de [Asus2]Tu presencia\nY haz descender [E]Tu poder\nA los que est[G#m]amos aquí\n\n{section: Interludio}\n[C#m7] [Asus2] [E] [G#m]\n\n{section: Estrofa}\n[C#m7]Quiero levantar a Ti [Asus2]mis manos\nMaravil[E]loso Jesús, mila[G#m]groso Señor,\nL[C#m7]lena este lugar de [Asus2]Tu presencia\nY haz descender [E]Tu poder\nA los que est[G#m]amos aquí\n\n{section: Precoro}\n//Creo en [C#m7]Ti, J[B]e-e-[A]sús\nY en lo que h[C#m7]arás [B]en m[A]í//\nEn m[E]í, e[B/G#]n mí\n\n{section: Coro}\n// Recibe\n[C#m7]Toda la gloria, recibe\n[A]Toda la honra\nPreci[E]oso Hijo de [B/G#]Dios //\n\n{section: Interludio}\n[C#m7] [Asus2] [E] [G#m]\n\n{section: Estrofa}\n[C#m7]Quiero levantar a Ti [A]mis manos\nMaravil[E]loso Jesús, mila[B/G#]groso Señor,\nL[C#m7]lena este lugar de T[A]u presencia\nY haz descender [E]Tu poder\nA los que est[B/G#]amos aquí\n\n{section: Precoro}\n//Creo en [C#m7]Ti, J[B]e-e-[A]sús\nY en lo que h[C#m7]arás [B]en m[A]í//\nEn m[E]í, e[B/G#]n mí\n\n{section: Coro}\n// Recibe\n[C#m7]Toda la gloria, recibe\n[A]Toda la honra\nPreci[E]oso Hijo de [B/G#]Dios //\n",
+  "fuente": "https://acordes.lacuerda.net/julio_melgar/creo_en_ti-5.shtml",
+  "creada": "2026-12-13"
+ },
+ {
   "slug": "cristo-no-esta-muerto",
   "titulo": "Cristo no está muerto",
   "artista": "Claudio Freidzon",
