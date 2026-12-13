@@ -8,7 +8,7 @@
   "ritmo": "lenta",
   "tono_mujer": "D",
   "tono_hombre": "G",
-  "contenido": "{title: Abba}\n{artist: Toma tu Lugar}\n{key: A}\n{ritmo: lenta}\n{tono_mujer: D}\n{tono_hombre: G}\n{source: https://acordes.lacuerda.net/toma_tu_lugar/abba-3.shtml}\n{added: 2026-12-09}\n\n{section: Verso}\n[D]\nEscucho tu corazón            [A]\nCada latido está llamando mi nombre\nSoy atraído otra vez por tu sa[D]ngre\nMe siento tan amado por [A]ti\nMe encuentro en tu co[D]razón\nDecidiste aceptarme por sie[A]mpre\nTu amor por mí es tan sorpr[D]endente\nMe siento tan mimado por [A]ti\nMi [A]papá\n\n{section: Pre-coro}\nY es ta[E]n bello saber que soy [F#m]hijo\nY que te[E]ngo un lugar en tu m[A]esa\nNo hay [E]nada mejor que escuchar t[F#m]u voz\nDiciendo [E]nuestra comunión es e[A]terna\nOh [Bm]Oh oH   [(A)]\nOh oh [E]oh\nMe amaste pri[A]mero\nCon amor verd[F#m]adero\nOh [Bm]oh oh     [(A)]\nOh oh [E]oh\nY mi respuesta es ad[A]orar\nMi respuesta es ad[F#m]orar\nOh oh oh\n\n{section: Coro}\nA[Bm]aaa[A]aa[E]bbaa Tu am[A]or nunca falla\nSiempre me ab[F#m]raza (X2)\n",
+  "contenido": "{title: Abba}\n{artist: Toma tu Lugar}\n{key: A}\n{ritmo: lenta}\n{tono_mujer: D}\n{tono_hombre: G}\n{source: https://acordes.lacuerda.net/toma_tu_lugar/abba-3.shtml}\n{added: 2026-12-09}\n\n{section: Verso}\n[D]\nEscucho tu corazón            [A]\nCada latido está llamando mi nombre\nSoy atraído otra vez por tu sa[D]ngre\nMe siento tan amado por [A]ti\n{section: Verso 2}\nMe encuentro en tu co[D]razón\nDecidiste aceptarme por sie[A]mpre\nTu amor por mí es tan sorpr[D]endente\nMe siento tan mimado por [A]ti\nMi [A]papá\n\n{section: Pre-coro}\nY es ta[E]n bello saber que soy [F#m]hijo\nY que te[E]ngo un lugar en tu m[A]esa\nNo hay [E]nada mejor que escuchar t[F#m]u voz\nDiciendo [E]nuestra comunión es e[A]terna\n\nOh [Bm]Oh oH   [(A)]\nOh oh [E]oh\nMe amaste pri[A]mero\nCon amor verd[F#m]adero\nOh [Bm]oh oh     [(A)]\nOh oh [E]oh\nY mi respuesta es ad[A]orar\nMi respuesta es ad[F#m]orar\nOh oh oh\n\n{section: Coro}\nA[Bm]aaa[A]aa[E]bbaa Tu am[A]or nunca falla\nSiempre me ab[F#m]raza (X2)\n",
   "fuente": "https://acordes.lacuerda.net/toma_tu_lugar/abba-3.shtml",
   "creada": "2026-12-09"
  },
@@ -94,12 +94,12 @@
   "slug": "atrae-mi-corazon",
   "titulo": "Atrae mi corazón",
   "artista": "Marcos Brunet",
-  "tono": "C",
-  "bpm": null,
+  "tono": "G",
+  "bpm": 60,
   "ritmo": "lenta",
-  "tono_mujer": null,
-  "tono_hombre": null,
-  "contenido": "{title: Atrae mi corazón}\n{artist: Marcos Brunet}\n{key: C}\n{ritmo: lenta}\n{source: https://acordes.lacuerda.net/marcos_brunet/atrae_mi_corazon-2.shtml}\n{added: 2026-12-09}\n\n{section: Intro}\n[F] [G] [Am] [G] [C]\n\nE[C]s a Ti a quien a anh[F]elo\nEs por Ti que yo su[Dm]spiro\nMás allá del [F]velo yo vo[G]y\na decirte que te qui[Am]ero [G]  [C]\n\nAtrae mi c[F]orazón\nAtrae mi c[Dm]orazón\nAtrae mi [F]corazón, Jes[G]us\n[G]Me muero de amor por [Am]Ti\n[G]Me muero de amor por [C]ti\n\nQuiero que el mundo [F]sepa\nQuiero que el mundo [Dm]vea\nQue Tú eres mi [F]amado[G]\ny yo soy tu[Am]yo  [G]  [C]\n\nY[F]o en Ti y T[Dm]u en mí Jes[Am]ús\nEste es el pa[G]cto\n\nYo quiero tu vis[F]ión en mis ojos\nquiero tu canci[Dm]ón en mis labios\ny [Am]tu corazón en mi [G]pecho\n",
+  "tono_mujer": "D",
+  "tono_hombre": "C",
+  "contenido": "{title: Atrae mi corazón}\n{artist: Marcos Brunet}\n{key: G}\n{tempo: 60}\n{ritmo: lenta}\n{tono_mujer: D}\n{tono_hombre: C}\n{source: https://acordes.lacuerda.net/marcos_brunet/atrae_mi_corazon-2.shtml}\n{added: 2026-12-09}\n\n{section: Intro}\n[C] [D] [Em] [D] [G]\n\nE[G]s a Ti a quien a anh[C]elo\nEs por Ti que yo su[Am]spiro\nMás allá del [C]velo yo vo[D]y\na decirte que te qui[Em]ero [D]  [G]\n\nAtrae mi c[C]orazón\nAtrae mi c[Am]orazón\nAtrae mi [C]corazón, Jes[D]us\n[D]Me muero de amor por [Em]Ti\n[D]Me muero de amor por [G]ti\n\nQuiero que el mundo [C]sepa\nQuiero que el mundo [Am]vea\nQue Tú eres mi [C]amado[D]\ny yo soy tu[Em]yo  [D]  [G]\n\nY[C]o en Ti y T[Am]u en mí Jes[Em]ús\nEste es el pa[D]cto\n\nYo quiero tu vis[C]ión en mis ojos\nquiero tu canci[Am]ón en mis labios\ny [Em]tu corazón en mi [D]pecho\n",
   "fuente": "https://acordes.lacuerda.net/marcos_brunet/atrae_mi_corazon-2.shtml",
   "creada": "2026-12-09"
  },
@@ -1074,7 +1074,7 @@
   "ritmo": "rapida",
   "tono_mujer": "G",
   "tono_hombre": "G",
-  "contenido": "{title: Santo por siempre}\n{artist: Bethel Music}\n{key: F}\n{ritmo: rápida}\n{tono_mujer: G}\n{tono_hombre: G}\n{source: https://acordes.lacuerda.net/bethel_music/santo_por_siempre-2.shtml}\n{added: 2026-12-09}\n\n[Bb] [C] [F/A] [Dm]\n\nBb /// | C /// | F/A /// | Dm / C /\n\n{section: Verso 1}\nMi[F]l generaciones,\nSe [Bb]postran ador[F]ando\nUn [Dm]canto al Co[C]rdero elev[Bb]arán\nLos [F]que hasta hoy creyeron\nY [Bb]los que creer[F]án\nUn [Dm]canto al C[C]ordero elev[Bb]arán\n\nPre Coro\nTu [Bb]nombre, el más alto\nTu [Dm]nombre, el más grande\nTu [C]nombre sobre todo es\nDo[Bb]minios y tronos\nPo[Dm]deres y reinos\nTu n[C]ombre sobre todo es[Gm]\n\n{section: Coro 1}\nCanta el cielo hoy, [Bb]Sant[Dm]o   [C]\nY la creación, [F/A]Santo[Dm]\nTe exaltare, [Gm]Santo\nSan[C]to por si[F]empre\n\n{section: Verso 2}\n[F]Somos redimidos\n[Bb]Él nos perd[F]onó\n[Dm]Al Cordero ad[C]oremos ho[Bb]y\n[F]Fuimos libertados\n[Bb]Su nombre nos [F]dio\n[Dm]//Al Cordero ad[C]oremos hoy/[Bb]/\n\n{section: Coro 1}\nCanta el cielo hoy, [Bb]Sant[Dm]o   [C]\nY la creación, [F/A]Santo[Dm]\nTe exaltare, [Gm]Santo\nSan[C]to por si[F]empre\n\n{section: Coro 2}\nNos postramos hoy, S[Bb]anto[Dm]    [C]\nAnte el Rey de amor, [F/A]Santo [Dm]\nPor la eternidad, Sa[Gm]nto\nSant[C]o por sie[F]mpre\n",
+  "contenido": "{title: Santo por siempre}\n{artist: Bethel Music}\n{key: F}\n{ritmo: rápida}\n{tono_mujer: G}\n{tono_hombre: G}\n{source: https://acordes.lacuerda.net/bethel_music/santo_por_siempre-2.shtml}\n{added: 2026-12-09}\n\n[Bb] [C] [F/A] [Dm]\n\nBb /// | C /// | F/A /// | Dm / C /\n\n{section: Verso 1}\nMi[F]l generaciones,\nSe [Bb]postran ador[F]ando\nUn [Dm]canto al Co[C]rdero elev[Bb]arán\nLos [F]que hasta hoy creyeron\nY [Bb]los que creer[F]án\nUn [Dm]canto al C[C]ordero elev[Bb]arán\n\nPre Coro\nTu [Bb]nombre, el más alto\nTu [C]nombre, el más grande\nTu [Dm]nombre s[Dm]obre t[C]odo [Bb]es\nsean tr[Bb]onos, dominios\nPo[C]deres y reinos\nTu n[Dm]ombre sobre todo es[Gm]\n\n{section: Coro 1}\nCantan angeles[Bb], Sa[Dm]nt[C]o\nCanta la creación, [F/A]Santo[Dm]\nexaltado Dios, [Gm]Santo\nSan[C]to por si[F]empre\n\n{section: Verso 2}\n[F]Somos redimidos\n[Bb]Él nos perd[F]onó\n[Dm]Al Cordero ad[C]oremos ho[Bb]y\n[F]Fuimos libertados\n[Bb]Su nombre nos [F]dio\n[Dm]//Al Cordero ad[C]oremos hoy/[Bb]/\n\n{section: Coro 1}\nCanta el cielo hoy, [Bb]Sant[Dm]o   [C]\nY la creación, [F/A]Santo[Dm]\nTe exaltare, [Gm]Santo\nSan[C]to por si[F]empre\n\n{section: Coro 2}\nNos postramos hoy, S[Bb]anto[Dm]    [C]\nAnte el Rey de amor, [F/A]Santo [Dm]\nPor la eternidad, Sa[Gm]nto\nSant[C]o por sie[F]mpre\n",
   "fuente": "https://acordes.lacuerda.net/bethel_music/santo_por_siempre-2.shtml",
   "creada": "2026-12-09"
  },
@@ -1298,5 +1298,18 @@
   "contenido": "{title: Yeshua}\n{artist: Marcos Brunet}\n{key: E}\n{ritmo: lenta}\n{tono_mujer: G}\n{tono_hombre: C}\n{source: https://acordes.lacuerda.net/marcos_brunet/yeshua_quiero_conocer_a_jesus-4.shtml}\n{added: 2026-12-09}\n\n{section: Estrofa}\nMi orgul[A]lo me sacó del jar[B]dín\nSu humil[C#m]dad coloco el jardín e[B]n mí\nY si ven[A]diera todo lo que tengo  [B]\nA cambio de su amor, yo fa[C#m]llaría        [B]\n\n{section: Pre-coro}\nPorque su a[A]mor no se compra\nN[B]i se merece\nSu [C#m]amor es un regalo\nDe gra[B]cia se recibe\n\n{section: Coro}\nQuier[A]o conocer a Jesús [B]\nQuie[C#m]ro conocer a Jesús [B]\nQuier[A]o conocer a Jesús [B]\nQuie[C#m]ro conocer a Jesús [B]\n\nY ser hallado en él [A]\nY ser hallado en él [B]\nY ser hallado en él [C#m]\n\n{section: Espontáneo}\nYes[A]hua ah, Ah, [B]Ah, [C#m]ah, ah,ah,a[B]h,ah x4\n\nMi amad[A]o es el más bell[C#m]o\nEntre mi[E]llares de millare[B]s\n\nMi preferid[A]o, mi predilecto\n[B]Mi preferido, mi predilecto J[C#m]esús, Jesú[B]s\n\n[A]Tuyo es el reino, [B]Tuyo es el poder\n[C#m]Tuya es la gloria, [B]Por siempre amen.\n",
   "fuente": "https://acordes.lacuerda.net/marcos_brunet/yeshua_quiero_conocer_a_jesus-4.shtml",
   "creada": "2026-12-09"
+ },
+ {
+  "slug": "yo-te-busco",
+  "titulo": "Yo te busco",
+  "artista": "Marcos Witt",
+  "tono": "D",
+  "bpm": null,
+  "ritmo": "lenta",
+  "tono_mujer": null,
+  "tono_hombre": null,
+  "contenido": "{title: Yo te busco}\n{artist: Marcos Witt}\n{key: D}\n{ritmo: lenta}\n{source: https://acordes.lacuerda.net/marcos_witt/yo_te_busco-2.shtml}\n{added: 2026-12-13}\n\n{section: Intro}\n[D] [G] [D] [D] [G] [D] [G] [D]\n\n{section: Estrofa}\n[D]Yo te [G]busco[D],\n[D]Yo te [G]busco[D]\nCon fuego [G]en mi corazó[D]n\n[D]Yo te [G]busco[D],\n[D]Yo te [G]busco[D]\nRecibe [G]mi adoració[D]n\n\n{section: Coro}\n[D]Te anhel[G]o, Te nece[Bm]sito[A]\n[F#m]Te amo[Em], [G]más que a mi s[D]er\n",
+  "fuente": "https://acordes.lacuerda.net/marcos_witt/yo_te_busco-2.shtml",
+  "creada": "2026-12-13"
  }
 ]
